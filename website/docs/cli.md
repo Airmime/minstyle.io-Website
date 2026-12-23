@@ -66,6 +66,7 @@ once.
 | `MS002` | A V2 class, with its known replacement | `ms-fullwidth` → `ms-block` |
 | `MS003` | Two values from the same axis on one element | `ms-sm ms-lg` |
 | `MS004` | A modifier with no block class beside it | a lone `ms-primary` |
+| `MS005` | A modifier the block does not accept | `ms-badge ms-block` |
 | `MS005b` | `ms-disabled` on an element that has the native attribute | on a `<button>` |
 | `MS006` | *(warning)* A part whose block appears nowhere in the file | `ms-card-body` with no `ms-card` |
 | `MS007` | A reserved unprefixed class | `red` → `ms-dot-red` |
@@ -79,19 +80,27 @@ be conclusive.
 Ancestry-based attachment could not be verified on a partial template, and a
 rule that only works on whole documents is not a rule.
 
-### `MS005` is not implemented
+### `MS005` reads the matrix
 
-There is a gap in the numbering, and it is deliberate to name it: `MS005`
-would enforce the **block × axes matrix** — that `ms-badge` does not accept
-`ms-block`, that `ms-alert` does not accept `ms-ghost`.
+Each block accepts some axes and refuses others: `ms-badge` has no Width, and
+`ms-alert` takes every Variant except `ms-ghost`. That is the **block × axes
+matrix**, and `MS005` enforces it. The message says which of the two went
+wrong, the axis or the word, and lists what the block does accept.
 
-It is not implemented. The matrix is not derivable from the compiled CSS, so
-the manifest does not carry it, and the validator has nothing to check
-against. **`ms-badge ms-block` passes `check` today.**
+It only speaks when the matrix can settle the question. It stays quiet on:
 
-The matrix is documented in full on each block's page, and on the
-[Axes](./axes.mdx) page. Until `MS005` lands, those tables are the reference,
-and this site's own build verifies them against the framework's source.
+- an element that carries a **part**, such as `ms-pagination-link ms-active` —
+  the matrix describes blocks;
+- an element with an **unknown or V2 class**, already reported on its own, that
+  may stand for the block that would accept the modifier;
+- `ms-disabled`, which applies to any element, and `ms-cozy` / `ms-compact`,
+  which are inherited by whatever the element contains.
+
+With several blocks on one element, one that accepts the word is enough.
+
+The matrix is not derivable from the compiled CSS. It is documented on each
+block's page, and this site's own build verifies those tables against the
+framework's source.
 
 ## `init`
 

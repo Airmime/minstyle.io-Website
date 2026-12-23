@@ -88,8 +88,7 @@ skimming, and the words lose to the colour every time.
 
 `ms-ghost` is the one value of the Variant axis this block refuses: with no
 surface and no border, the alert would be indistinguishable from a paragraph.
-`npx minstyle check` does not catch it — nothing in the CSS makes it an
-error — but nothing renders either.
+`npx minstyle check` reports it as `MS005`, and the CSS ignores it.
 
 <Example html={`
 <div class="ms-d-flex ms-flex-col ms-gap-2">

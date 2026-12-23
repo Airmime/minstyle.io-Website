@@ -8,9 +8,9 @@
  *
  * It also checks the one thing the manifest cannot: the block x axes matrix.
  * That table is not derivable from the CSS — it lives in `tools/grammar.mjs`
- * in the framework repo — and MS005, the rule that would enforce it, is not
- * implemented in the validator. So the documentation is the only place it is
- * verified, and this is where that verification happens.
+ * in the framework repo, where the validator's MS005 rule applies it to
+ * markup. Nothing there looks at the tables written on these pages, so this is
+ * where they are verified.
  *
  * Exit 1 on any gap, 2 if the framework repo is not next door.
  */
