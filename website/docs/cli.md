@@ -27,9 +27,12 @@ npx minstyle check build                  # a built site
 npx minstyle check --manifest=path.json   # a manifest elsewhere
 ```
 
-The manifest defaults to `dist/minstyle.classes.json`. Point `--manifest` at
-another copy when you are validating a project that does not sit next to the
-framework — a static site's build directory, for instance.
+The manifest defaults to the one shipped in the installed package. Point
+`--manifest` at another copy to validate against a different version — the one a
+site vendors, for instance.
+
+Quote globs, so that your shell does not expand them first. `*`, `**`, `?` and
+`{a,b}` are supported, and a glob that matches nothing is a usage error.
 
 ### Exit codes
 
