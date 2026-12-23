@@ -1,0 +1,173 @@
+---
+id: ms-article
+title: ms-article
+sidebar_label: ms-article
+description: A preview of a piece of content — image, title, excerpt, metadata. Accepts size, variant, shape, density and orientation.
+keywords: [article, ms-article, preview, thumbnail, post, blog, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-article`
+
+A preview of a piece of content: image, title, excerpt, metadata.
+
+Family: **component** — `ms-article-title` and `ms-article-text` are both
+required.
+
+<Example html={`
+<article class="ms-article" style="max-width: 22rem">
+  <img class="ms-article-image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23b4b4b4'/%3E%3C/svg%3E">
+  <h3 class="ms-article-title">Writing a class grammar</h3>
+  <p class="ms-article-meta">August 12, 2026 · 6 min</p>
+  <p class="ms-article-text">Why a finite class vocabulary makes a validator possible.</p>
+  <p class="ms-article-tags">
+    <span class="ms-badge ms-sm ms-soft">CSS</span>
+    <span class="ms-badge ms-sm ms-soft">Agents</span>
+  </p>
+</article>
+`} />
+
+## Preview, not container
+
+`ms-article` is the **thumbnail** of a piece of content: the thing you put in
+a grid of posts, linking somewhere else. It is not the wrapper for the article
+you are reading — that is ordinary prose, styled by the base layer with no
+class at all.
+
+The distinction against `ms-card` is the same one: a card frames arbitrary
+content and draws a border; an article has a known shape — image, title,
+metadata, excerpt, tags — and no frame by default.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-article-title` | **Yes** | The headline of the previewed content |
+| `ms-article-text` | **Yes** | The excerpt |
+| `ms-article-image` | No | The thumbnail |
+| `ms-article-meta` | No | Date, reading time, author |
+| `ms-article-tags` | No | The row of `ms-badge` tags |
+| `ms-article-overlay` | No | Turns the thumbnail into a cover — see below |
+
+## Two layouts, one part apart
+
+Add `ms-article-overlay` and the same markup becomes a cover: the title moves
+onto the image, in light text over a gradient. Remove it and the title falls
+back under the image, in flow.
+
+The gradient is allowed here — unlike on `ms-hero` — because the title is
+anchored to the bottom edge, so it always lands in the fully opaque zone that
+was measured. Above 55% of the height the image goes back to being sharp, and
+no text is ever placed there.
+
+<Example html={`
+<article class="ms-article" style="max-width: 22rem">
+  <img class="ms-article-image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%2378909c'/%3E%3C/svg%3E">
+  <div class="ms-article-overlay"></div>
+  <h3 class="ms-article-title">The cover layout</h3>
+  <p class="ms-article-text">One part switches the whole arrangement.</p>
+</article>
+`} />
+
+## Signals nothing
+
+There is no Intent axis on this block. An article carries no status — its
+**tags** do, and they are `ms-badge`, which has the full Intent axis of its
+own.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-outline` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+`ms-ghost` is the default look — no border. `ms-outline` frames the preview,
+which is what you want when several sit side by side on a plain background.
+
+### Orientation
+
+`ms-inline` puts the thumbnail beside the text: the shape for a list of
+results rather than a grid of cards.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <article class="ms-article ms-inline ms-outline ms-compact">
+    <img class="ms-article-image" alt="" style="width: 7rem" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23b4b4b4'/%3E%3C/svg%3E">
+    <h3 class="ms-article-title">Derivable class names</h3>
+    <p class="ms-article-text">Learn one block, get the rest for free.</p>
+  </article>
+  <article class="ms-article ms-inline ms-outline ms-compact">
+    <img class="ms-article-image" alt="" style="width: 7rem" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23b4b4b4'/%3E%3C/svg%3E">
+    <h3 class="ms-article-title">Zero important</h3>
+    <p class="ms-article-text">Cascade layers instead of a specificity war.</p>
+  </article>
+</div>
+`} />
+
+### In a grid
+
+<Example html={`
+<div class="ms-grid">
+  <article class="ms-article ms-outline ms-col-6">
+    <h3 class="ms-article-title">First post</h3>
+    <p class="ms-article-meta">August 2026</p>
+    <p class="ms-article-text">An excerpt of the first post.</p>
+  </article>
+  <article class="ms-article ms-outline ms-col-6">
+    <h3 class="ms-article-title">Second post</h3>
+    <p class="ms-article-meta">August 2026</p>
+    <p class="ms-article-text">An excerpt of the second post.</p>
+  </article>
+</div>
+`} />
+
+## Accessibility
+
+- Link the **title**, not the whole preview. Wrapping the article in an `<a>`
+  produces one link whose accessible name is the title, the date, the excerpt
+  and every tag read end to end.
+- `ms-article-title` goes on a heading that fits the page outline — usually
+  `<h2>` or `<h3>` in a list of posts. The class does not create a heading.
+- The thumbnail is decorative when the title says the same thing: `alt=""`.
+- With `ms-article-overlay`, the title sits on the image. Check the result on
+  your actual images — the measured guarantee covers the bottom band, which is
+  where the title is anchored, and not the top of the frame.
+- `ms-article-meta` is read after the title. Keep it short and unambiguous:
+  "6 min" is clearer than "6".
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-article` with no title or text | Both parts are required | Add `ms-article-title` and `ms-article-text` |
+| `ms-article ms-primary` | No Intent axis — the tags carry status | `ms-badge ms-primary` in `ms-article-tags` |
+| `ms-article ms-solid` | The Variant axis here is `ms-outline` / `ms-ghost` | Keep one |
+| `ms-article-excerpt` `ms-article-body` | Not parts | `ms-article-text` |
+| `ms-article-date` `ms-article-author` | Not parts | `ms-article-meta` |
+| `ms-post` `ms-preview` `ms-thumbnail` | Not block names | `ms-article` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-article",
+  "kind": "block",
+  "family": "component",
+  "parts": [
+    "ms-article-image",
+    "ms-article-meta",
+    "ms-article-overlay",
+    "ms-article-tags",
+    "ms-article-text",
+    "ms-article-title"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+}
+```

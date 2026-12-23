@@ -1,0 +1,145 @@
+---
+id: ms-pagination
+title: ms-pagination
+sidebar_label: ms-pagination
+description: Numbered navigation across pages of results. Accepts intent, size, variant, shape and density.
+keywords: [pagination, ms-pagination, pager, pages, results, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-pagination`
+
+Numbered navigation across pages of results.
+
+Family: **component** — `ms-pagination-link` is required, and the `<ul>` is
+part of the structure.
+
+<Example html={`
+<nav class="ms-pagination" aria-label="Pagination">
+  <ul>
+    <li><a class="ms-pagination-link" href="?p=1">1</a></li>
+    <li><a class="ms-pagination-link ms-active" href="?p=2" aria-current="page">2</a></li>
+    <li><a class="ms-pagination-link" href="?p=3">3</a></li>
+    <li><a class="ms-pagination-link" href="?p=3" rel="next">Next</a></li>
+  </ul>
+</nav>
+`} />
+
+## Real links, real URLs
+
+Every page of results should have an address. `?p=3` can be bookmarked,
+shared, opened in a new tab and indexed; a `<button>` that swaps the list in
+place can do none of those.
+
+Use `rel="prev"` and `rel="next"` on the two navigation links. They cost
+nothing and they tell crawlers — and some browsers — how the sequence fits
+together.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-pagination-link` | **Yes** | One page, or one step |
+
+The numbers, the ellipsis and the Previous/Next labels are all the same part.
+There is no separate `ms-pagination-prev`: a step backwards is a link like
+any other, and giving it its own class would mean writing the same styles
+twice.
+
+An ellipsis for a skipped range is a plain `<li>` with no class — it is not a
+link, so it must not look like one:
+
+<Example html={`
+<nav class="ms-pagination ms-sm" aria-label="Pagination">
+  <ul>
+    <li><a class="ms-pagination-link" href="?p=1" rel="prev">Previous</a></li>
+    <li><a class="ms-pagination-link" href="?p=1">1</a></li>
+    <li><a class="ms-pagination-link" href="?p=2">2</a></li>
+    <li><a class="ms-pagination-link ms-active" href="?p=3" aria-current="page">3</a></li>
+    <li>…</li>
+    <li><a class="ms-pagination-link" href="?p=48">48</a></li>
+    <li><a class="ms-pagination-link" href="?p=4" rel="next">Next</a></li>
+  </ul>
+</nav>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+
+The intent paints the **active** page, not the whole strip — it is the one
+item that needs to stand out.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <nav class="ms-pagination ms-primary ms-sm ms-pill" aria-label="Primary">
+    <ul>
+      <li><a class="ms-pagination-link" href="?p=1">1</a></li>
+      <li><a class="ms-pagination-link ms-active" href="?p=2" aria-current="page">2</a></li>
+      <li><a class="ms-pagination-link" href="?p=3">3</a></li>
+    </ul>
+  </nav>
+  <nav class="ms-pagination ms-outline ms-sm" aria-label="Outline">
+    <ul>
+      <li><a class="ms-pagination-link" href="?p=1">1</a></li>
+      <li><a class="ms-pagination-link ms-active" href="?p=2" aria-current="page">2</a></li>
+      <li><a class="ms-pagination-link" href="?p=3">3</a></li>
+    </ul>
+  </nav>
+  <nav class="ms-pagination ms-gradient ms-sm ms-pill" aria-label="Brand">
+    <ul>
+      <li><a class="ms-pagination-link" href="?p=1">1</a></li>
+      <li><a class="ms-pagination-link ms-active" href="?p=2" aria-current="page">2</a></li>
+      <li><a class="ms-pagination-link" href="?p=3">3</a></li>
+    </ul>
+  </nav>
+</div>
+`} />
+
+## Accessibility
+
+- `<nav aria-label="Pagination">`. A page with pagination at the top and the
+  bottom has two landmarks with the same name — give the second one a
+  different label, or mark it `aria-hidden` and keep one.
+- `aria-current="page"` on the active link. `ms-active` only paints it.
+- Bare numbers are poor link names out of context. Add
+  `aria-label="Page 3"` on the numbered links, or `ms-sr-only` text, when the
+  list is read on its own.
+- Previous and Next must say so. An arrow glyph alone announces as nothing;
+  either write the word or give the link an `aria-label`.
+- When the user is on the first page, do not render a disabled "Previous" —
+  omit it. A disabled link is focusable-but-dead in most implementations, and
+  removing it is simpler for everyone.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-pagination-item` `ms-pagination-prev` | Not parts | `ms-pagination-link` for all of them |
+| `ms-pagination ms-soft` | The Variant axis here is solid / outline / ghost | Keep one of the three |
+| `ms-active` on the `<nav>` | The State axis belongs to the link | `ms-pagination-link ms-active` |
+| `ms-pager` `ms-paging` `ms-pages` | Not block names | `ms-pagination` |
+| `<button>` instead of `<a href>` | No URL to bookmark, share or index | Real links |
+| `ms-disabled` on the current page | It is the current page, not an unavailable one | `aria-current="page"` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-pagination",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-pagination-link"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<nav class=\"ms-pagination\" aria-label=\"Pagination\"><ul><li><a class=\"ms-pagination-link ms-active\" href=\"?p=2\" aria-current=\"page\">2</a></li></ul></nav>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-pagination"
+}
+```

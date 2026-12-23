@@ -1,0 +1,131 @@
+---
+id: ms-browser
+title: ms-browser
+sidebar_label: ms-browser
+description: Frames a screenshot in a browser window. Accepts size and shape.
+keywords: [browser, ms-browser, window, screenshot, mockup, frame, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-browser`
+
+Frames a screenshot in a browser window.
+
+Family: **component** — `ms-browser-bar` and `ms-browser-content` are both
+required.
+
+<Example html={`
+<div class="ms-browser">
+  <div class="ms-browser-bar">
+    <span class="ms-browser-dots">
+      <span class="ms-dot-red"></span>
+      <span class="ms-dot-yellow"></span>
+      <span class="ms-dot-green"></span>
+    </span>
+    <span class="ms-browser-url">minstyle.io</span>
+  </div>
+  <div class="ms-browser-content">
+    <p>A screenshot, framed.</p>
+  </div>
+</div>
+`} />
+
+## Decoration, and it says so
+
+This block frames a picture. It signals nothing, it does nothing, and the
+window chrome is not a real browser — the dots do not close anything and the
+URL is not a link.
+
+Put a real screenshot in it, or live markup as in the example above. Both
+work; the frame does not care.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-browser-bar` | **Yes** | The title bar |
+| `ms-browser-content` | **Yes** | The framed region |
+| `ms-browser-dots` | No | The three window buttons |
+| `ms-browser-url` | No | The address field |
+
+The dots take their colour from `ms-dot-red`, `ms-dot-yellow` and
+`ms-dot-green` — the three **literal, unthemed** dot utilities. They are the
+only colour names in the whole framework, and they exist for exactly this: a
+window's buttons are red, yellow and green regardless of your brand.
+
+`npx minstyle check` reports a bare `red`, `yellow` or `green` class — the
+unprefixed names V2 used here — and points at the prefixed ones.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+
+No Intent, no Variant: like `ms-mobile` and `ms-code`, it frames and signals
+nothing.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-flex-wrap ms-items-start">
+  <div class="ms-browser ms-sm ms-sharp" style="width: 16rem">
+    <div class="ms-browser-bar">
+      <span class="ms-browser-dots">
+        <span class="ms-dot-red"></span><span class="ms-dot-yellow"></span><span class="ms-dot-green"></span>
+      </span>
+      <span class="ms-browser-url">example.com</span>
+    </div>
+    <div class="ms-browser-content"><p>Small, sharp.</p></div>
+  </div>
+  <div class="ms-browser ms-sm" style="width: 16rem">
+    <div class="ms-browser-bar">
+      <span class="ms-browser-url">example.com</span>
+    </div>
+    <div class="ms-browser-content"><p>No dots.</p></div>
+  </div>
+</div>
+`} />
+
+## Accessibility
+
+- The frame is decoration. If the screenshot inside is decorative too, the
+  whole thing should be `aria-hidden="true"` — the dots and the fake URL are
+  noise to a screen reader.
+- A screenshot that carries information needs a real `alt`, and the frame
+  should then stay announced. "A screenshot of the dashboard showing four
+  metrics" is an alt; "screenshot" is not.
+- The URL text is read aloud as text. Keep it short, and do not put anything
+  in it a user might try to click.
+- If the content is live markup rather than an image, everything inside is
+  reachable by keyboard and announced normally — which is usually what you
+  want on a marketing page, and never what you want for a decorative mock.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `red` `yellow` `green` | Unprefixed V2 classes | `ms-dot-red` / `ms-dot-yellow` / `ms-dot-green` |
+| `ms-window` `ms-mockup` `ms-device` | Not block names | `ms-browser`, or `ms-mobile` for a phone |
+| `ms-browser ms-primary` | No Intent axis — a frame signals nothing | Drop it |
+| `ms-browser-header` `ms-browser-body` | Not parts | `ms-browser-bar` and `ms-browser-content` |
+| `ms-browser` with no bar or content | Both parts are required | Add them |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-browser",
+  "kind": "block",
+  "family": "component",
+  "parts": [
+    "ms-browser-bar",
+    "ms-browser-content",
+    "ms-browser-dots",
+    "ms-browser-url"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-browser"
+}
+```

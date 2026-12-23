@@ -1,0 +1,138 @@
+---
+id: ms-btn
+title: ms-btn
+sidebar_label: ms-btn
+description: An action — button for a command, link for a destination. Accepts intent, size, variant, shape, state, width and density.
+keywords: [button, ms-btn, block, element, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-btn`
+
+An action. `<button>` for a command, `<a>` for a destination.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<button class="ms-btn" type="button">Send</button>
+`} />
+
+## Which tag
+
+The choice is not cosmetic, and it is the mistake most often made on this block:
+
+- `<button>` **does something** on this page — submits, opens, toggles. Always
+  give it `type`, or it will submit any form it sits in.
+- `<a href>` **goes somewhere**. It gets a right-click menu, middle-click,
+  Cmd-click and the browser's status bar for free. A `<button>` that navigates
+  loses all four.
+
+A `<div class="ms-btn">` gets neither keyboard focus nor Enter and Space
+handling. There is no styling reason to reach for one.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-soft` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| State | `ms-active` `ms-disabled` `ms-loading` |
+| Width | `ms-block` |
+| Density | `ms-cozy` `ms-compact` |
+
+Within one axis the values conflict — a button takes at most one. Across axes
+they combine freely.
+
+### Intent
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <button class="ms-btn ms-primary" type="button">Primary</button>
+  <button class="ms-btn ms-success" type="button">Success</button>
+  <button class="ms-btn ms-warning" type="button">Warning</button>
+  <button class="ms-btn ms-danger" type="button">Danger</button>
+  <button class="ms-btn ms-info" type="button">Info</button>
+  <button class="ms-btn ms-gradient" type="button">Gradient</button>
+</div>
+`} />
+
+### Size and variant
+
+The two axes are independent: any size takes any variant.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-items-center ms-flex-wrap">
+  <button class="ms-btn ms-primary ms-sm ms-outline" type="button">Small outline</button>
+  <button class="ms-btn ms-primary ms-md ms-soft" type="button">Medium soft</button>
+  <button class="ms-btn ms-primary ms-lg ms-ghost" type="button">Large ghost</button>
+  <button class="ms-btn ms-primary ms-xl ms-pill" type="button">Extra large pill</button>
+</div>
+`} />
+
+### State
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <button class="ms-btn ms-active" type="button">Active</button>
+  <button class="ms-btn" type="button" disabled>Disabled</button>
+  <button class="ms-btn ms-loading" type="button">Saving</button>
+</div>
+`} />
+
+`ms-disabled` styles a control as unavailable; it does not disable it. On a
+`<button>` use the native `disabled` attribute, which also removes it from the
+tab order. The class is for `<a>` and other elements that have no such
+attribute — and there, add `aria-disabled="true"` as well.
+
+### Width
+
+<Example html={`
+<button class="ms-btn ms-primary ms-block" type="button">Start free trial</button>
+`} />
+
+## Accessibility
+
+- A button whose label is an icon needs `aria-label`. Without it a screen reader
+  announces "button" and nothing else.
+- `ms-loading` shows a spinner but says nothing. Pair it with `aria-busy="true"`,
+  and keep the label in place rather than swapping it out — a label that
+  disappears mid-action loses the accessible name.
+- Focus is drawn by the framework from `--ms-primary` and is measured in CI
+  against the button's own background, in both modes. Do not remove the outline.
+- Contrast on a filled button is **derived, not chosen**: the label colour is
+  computed from the fill in OKLCH, so retheming cannot produce an unreadable
+  button.
+
+## Common errors
+
+These are what `npx minstyle check` reports on this block:
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-btn-primary` | Composed name — `primary` is an axis word, so it can never be a part | `ms-btn ms-primary` |
+| `ms-btn-lg` | Same rule | `ms-btn ms-lg` |
+| `ms-button` | Not a block name | `ms-btn` |
+| `ms-btn ms-sm ms-lg` | Two values from the Size axis | Keep one |
+| `ms-btn-group` | Removed in 3.0 | `ms-d-flex ms-gap-2` around the buttons |
+
+`ms-btn-primary` is valid HTML and raises no error anywhere: the button simply
+renders unstyled. That is the silent failure the validator turns into a non-zero
+exit code.
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-btn",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<button class=\"ms-btn\" type=\"button\">Send</button>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-btn"
+}
+```

@@ -1,0 +1,471 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM
+
+   Modern SaaS idiom: one background color, a soft ambient wash in the brand
+   hue, restrained medium-weight typography, and product surfaces that carry the
+   message. Section rhythm of 112/96px, radii from 12 to 20px.
+
+   Light and dark are both first class. The page does not force a theme: it
+   follows the OS, and the Docusaurus toggle overrides it — this is the behavior
+   the framework ships, and the one V2 of the site had disabled. The
+   three-selector pattern below (bare :root, prefers-color-scheme,
+   [data-ms-theme]) mirrors the framework's own token file.
+
+   Two class names are prefixed to steer clear of Infima: .pg-hero and
+   .pg-close. The navbar is Docusaurus's, styled in custom.css.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Mode-independent ──────────────────────────────────────────────────── */
+:root {
+  --shell: 76rem;
+  --sec-y: clamp(4rem, 8vw, 7rem);
+
+  --ms-radius-sm: 8px;
+  --ms-radius:    12px;
+  --ms-radius-lg: 16px;
+
+  /* Everything that is read. */
+  --ms-font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+             system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* The hero, section titles, the four figures, the wordmark. Nothing else. */
+  --ms-font-display: "Space Grotesk", var(--ms-font);
+
+  /* The mark's ramp: one line through the brand coral, three plates cut out of
+     it. #FA4D60 falls between the third and fourth stops. */
+  --mk-1: #ffb48b;  /* oklch(0.85 0.12 45) */
+  --mk-2: #ff8475;  /* oklch(0.77 0.17 28) */
+  --mk-3: #ff6569;  /* oklch(0.72 0.20 22) */
+  --mk-4: #f94a69;  /* oklch(0.665 0.21 15) */
+  --mk-5: #dc3860;  /* oklch(0.60 0.20 12) */
+  --mk-6: #b52b55;  /* oklch(0.52 0.175 8) */
+
+  /* The V2 coral, identical in both modes. The framework derives the label on a
+     flat fill by itself — above a lightness of 0.65 it flips to black, which
+     gives 6.30:1. White on this coral would give 3.33:1 and fail AA. */
+  --ms-primary: oklch(0.668 0.208 18.8);
+  --ms-primary-hover: oklch(0.72 0.20 18.8);
+}
+
+/* ── LIGHT — the default set ───────────────────────────────────────────── */
+:root {
+  --ms-bg:            #fff;
+  --ms-bg-subtle:     #faf9f8;
+  --ms-surface:       #fff;
+  --ms-surface-hover: #f5f4f3;
+  --ms-text:          #14120f;
+  --ms-text-muted:    rgba(20,18,15,.60);
+  --ms-border:        rgba(20,18,15,.10);
+  --ms-border-strong: rgba(20,18,15,.20);
+
+  --pg-panel:      linear-gradient(#fff, #fbfaf9);
+  --pg-figure:     #fbfaf9;
+  --pg-line:       rgba(20,18,15,.10);
+  --pg-nav:        rgba(255,255,255,.88);
+  --pg-shadow:     0 24px 50px -28px rgba(20,18,15,.35), 0 1px 2px rgba(20,18,15,.05);
+  --pg-mark-shadow: drop-shadow(0 14px 20px oklch(0.668 0.208 18.8 / .30));
+  --pg-code-tint:  rgba(20,18,15,.04);
+  --pg-quiet:      rgba(20,18,15,.05);
+  --pg-quiet-h:    rgba(20,18,15,.09);
+  --pg-stack:      rgba(20,18,15,.34);
+
+  /* Small coral text fails AA on a light background at brand lightness: eyebrows
+     and markers take the same hue lowered to L 0.53 — 5.90:1. */
+  --pg-accent-text: oklch(0.53 0.208 18.8);
+
+  /* The hero wash, a single family of hues: 350°–45°, the coral warmed and
+     cooled, over an almost white core so that it reads as light and not as a
+     tint. */
+  --w0: oklch(1 0 0 / .85);
+  --w1: oklch(0.93 0.075 34 / .90);
+  --w2: oklch(0.87 0.115 14 / .88);
+  --w3: oklch(0.90 0.075 350 / .75);
+  --w4: oklch(0.91 0.080 356 / .70);
+  --w5: oklch(0.95 0.050 45 / .50);
+
+  --c0: oklch(1 0 0 / .60);
+  --c1: oklch(0.90 0.090 20 / .88);
+  --c2: oklch(0.94 0.060 40 / .68);
+  --c3: oklch(0.91 0.075 352 / .68);
+}
+
+/* ── DARK — carried identically across the three selectors, like the framework.
+      The third, html[data-theme='dark'], is the one Docusaurus sets: it lets
+      the tokens switch before the JS bridge even runs. ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ms-theme="light"]):not([data-theme="light"]) {
+    --ms-bg:            #000;
+    --ms-bg-subtle:     #08080a;
+    --ms-surface:       #0e0e11;
+    --ms-surface-hover: #17171b;
+    --ms-text:          #fff;
+    --ms-text-muted:    rgba(255,255,255,.58);
+    --ms-border:        rgba(255,255,255,.10);
+    --ms-border-strong: rgba(255,255,255,.18);
+
+    --pg-panel:      linear-gradient(#0c0c0f, #08080a);
+    --pg-figure:     #050506;
+    --pg-line:       rgba(255,255,255,.10);
+    --pg-nav:        rgba(0,0,0,.70);
+    --pg-shadow:     0 40px 90px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.03);
+    --pg-mark-shadow: drop-shadow(0 12px 26px oklch(0.62 0.21 12 / .45));
+    --pg-code-tint:  rgba(255,255,255,.035);
+    --pg-quiet:      rgba(255,255,255,.08);
+    --pg-quiet-h:    rgba(255,255,255,.14);
+    --pg-stack:      rgba(255,255,255,.42);
+    --pg-accent-text: var(--ms-primary);
+
+    --w0: oklch(0.95 0.05 40 / .60);
+    --w1: oklch(0.84 0.16 30 / .80);
+    --w2: oklch(0.70 0.22 8 / .82);
+    --w3: oklch(0.60 0.19 350 / .62);
+    --w4: oklch(0.66 0.20 356 / .58);
+    --w5: oklch(0.68 0.14 45 / .35);
+
+    --c0: oklch(0.95 0.05 40 / .40);
+    --c1: oklch(0.76 0.19 20 / .80);
+    --c2: oklch(0.82 0.16 40 / .55);
+    --c3: oklch(0.64 0.19 352 / .58);
+  }
+}
+
+:root[data-ms-theme="dark"],
+:root[data-theme="dark"] {
+  --ms-bg:            #000;
+  --ms-bg-subtle:     #08080a;
+  --ms-surface:       #0e0e11;
+  --ms-surface-hover: #17171b;
+  --ms-text:          #fff;
+  --ms-text-muted:    rgba(255,255,255,.58);
+  --ms-border:        rgba(255,255,255,.10);
+  --ms-border-strong: rgba(255,255,255,.18);
+
+  --pg-panel:      linear-gradient(#0c0c0f, #08080a);
+  --pg-figure:     #050506;
+  --pg-line:       rgba(255,255,255,.10);
+  --pg-nav:        rgba(0,0,0,.70);
+  --pg-shadow:     0 40px 90px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.03);
+  --pg-mark-shadow: drop-shadow(0 12px 26px oklch(0.62 0.21 12 / .45));
+  --pg-code-tint:  rgba(255,255,255,.035);
+  --pg-quiet:      rgba(255,255,255,.08);
+  --pg-quiet-h:    rgba(255,255,255,.14);
+  --pg-stack:      rgba(255,255,255,.42);
+  --pg-accent-text: var(--ms-primary);
+
+  --w0: oklch(0.95 0.05 40 / .60);
+  --w1: oklch(0.84 0.16 30 / .80);
+  --w2: oklch(0.70 0.22 8 / .82);
+  --w3: oklch(0.60 0.19 350 / .62);
+  --w4: oklch(0.66 0.20 356 / .58);
+  --w5: oklch(0.68 0.14 45 / .35);
+
+  --c0: oklch(0.95 0.05 40 / .40);
+  --c1: oklch(0.76 0.19 20 / .80);
+  --c2: oklch(0.82 0.16 40 / .55);
+  --c3: oklch(0.64 0.19 352 / .58);
+}
+
+/* `clip` rather than `hidden`: hidden would turn body into a scroll container
+   and break sticky navigation. */
+html, body { overflow-x: clip; }
+body {
+  /* opsz is what makes a face hold at 14px as well as at 74px: the browser
+     drives it from the rendered size rather than freezing one cut. */
+  font-optical-sizing: auto;
+}
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+.shell { max-width: var(--shell); margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.sec { padding-block: var(--sec-y); }
+.center { text-align: center; }
+
+/* ── Typography. Section titles stay at 500 — the register of this idiom is
+      confidence without shouting, and the display face already carries the
+      character. The hero is the only exception: it is the one line on the page
+      that has to win an argument in a second, hence 700, the top of Space
+      Grotesk's range. ─────────────────────────────────────────────────── */
+.t-hero, .t-sec, .t-feat { font-weight: 500; letter-spacing: -0.02em; }
+
+/* The line between the two faces is drawn by size, not by hierarchy: display
+   above ~30px, text below. A feature title at 24px is a title that gets read:
+   it stays in Instrument at 600. */
+.t-hero, .t-sec, .figures b { font-family: var(--ms-font-display); }
+
+/* Space Grotesk is wide and open: the hero takes slightly tighter tracking and
+   slightly more leading in return. */
+.t-hero {
+  font-size: clamp(2.6rem, 6.6vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 17ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.t-sec  { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 1rem; text-wrap: balance; }
+.t-feat { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 600; line-height: 1.25; margin: 0 0 .85rem; }
+
+.sub {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--ms-text-muted);
+  margin: 1.25rem auto 0;
+  max-width: 46ch;
+}
+
+.eyebrow {
+  font-size: .8125rem; font-weight: 500;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--pg-accent-text);
+  margin: 0 0 .9rem;
+}
+
+/* The category, stated plainly, so that no one has to infer it from the title.
+   The title is then free to make a point rather than give a definition. */
+.category {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .4rem 1rem .45rem; border-radius: 999px;
+  font-size: .8125rem; font-weight: 500; letter-spacing: .005em;
+  color: var(--ms-text); background: var(--pg-quiet);
+  box-shadow: inset 0 0 0 1px var(--pg-line);
+  margin: 0 0 1.4rem;
+}
+.category::before {
+  content: ""; inline-size: .4rem; block-size: .4rem; flex: none;
+  border-radius: 999px; background: var(--ms-primary);
+}
+
+/* ── The wash. An ambient light in the brand hue. The only decoration. ── */
+/* `clip` and not `hidden`: hidden would turn .stage into a scroll container.
+   The wash deliberately overflows by 25% on each side so that its blurred edges
+   do not show; without this clip it opens a horizontal scroll of the same
+   width, very noticeable on mobile. The clip falls at the viewport edge, where
+   the wash is no longer visible anyway. */
+.stage { position: relative; isolation: isolate; overflow-x: clip; }
+.stage::before {
+  content: "";
+  position: absolute; inset-block-start: -10rem; inset-inline: -25%;
+  block-size: 70rem;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(26rem 16rem at 44% 16%, var(--w0), transparent 62%),
+    radial-gradient(52rem 32rem at 30% 28%, var(--w1), transparent 62%),
+    radial-gradient(54rem 34rem at 64% 42%, var(--w2), transparent 62%),
+    radial-gradient(44rem 30rem at 12% 58%, var(--w3), transparent 66%),
+    radial-gradient(46rem 30rem at 90% 28%, var(--w4), transparent 66%),
+    linear-gradient(165deg, var(--w5), transparent 60%);
+  filter: blur(95px) saturate(115%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 92%);
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.pg-hero { padding-block: clamp(3.5rem, 8vw, 6.5rem) 0; }
+
+/* The mark: three plates, one per stratum a stylesheet is built in — the
+   framework itself ships eight named cascade layers. The three tones are a
+   single ramp through the brand color, with lightness carrying depth and hue
+   barely moving, so that the stack reads as one color seen under three lights.
+   No plate behind it: the silhouette is the mark, and the glow follows it. */
+.mark {
+  inline-size: 5.5rem; block-size: 5.5rem;
+  margin-inline: auto;
+  display: block;
+  filter: var(--pg-mark-shadow);
+}
+
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-block-start: 2rem; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .8rem 1.5rem; border-radius: 999px;
+  font-size: .9375rem; font-weight: 500; text-decoration: none;
+  background: var(--ms-primary); color: #000;
+  transition: transform .16s ease, background-color .16s ease;
+}
+.pill:hover { background: var(--ms-primary-hover); color: #000; text-decoration: none; transform: translateY(-1px); }
+.pill.quiet {
+  background: var(--pg-quiet); color: var(--ms-text);
+  box-shadow: inset 0 0 0 1px var(--pg-line);
+}
+.pill.quiet:hover { background: var(--pg-quiet-h); color: var(--ms-text); }
+
+/* ── Stack strip, in place of a wall of customer logos: we have no customers to
+      show and will not make any up. This is where it actually runs. ── */
+.stack { margin-block-start: 4rem; }
+.stack p { font-size: .875rem; color: var(--ms-text-muted); margin: 0 0 1.25rem; }
+.stack ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 1rem 2.75rem; justify-content: center;
+  font-size: 1.0625rem; font-weight: 500; color: var(--pg-stack);
+}
+
+/* ── Product surfaces ──────────────────────────────────────────────────── */
+.surface {
+  border-radius: 18px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-panel);
+  box-shadow: var(--pg-shadow);
+  overflow: hidden;
+}
+.surface-pad { padding: clamp(1.25rem, 3vw, 2rem); }
+
+/* A framed block inside a framed surface reads as a box within a box. */
+.surface .ms-code { border-color: transparent; background: var(--pg-code-tint); }
+
+/* A terminal is dark in both modes — that is what a terminal looks like, and in
+   light mode it anchors the page. */
+.surface.term {
+  background: linear-gradient(#101014, #0a0a0c);
+  border-color: rgba(255,255,255,.12);
+}
+.term .win-bar { border-block-end: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03); }
+.term .win-title { color: rgba(255,255,255,.55); }
+
+.win-bar { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; }
+.win-dots { display: flex; gap: .4rem; }
+.win-dots i { inline-size: 11px; block-size: 11px; border-radius: 999px; background: rgba(255,255,255,.16); }
+.win-title { font-family: var(--ms-font-mono); font-size: .78rem; margin-inline: auto; padding-inline-end: 3rem; }
+
+pre.term-out {
+  margin: 0; padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  /* The framework paints `pre` with --ms-surface. Here the panel provides the
+     background, and in light mode that default would make the terminal white
+     under white text. */
+  background: transparent;
+  font-family: var(--ms-font-mono);
+  font-size: clamp(.72rem, 1.15vw, .84rem);
+  line-height: 2;
+  white-space: pre; overflow-x: auto;
+  color: rgba(255,255,255,.82);
+}
+pre.term-out .e  { color: oklch(0.72 0.20 18.8); font-weight: 600; }
+pre.term-out .d  { color: rgba(255,255,255,.36); }
+pre.term-out .ok { color: oklch(0.76 0.17 152); }
+pre.term-out .w  { color: #fff; }
+
+.hero-shot { margin-block-start: clamp(3rem, 6vw, 5rem); }
+
+/* ── The bento shot ─────────────────────────────────────────────────────
+   Real screens rather than a terminal. The frame is the page's .surface;
+   everything inside is minstyle classes on bare HTML. */
+.bento { display: grid; grid-template-columns: 7fr 5fr; gap: 1.25rem; align-items: stretch; }
+.bento-side { display: grid; gap: 1.25rem; align-content: stretch; }
+.bento .ms-browser { border: 0; border-radius: 0; block-size: 100%; display: flex; flex-direction: column; }
+.bento .ms-browser-content { flex: 1; }
+.bento .ms-price { margin-block: .75rem 0; }
+.bento-3 { grid-template-columns: repeat(3, 1fr); margin-block-start: 1.25rem; }
+.bento .ms-article, .bento .ms-user { padding: 0; }
+@media (max-width: 900px) { .bento, .bento-3 { grid-template-columns: 1fr; } }
+
+/* ── Alternating feature rows ──────────────────────────────────────────── */
+.feat {
+  display: grid; grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.feat > .copy { max-width: 44ch; }
+.feat.flip > .copy { order: 2; }
+@media (max-width: 900px) {
+  .feat, .feat.flip { grid-template-columns: 1fr; }
+  .feat.flip > .copy { order: 0; }
+}
+
+.ticks { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .6rem; }
+/* Normal inline flow with a hanging marker. Neither flex nor grid works here:
+   each inline <code> would become its own item. */
+.ticks li {
+  position: relative; padding-inline-start: 1.6rem;
+  color: var(--ms-text-muted); font-size: .9375rem; line-height: 1.6;
+}
+.ticks li::before {
+  content: "→"; position: absolute; inset-inline-start: 0; inset-block-start: 0;
+  color: var(--pg-accent-text);
+}
+
+/* ── Figures ───────────────────────────────────────────────────────────── */
+.figures {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--pg-line);
+  border: 1px solid var(--pg-line); border-radius: 16px; overflow: hidden;
+}
+@media (max-width: 760px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+.figures div { background: var(--pg-figure); padding: clamp(1.5rem, 3vw, 2rem); }
+.figures b { display: block; font-size: clamp(1.9rem, 3.5vw, 2.75rem); font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+.figures span { display: block; margin-block-start: .6rem; font-size: .875rem; color: var(--ms-text-muted); }
+
+/* ── Cards in threes ───────────────────────────────────────────────────── */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+@media (max-width: 900px) { .three { grid-template-columns: 1fr; } }
+
+.panel {
+  border: 1px solid var(--pg-line); border-radius: 16px;
+  background: var(--pg-panel);
+  padding: 1.75rem;
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.panel h3 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.panel p { margin: 0; color: var(--ms-text-muted); font-size: .9375rem; }
+.panel pre {
+  margin: .5rem 0 0; padding: .85rem 1rem;
+  border-radius: 10px; background: var(--pg-code-tint);
+  font-family: var(--ms-font-mono); font-size: .78rem; color: var(--ms-text);
+  white-space: pre; overflow-x: auto;
+}
+
+/* ── Small feature grid ────────────────────────────────────────────────── */
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; }
+@media (max-width: 900px) { .grid6 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grid6 { grid-template-columns: 1fr; } }
+.grid6 h3 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 .5rem; }
+.grid6 p { margin: 0; color: var(--ms-text-muted); font-size: .9375rem; line-height: 1.6; }
+.grid6 > div { border-block-start: 1px solid var(--pg-line); padding-block-start: 1.25rem; }
+
+/* ── The intent ramp. Each label is computed from its own fill with the
+      framework's formula, so it stays correct when the tokens change between
+      light and dark — which is the point of the section. ── */
+.ramp { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; border-radius: 12px; overflow: hidden; }
+.ramp div {
+  padding: 1.15rem .75rem; text-align: center;
+  background: var(--fill);
+  color: oklch(from var(--fill) clamp(0, (0.65 - l) * 100, 1) 0 0);
+  font-size: .875rem; font-weight: 600;
+}
+
+/* ── Closing ───────────────────────────────────────────────────────────── */
+.pg-close { position: relative; isolation: isolate; text-align: center; padding-block: clamp(5rem, 10vw, 8rem); overflow: hidden; }
+.pg-close::before {
+  content: ""; position: absolute; inset-block-end: 0; inset-inline: -25%;
+  block-size: 36rem; z-index: -1;
+  background:
+    radial-gradient(20rem 12rem at 48% 58%, var(--c0), transparent 62%),
+    radial-gradient(50rem 26rem at 46% 70%, var(--c1), transparent 64%),
+    radial-gradient(40rem 24rem at 18% 82%, var(--c2), transparent 68%),
+    radial-gradient(40rem 24rem at 82% 76%, var(--c3), transparent 68%);
+  filter: blur(95px) saturate(115%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 2%, #000 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 2%, #000 52%, transparent 100%);
+}
+
+/* ── One orchestrated entrance, on load only. No scroll listener. ── */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.3,1) both; }
+.d1 { animation-delay: .08s; } .d2 { animation-delay: .14s; }
+.d3 { animation-delay: .20s; } .d4 { animation-delay: .26s; }
+.d5 { animation-delay: .34s; } .d6 { animation-delay: .44s; }
+
+/* The cue under the tagline: it points at the grid, so it only moves down. */
+.cue {
+  display: block; margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+  inline-size: 1.5rem; block-size: 1.5rem;
+  color: var(--ms-text-muted); opacity: .6;
+  animation: cue 2.6s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes cue { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cue { animation: none; }
+  .rise { animation: none; }
+}

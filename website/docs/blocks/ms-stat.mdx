@@ -1,0 +1,160 @@
+---
+id: ms-stat
+title: ms-stat
+sidebar_label: ms-stat
+description: One number, and what it measures. Accepts intent, size, variant, shape, density and orientation.
+keywords: [stat, ms-stat, kpi, metric, number, dashboard, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-stat`
+
+One number, and what it measures.
+
+Family: **component** — `ms-stat-value` is required.
+
+<Example html={`
+<div class="ms-stat">
+  <p class="ms-stat-value">12,480</p>
+  <p class="ms-stat-label">Active users</p>
+</div>
+`} />
+
+## One number
+
+The block holds a single figure. A row of four metrics is four `ms-stat`s in
+a grid, not one stat with four values — each number needs its own label, and
+the label is what makes the number mean anything.
+
+<Example html={`
+<div class="ms-grid">
+  <div class="ms-stat ms-outline ms-col-3">
+    <p class="ms-stat-value">336</p>
+    <p class="ms-stat-label">Class names</p>
+  </div>
+  <div class="ms-stat ms-outline ms-col-3">
+    <p class="ms-stat-value">10 kB</p>
+    <p class="ms-stat-label">Gzipped</p>
+  </div>
+  <div class="ms-stat ms-outline ms-col-3">
+    <p class="ms-stat-value">0</p>
+    <p class="ms-stat-label">Runtime scripts</p>
+  </div>
+  <div class="ms-stat ms-outline ms-col-3">
+    <p class="ms-stat-value">0</p>
+    <p class="ms-stat-label">!important</p>
+  </div>
+</div>
+`} />
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-stat-value` | **Yes** | The figure |
+| `ms-stat-label` | No | What it measures |
+
+The label is optional in the grammar and mandatory in practice. A number with
+no unit and no name is not information.
+
+### The variation is a badge
+
+There is no `ms-stat-delta` or `ms-stat-trend`. A "+12%" beside the figure is
+an `ms-badge`, which already has the whole Intent axis to say whether the
+movement is good or bad:
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-flex-wrap">
+  <div class="ms-stat ms-outline" style="width: 12rem">
+    <p class="ms-stat-value">4,218 <span class="ms-badge ms-sm ms-success ms-soft">+12%</span></p>
+    <p class="ms-stat-label">Weekly installs</p>
+  </div>
+  <div class="ms-stat ms-outline" style="width: 12rem">
+    <p class="ms-stat-value">1.9s <span class="ms-badge ms-sm ms-danger ms-soft">+0.4s</span></p>
+    <p class="ms-stat-label">Median build time</p>
+  </div>
+</div>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-soft` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+### `ms-gradient`
+
+On this block the brand intent paints the **value**, not the surface — the
+figure is the thing worth marking.
+
+<Example html={`
+<div class="ms-stat ms-gradient ms-lg ms-outline" style="width: 14rem">
+  <p class="ms-stat-value">99.98%</p>
+  <p class="ms-stat-label">Uptime this quarter</p>
+</div>
+`} />
+
+### Orientation
+
+`ms-inline` puts the label beside the value instead of under it — denser, for
+a sidebar or a summary strip.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-2">
+  <div class="ms-stat ms-inline ms-sm ms-compact">
+    <p class="ms-stat-value">57.0 kB</p>
+    <p class="ms-stat-label">Budget</p>
+  </div>
+  <div class="ms-stat ms-inline ms-sm ms-compact">
+    <p class="ms-stat-value">56.8 kB</p>
+    <p class="ms-stat-label">Actual</p>
+  </div>
+</div>
+`} />
+
+## Accessibility
+
+- Reading order is the DOM order: value, then label. That works — "12,480,
+  active users" is a sentence. If you invert them visually with CSS, the
+  announcement no longer matches what is on screen.
+- Do not abbreviate past comprehension. "1.2M" is read as "one point two M";
+  write the full figure in the label, or in `ms-sr-only` text, when precision
+  matters.
+- A value that updates live needs a live region on the value node — and only
+  on it, so the label is not re-announced each time.
+- Colour is not the trend. A red figure and a green figure sound identical;
+  the badge beside it should say `+12%` or `-3%` in text.
+- `ms-stat-value` is a class, not a heading. A dashboard of twelve `<h2>`
+  numbers makes the outline useless.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-kpi` `ms-metric` | Not block names | `ms-stat` |
+| `ms-stat-delta` `ms-stat-trend` `ms-stat-change` | Not parts | An `ms-badge` inside the value |
+| `ms-stat-title` | Not a part | `ms-stat-label` |
+| `ms-stat` with no `ms-stat-value` | The required part is missing | Add it |
+| `ms-stat ms-ghost` | The Variant axis here stops at `ms-soft` | `ms-soft`, or no variant |
+| Four numbers in one `ms-stat` | One block, one figure | Four blocks in an `ms-grid` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-stat",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-stat-label", "ms-stat-value"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-stat\"><p class=\"ms-stat-value\">12,480</p><p class=\"ms-stat-label\">Active users</p></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-stat"
+}
+```

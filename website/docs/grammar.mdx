@@ -1,0 +1,98 @@
+---
+id: grammar
+title: Grammar
+sidebar_label: Grammar
+description: How minstyle.io class names compose — blocks, parts, modifiers and utilities, and the one composed name that is always an error.
+keywords: [class grammar, naming, blocks, parts, modifiers, utilities, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# Grammar
+
+The property this framework is built around is **derivability**. A model that
+knows `ms-btn`, `ms-primary` and `ms-lg` must be able to produce
+`<span class="ms-badge ms-primary ms-lg">` without ever having seen that
+combination.
+
+Everything below follows from that.
+
+## Lexical form
+
+Every class in the framework matches:
+
+```
+^ms-[a-z0-9]+(-[a-z0-9]+)*$
+```
+
+The `ms-` prefix is mandatory and has no exception. Lowercase ASCII kebab-case
+only — no `camelCase`, no `_`, no `--`. No ID selector appears anywhere in the
+distributed CSS.
+
+## The four categories
+
+| Category | Form | Example | Meaning |
+| --- | --- | --- | --- |
+| **Block** | `ms-{name}`, name outside the axis vocabulary | `ms-btn` `ms-card` `ms-grid` | Carries the base style. Stands alone. |
+| **Part** | `ms-{block}-{part}` | `ms-card-body` `ms-menu-link` | A sub-element of a block. Never alone. |
+| **Modifier** | `ms-{word}`, word from the closed vocabulary | `ms-primary` `ms-lg` `ms-outline` | Modifies a block or a part. Never alone. |
+| **Utility** | `ms-{family}-{value}` | `ms-text-center` `ms-p-4` `ms-gap-2` | One CSS property, one value. Stands alone. |
+
+Counted from the compiled CSS: **38 blocks, 58 parts, 26 modifiers, 214
+utilities** — 336 names in total.
+
+## How a name is read
+
+The validator does not consult a list of special cases. It splits the name and
+decides:
+
+```
+segments = name.split('-')[1:]          # after "ms-"
+if len(segments) == 1:
+    if segments[0] in AXIS_VOCABULARY   -> modifier
+    elif segments[0] in BLOCKS          -> block
+    else                                -> error MS001
+else:
+    if segments[0] in BLOCKS            -> part
+    elif segments[0] in UTILITY_FAMILIES-> utility
+    else                                -> error MS001
+```
+
+`BLOCKS` and `UTILITY_FAMILIES` are **disjoint**, which is what makes the
+reading deterministic. No block name can become a utility family, or the
+reverse.
+
+## The composed name is always an error
+
+> `ms-{X}-{Y}`, where `Y` belongs to the axis vocabulary, is never a valid name.
+
+This single rule separates `ms-card-title` — a legitimate part — from
+`ms-btn-primary`, which does not exist and never will. It is mechanical, so it
+needs no exception list, and it is the rule agents violate most often.
+
+```html
+<!-- correct -->
+<button class="ms-btn ms-primary ms-lg">Send</button>
+
+<!-- wrong: composed names -->
+<button class="ms-btn-primary ms-btn-lg">Send</button>
+```
+
+The second line is valid HTML. No error is raised, nothing appears in the
+console, and the button renders unstyled. That is the silent failure
+`npx minstyle check` exists to turn into an exit code.
+
+## Composition in practice
+
+One block class, then modifiers drawn from orthogonal
+[axes](./axes.mdx). The same words apply to every block that accepts their axis.
+
+<Example html={`
+<button class="ms-btn ms-primary ms-lg ms-pill" type="button">Send</button>
+<span class="ms-badge ms-danger ms-sm">Failed</span>
+<div class="ms-alert ms-success ms-soft"><p>Saved.</p></div>
+`} />
+
+Read the three lines together and the point is visible: `ms-primary`,
+`ms-danger` and `ms-success` come from the same axis, `ms-lg` and `ms-sm` from
+another, and neither axis knows which block it landed on.

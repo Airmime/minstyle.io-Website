@@ -1,0 +1,145 @@
+---
+id: ms-badge
+title: ms-badge
+sidebar_label: ms-badge
+description: A short static label — a count, a state, a tag. Accepts intent, size, variant, shape, state and density.
+keywords: [badge, ms-badge, label, tag, count, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-badge`
+
+A short static label: a count, a state, a tag.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<span class="ms-badge">New</span>
+`} />
+
+## Static is the point
+
+A badge **states**, it does not act. That is what separates it from `ms-btn`,
+and it decides the markup: a `<span>`, not a `<button>` and not an `<a>`.
+
+If the thing is clickable — a filter you can remove, a tag you can follow —
+it is a button or a link, and it should look like one. A `<span>` with an
+`onclick` gets no keyboard focus, no Enter, no Space, and no announcement of
+being interactive.
+
+The text stays on one line by design: the block sets `white-space: nowrap`.
+A badge that needs to wrap is a sentence, and a sentence belongs in an
+`ms-alert`.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-soft` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| State | `ms-active` |
+| Density | `ms-cozy` `ms-compact` |
+
+The State axis is cut down to a single word here. `ms-loading` belongs to a
+control that is working; `ms-disabled` to a control that can be operated and
+currently cannot. A badge is neither, so only `ms-active` survives — the
+badge whose value is the one currently selected.
+
+### Intent
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <span class="ms-badge ms-primary">Primary</span>
+  <span class="ms-badge ms-success">Passing</span>
+  <span class="ms-badge ms-warning">Deprecated</span>
+  <span class="ms-badge ms-danger">Failing</span>
+  <span class="ms-badge ms-info">Beta</span>
+  <span class="ms-badge ms-gradient">Pro</span>
+</div>
+`} />
+
+`ms-gradient` is the one intent that says how a thing looks rather than what
+it means. It is the brand mark — use it for the paid tier, not for a status.
+
+### Size, variant and shape
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-items-center ms-flex-wrap">
+  <span class="ms-badge ms-success ms-xs ms-soft">xs soft</span>
+  <span class="ms-badge ms-success ms-sm ms-outline">sm outline</span>
+  <span class="ms-badge ms-success ms-md ms-solid">md solid</span>
+  <span class="ms-badge ms-success ms-lg ms-ghost">lg ghost</span>
+  <span class="ms-badge ms-success ms-xl ms-pill">xl pill</span>
+</div>
+`} />
+
+`ms-rounded` on a badge resolves to the small radius, not the standard one:
+at this size the standard corner reads as a pill and the label loses its
+edges.
+
+### State
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <span class="ms-badge ms-outline">All</span>
+  <span class="ms-badge ms-outline ms-active">Open</span>
+  <span class="ms-badge ms-outline">Closed</span>
+</div>
+`} />
+
+`ms-active` shifts the fill to the hover surface. It marks the current value
+of a set — and since a badge is not focusable, whatever control actually
+performs the selection must carry `aria-pressed` or `aria-current` itself.
+
+## Beside another block
+
+A badge is small enough to sit inside other blocks, and several of them expect
+it: the variation on an `ms-stat`, the pinned marker on an `ms-user`, the
+status of a row in an `ms-table`.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-items-center">
+  <span class="ms-avatar ms-sm" role="img" aria-label="Ines Lambert">IL</span>
+  <strong>Ines Lambert</strong>
+  <span class="ms-badge ms-sm ms-soft ms-info">Maintainer</span>
+</div>
+`} />
+
+## Accessibility
+
+- A badge that carries a count needs the count to make sense out of context.
+  `<span class="ms-badge">3</span>` beside an inbox icon announces "3", which
+  says nothing — add the noun, visually or with `ms-sr-only`.
+- Never rely on the intent colour alone to convey the state. "Failing" in red
+  and "Passing" in green must still be readable as words in a screen reader,
+  in high-contrast mode, and by anyone who cannot tell the two hues apart.
+- Contrast on a filled badge is **derived, not chosen**: the label colour is
+  computed from the fill in OKLCH.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-label` | The V2 name for this block | `ms-badge` |
+| `ms-badge-success` | Composed name — `success` is an axis word | `ms-badge ms-success` |
+| `ms-badge ms-loading` | The State axis on this block is `ms-active` only | Use `ms-spinner` for work in progress |
+| `ms-badge ms-disabled` | Same rule — a badge cannot be operated, so it cannot be unavailable | Drop it, or say so in the text |
+| `ms-tag` `ms-chip` `ms-pill` as a block | Not block names — `ms-pill` exists, but as a Shape modifier | `ms-badge`, with `ms-pill` if you want the shape |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-badge",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<span class=\"ms-badge\">New</span>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-badge"
+}
+```

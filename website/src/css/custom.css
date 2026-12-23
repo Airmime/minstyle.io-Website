@@ -1,344 +1,356 @@
-/* Root */
+/* ═══════════════════════════════════════════════════════════════════════
+   INFIMA ↔ MINSTYLE BRIDGE, AND STYLING OF THE DOCUSAURUS CHROME
+
+   minstyle.min.css lives in `ms.*` cascade layers, the Docusaurus theme in
+   `docusaurus.*` ones, and the `ms.*` layers rank last: the framework wins
+   everywhere, including where we would rather it did not — its base
+   `a { color; text-decoration }` repaints the navbar, the sidebar and the
+   table of contents. See the note in docusaurus.config.ts for why this
+   ranking cannot be refined.
+
+   This file is unlayered, so it wins over both sets. It does three things, in
+   this order:
+     1. it gives the --ifm-* variables the values of the minstyle tokens, so
+        the theme follows the identity and dark mode;
+     2. it gives the theme back the chrome the framework's base styles take
+        from it — a finite scope, listed in §2;
+     3. it recuts navbar, footer, sidebar and examples in the idiom of the
+        product page.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Tokens ─────────────────────────────────────────────────────────── */
 :root {
-  --ifm-color-primary: #e04540;
-  --ifm-code-font-size: 95%;
+  --ifm-color-primary: var(--ms-primary);
+  /* Infima does not derive its variants: they are set here in OKLCH, with
+     lightness alone carrying the scale, hue and chroma nearly unchanged. */
+  --ifm-color-primary-light:   oklch(0.72 0.208 18.8);
+  --ifm-color-primary-lighter: oklch(0.75 0.200 18.8);
+  --ifm-color-primary-lightest:oklch(0.82 0.150 18.8);
+  --ifm-color-primary-dark:    oklch(0.61 0.208 18.8);
+  --ifm-color-primary-darker:  oklch(0.57 0.205 18.8);
+  --ifm-color-primary-darkest: oklch(0.50 0.190 18.8);
+
+  --ifm-background-color: var(--ms-bg);
+  --ifm-background-surface-color: var(--ms-surface);
+  --ifm-font-color-base: var(--ms-text);
+  --ifm-font-color-secondary: var(--ms-text-muted);
+  --ifm-font-family-base: var(--ms-font);
+  --ifm-font-family-monospace: var(--ms-font-mono);
+  --ifm-heading-font-family: var(--ms-font);
+
+  /* The coral fails AA for small text on a light background: links take the
+     same hue lowered to L 0.53, like the eyebrows. */
+  --ifm-link-color: var(--pg-accent-text);
+  --ifm-link-hover-color: var(--ms-primary);
+
+  --ifm-toc-border-color: var(--pg-line);
+  --ifm-hr-border-color: var(--pg-line);
+  --ifm-code-background: var(--pg-code-tint);
+  --ifm-code-border-radius: var(--ms-radius-sm);
+
+  --ifm-navbar-height: 4.5rem;
+  --ifm-navbar-background-color: var(--pg-nav);
+  --ifm-navbar-link-color: var(--ms-text-muted);
+  --ifm-navbar-link-hover-color: var(--ms-text);
+  --ifm-navbar-shadow: none;
+
+  --ifm-footer-background-color: transparent;
+  --ifm-footer-color: var(--ms-text-muted);
+  --ifm-footer-title-color: var(--ms-text);
+  --ifm-footer-link-color: var(--ms-text-muted);
+  --ifm-footer-link-hover-color: var(--ms-text);
+
+  --ifm-menu-color: var(--ms-text-muted);
+  --ifm-menu-color-active: var(--ms-text);
+  --ifm-menu-color-background-active: var(--pg-quiet);
+  --ifm-menu-color-background-hover: var(--pg-quiet);
+
+  --docusaurus-highlighted-code-line-bg: var(--pg-quiet-h);
 }
 
-* {
-  box-sizing: inherit;
+/* In dark mode the coral passes AA as is: links go back to the full hue. */
+html[data-theme="dark"] {
+  --ifm-link-color: var(--ms-primary);
+  --ifm-link-hover-color: var(--ms-primary-hover);
 }
 
-html{
-  font: inherit;
-}
+/* ── 2. Give the theme its chrome back ─────────────────────────────────── */
+/* ms.base's `a { color: var(--ms-link); text-decoration: underline }` applies
+   to every link on the page, theme chrome included. These elements are not
+   content: they are navigation controls, and they must carry the theme's
+   colors. The list is exhaustive — everything Docusaurus renders outside
+   `.markdown`. */
+.navbar a,
+.menu a,
+.navbar-sidebar a,
+.table-of-contents a,
+.breadcrumbs a,
+.pagination-nav a,
+.footer a,
+.theme-doc-version-badge,
+.theme-edit-this-page,
+.card a { text-decoration: none; }
 
-/* Table */
-table tr:nth-child(2n) {
+.navbar__brand,
+.navbar__title { color: var(--ms-text); }
+.navbar__link { color: var(--ifm-navbar-link-color); }
+.navbar__link:hover,
+.navbar__link--active { color: var(--ifm-navbar-link-hover-color); }
+
+.menu__link { color: var(--ifm-menu-color); }
+.menu__link--active,
+.menu__link:hover { color: var(--ifm-menu-color-active); }
+
+.table-of-contents__link { color: var(--ms-text-muted); }
+.table-of-contents__link--active,
+.table-of-contents__link:hover { color: var(--ms-text); }
+
+.breadcrumbs__link { color: var(--ms-text-muted); }
+.pagination-nav__link { color: inherit; }
+.pagination-nav__sublabel { color: var(--ms-text-muted); }
+.footer__link-item { color: var(--ifm-footer-link-color); }
+.footer__link-item:hover { color: var(--ifm-footer-link-hover-color); }
+
+/* Infima also decorates bare tags, and does so globally: `table` becomes
+   `display:block` with overflow, `blockquote` gets a bar on the left, `code` a
+   border. That styling only makes sense for written content. It conflicts with
+   nothing — minstyle does not declare those properties, they simply add up —
+   and the framework's blocks render wrong: the `ms-line` chart becomes a
+   scrolling box, `ms-quote` gains a second bar, `ms-table` cells get a grid.
+   These decorations are confined to markdown, where Docusaurus earns them.
+
+   There are two zones to exclude, and the first draft only targeted one.
+   `:not(.markdown *)` carried by an ANCESTOR does not mean what it seems to:
+   any ancestor outside markdown — `html` always is — is enough for the selector
+   to match, so the rule applied to ALL tables. It therefore gave written tables
+   `display: table`, which stripped Infima's `overflow: auto` from them: on
+   mobile, a wide table pushed the whole page instead of scrolling in its box.
+
+   The negation is now carried by the element itself, and `.doc-demo *` catches
+   the second zone: framework blocks rendered in an example are indeed inside
+   the markdown, and they are the ones the comment above describes. All of it
+   under `:where()`, to keep specificity at zero as before. */
+table:where(:not(.markdown *), .doc-demo *) {
+  display: table;
+  margin-block-end: 0;
+}
+table:where(:not(.markdown *), .doc-demo *) :is(tr, thead tr) {
   background-color: transparent;
+  border: 0;
+}
+table:where(:not(.markdown *), .doc-demo *) :is(th, td) { border: 0; }
+blockquote:where(:not(.markdown *), .doc-demo *) {
+  border-left: 0;
+  box-shadow: none;
+  color: inherit;
+}
+code:where(:not(.markdown *), .doc-demo *) { border: 0; }
+
+/* The reset is minstyle's only destructive layer, and `* { margin: 0 }` does
+   not tell an `ms-*` block from the theme's chrome. Any margin Docusaurus sets
+   without `!important` is therefore lost: Infima's utilities carry one and
+   survive, the classic theme's components do not. Hence the doc footer stuck to
+   the pagination, its row shifted by a gutter, the sidebar pushed down by a
+   navbar's height, the menu and table of contents squashed.
+
+   The reset is still wanted everywhere else: it is what makes the example
+   blocks render as they do for a user, and the only bare tags it zeroes (`p`,
+   `h1`…`h6`, `ul`, `pre`) are those of the demos — markdown gets its margins
+   from ms.base. There is nothing to undo, `revert-layer` would fall back on the
+   reset itself: the chrome's margins are rewritten here, unlayered, hence above
+   everything.
+
+   CSS modules are targeted by name fragment followed by the underscore, since
+   their classes are hashed. If an area gets squashed again after a Docusaurus
+   upgrade, a hash has moved. */
+.container { margin-inline: auto; }
+.row { margin-inline: calc(var(--ifm-spacing-horizontal) * -1); }
+
+.navbar__brand { margin-inline-end: 1rem; }
+.navbar__toggle { margin-inline-end: .5rem; }
+
+.footer__links { margin-block-end: 1rem; }
+/* The columns' bottom margin only separates stacked columns: past the
+   breakpoint they fit on one row, and all it does is push the copyright line
+   away. */
+.footer__col { margin-block-end: calc(var(--ifm-spacing-vertical) * 3); }
+@media (min-width: 997px) {
+  .footer__col { margin-block-end: 0; }
+}
+.footer__title { margin-block-end: var(--ifm-heading-margin-bottom); }
+
+.menu__list-item:not(:first-child) { margin-block-start: .25rem; }
+.table-of-contents li { margin: var(--ifm-toc-padding-vertical) var(--ifm-toc-padding-horizontal); }
+[class*="tocCollapsible_"] { margin-block: 1rem; }
+[class*="breadcrumbsContainer_"] { margin-block-end: .8rem; }
+
+.markdown li + li { margin-block-start: var(--ifm-list-item-margin); }
+.docusaurus-mt-lg { margin-block-start: 3rem; }
+.pagination-nav__sublabel { margin-block-end: .25rem; }
+[class*="lastUpdated_"] { margin-block-start: .2rem; }
+
+/* Same story for indentation: ms.base's `ul, ol { padding-inline-start }` is
+   what makes a classless document readable, but the menu, the table of
+   contents, the breadcrumbs and the footer columns are navigation lists, which
+   Infima declares flat — they ended up shifted by a text indent. The values
+   restored here are Infima's. */
+.clean-list { padding-inline-start: 0; margin-block: 0 var(--ifm-list-margin); }
+.breadcrumbs { padding-inline-start: 0; margin-block: 0; }
+.pagination { padding-inline-start: 0; }
+.menu__list { padding-inline-start: 0; margin-block: 0; }
+.menu__list .menu__list { padding-inline-start: var(--ifm-menu-link-padding-horizontal); }
+.table-of-contents,
+.table-of-contents ul { padding-inline-start: var(--ifm-toc-padding-horizontal); }
+.table-of-contents { margin-block: 0; }
+
+/* The sidebar slides under the navbar, overlapping it by the navbar's own
+   height. On mobile it is `display: none` and the pull-up makes no sense: it
+   stays behind the breakpoint where the theme declares it. */
+@media (min-width: 997px) {
+  [class*="docSidebarContainer_"] { margin-block-start: calc(-1 * var(--ifm-navbar-height)); }
 }
 
-table th, table td {
-  border: none;
-  padding: inherit;
-}
+/* The icons Docusaurus slips into a line of text — the external link arrow, the
+   "Edit this page" pencil, the breadcrumb home — are bare <svg>s, and the
+   reset's `svg { display: block }` takes them out of the inline flow: they drop
+   onto their own line, above their label. This restores the alignment the theme
+   gave them. */
+[class*="iconExternalLink"] { display: inline-block; vertical-align: middle; margin-inline-start: .3em; }
+[class*="iconEdit_"] { display: inline-block; vertical-align: sub; margin-inline-end: .3em; }
+[class*="breadcrumbHomeIcon_"] { display: inline-block; }
 
-table td {
-  color: var(--ifm-table-cell-color);
-}
-
-/* Header */
+/* ── 3. Navbar, in the idiom of the product page ───────────────────────── */
+/* No fade mask on the bar: pretty over the hero, but as soon as the dark
+   terminal scrolls underneath, the links sit on it with no background of their
+   own. A semi-opaque bar plus blur stays readable over anything and lets the
+   wash through. */
 .navbar {
-  background-color: rgba(var(--ligth-bg-color), 1);
-  height: 50px;
-  box-shadow: none;
-  padding: 0 20px;
+  backdrop-filter: blur(18px) saturate(180%);
+  border-block-end: 1px solid transparent;
 }
-
-.preview{
-  box-shadow: 0 5px 40px rgba(0, 0, 0, 0.2);
+/* The bar is full width, its content follows the page's .shell — same gutter,
+   same axis as the hero below. Docs pages have their own, larger width: they
+   take the full bar. */
+.navbar__inner {
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: clamp(0.25rem, 2vw, 1.5rem);
 }
+.navbar-sidebar .navbar__inner { max-width: none; padding-inline: 0; }
 
-/* Menu */
-.navbar__link svg{
-  display: none !important;
-}
-
-.navbar__brand{
-  margin: 0 !important;
-}
-
-.generator-link{
-  background: rgb(250,77,96);
-  background: linear-gradient(90deg, rgba(250,77,96,1) 0%, rgba(109,44,179,1) 100%);
-  color: #fff;
-  border-radius: var(--default-border-radius);
+.navbar__brand { font-family: var(--ms-font-display); }
+.navbar__title {
   font-weight: 600;
-  font-size: .95rem;
-  transition: transform .3s ease-out;
-  margin-right: 10px;
-  padding: 4px 10px;
+  font-size: 1.0625rem;
+  letter-spacing: -.02em;
+  color: var(--ms-text);
 }
+.navbar__logo { inline-size: 1.5rem; block-size: 1.5rem; margin-inline-end: .55rem; }
+.navbar__logo img { block-size: 100%; inline-size: 100%; }
+.navbar__link { font-size: .9375rem; }
 
-.generator-link:hover{
-  color: #fff;
-  text-decoration: none;
-  transform: translate(0, 2px);
+/* The classic theme's color mode toggle, redrawn as a round pill. */
+.navbar .clean-btn {
+  border-radius: 999px;
+  background: var(--pg-quiet);
+  color: var(--ms-text);
 }
+.navbar .clean-btn:hover { background: var(--pg-quiet-h); }
+/* The toggle button is a hashed CSS module, not targetable through .navbar-cta:
+   it needs its own margin to keep clear of the CTA. */
+.navbar [class*="colorModeToggle"] { margin-inline-start: .75rem; }
 
-.generator-link svg{
-  display: none;
-}
-
-.pagination-nav__link{
-  border: 2px solid rgba(var(--default-border-color), 1);
-}
-
-/* Search */
-.DocSearch-Button{
-  display: inline-block !important;
-	height: 40px !important;
-  min-width: 150px !important;
-	appearance: none !important;
-	box-sizing: border-box !important;
-	box-shadow: none !important;
-	font-family: Inter, sans-serif !important;
-	color: rgba(var(--light-text-color), 1) !important;
-	font-size: 0.98rem !important;
-	background-color: rgba(var(--main-bg), 1) !important;
-}
-
-.DocSearch-Button-Key{
-  display: none !important;
-}
-
-/* Sidebar */
-.menu__link {
-  color: rgba(var(--main-text-color), 1);
-}
-
-.theme-doc-sidebar-item-link-level-2 .menu__link {
-  font-weight: 400 !important;
-  color: rgba(var(--main-text-color), 0.8);
-}
-
-.menu__link--sublist:after {
-  background: var(--ifm-menu-link-sublist-icon) 50% / 1.5rem 1.5rem;
-}
-
-/* Title */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	font-family: Inter, sans-serif;
-	padding: 0;
-}
-h1 {
-	font-size: 2.5rem;
-	margin: 1rem 0;
-}
-h2 {
-	font-size: 2rem;
-	margin: 1rem 0;
-}
-h3 {
-	font-size: 1.5rem;
-	margin: 1rem 0;
-}
-h4 {
-	font-size: 1.5rem;
-	margin: 1rem 0;
-}
-h5 {
-	font-size: 1.5rem;
-	margin: 1rem 0;
-}
-h6 {
-	font-size: 1.25rem;
-	margin: 1rem 0;
-}
-
-
-/* Sementic */
-kbd {
-  background-color: #000;
-  border: none;
-  border-radius: var(--default-border-radius);
-  box-shadow: none;
-  color: #ffffff;
-  font: initial;
-  font-family: Courier, monospace;
-  padding: 0.2rem 0.2rem;
-}
-
-/* Markdown content */
-.content_code {
-  margin-bottom: 20px;
-}
-
-code {
-  border: none;
-}
-
-.theme-code-block {
-  background-color: rgba(var(--ligth-bg-color), 1);
-}
-
-/* JSX */
-.codeBlockLines_node_modules-\@docusaurus-theme-classic-lib-next-theme-CodeBlock-styles-module {
-  min-width: auto !important;
-}
-.playgroundPreview_node_modules-\@docusaurus-theme-live-codeblock-lib-theme-Playground-styles-module, .playgroundPreview_DzOI {
-  background-color: transparent !important;
-}
-
-.playgroundEditor_node_modules-\@docusaurus-theme-live-codeblock-lib-theme-Playground-styles-module, .playgroundEditor_Q6Y7 {
-  background-color: rgba(var(--ligth-bg-color), 1) !important;
-}
-
-.playgroundHeader_node_modules-\@docusaurus-theme-live-codeblock-lib-theme-Playground-styles-module, .playgroundHeader_dyrN {
-  background-color: rgba(var(--ligth-bg-color), 1) !important;
-  color: rgba(var(--main-text-color), 1) !important;
-}
-
-.playgroundContainer_node_modules-\@docusaurus-theme-live-codeblock-lib-theme-Playground-styles-module, .playgroundContainer_X_Ta {
-  border: 3px solid rgba(var(--ligth-bg-color), 1) !important;
-  box-shadow: none !important;
-}
-
-
-/* Progress bar */
-.thirty-percent{
-  width: 30%;
-}
-
-/* Shape */
-.shape{
-  width: 100px;
-  height: 100px;
-  background-color: rgba(var(--primary-bg-color), 1);
-  margin-bottom: 20px;
-}
-
-/* Home page */
-
-/* Homepage */
-.home-banner{
-  padding: 20px;
-  background: rgba(var(--main-bg),1);
-}
-
-.home-banner{
+/* The bar's CTA: the same .pill.quiet as the product page. */
+.navbar__items--right .navbar__item.navbar-cta {
+  padding: 0;
+  margin-inline-start: .5rem;
   display: flex;
-  flex-direction: column;
-  text-align: center;
+  align-items: center;
 }
+.navbar__items--right .navbar-cta .pill { padding: .55rem 1.1rem; font-size: .875rem; }
 
-.home-banner .ms-alert{
-  margin: 0 auto;
-  margin-top: 10px;
-  padding: 7px 10px;
-}
+/* The theme toggle renders all three icons — light, dark, system — and relies
+   on `display:none` to show only one. minstyle's reset `svg { display:block }`
+   ranks above it and unmasked all three. The rule is restated here on the state
+   Docusaurus itself publishes in `data-theme-choice`. The classes are CSS
+   modules, hence hashed: they are targeted by name fragment, which holds as
+   long as the theme keeps those names. If the three icons reappear after an
+   upgrade, look here first. */
+.navbar [class*="ToggleIcon"] { display: none; }
+html[data-theme-choice="light"] .navbar [class*="lightToggleIcon"],
+html[data-theme-choice="dark"] .navbar [class*="darkToggleIcon"],
+html[data-theme-choice="system"] .navbar [class*="systemToggleIcon"] { display: block; }
 
-.home-banner .ms-alert p{
-  font-size: .95rem;
-}
-
-.home-banner .home-content-text{
-  padding: 90px 100px 0 100px;
-}
-
-.home-banner .home-content-text h1{
-  width: 100%;
-  font-size: 5.5rem;
-  line-height: 6rem;
-  font-weight: 900;
-  text-align: center;
-}
-.home-banner .home-content-text h2{
-  width: 100%;
-  font-size: 2rem;
-  text-align: center;
-  padding: 10px 0;
-}
-.home-banner .home-content-text p{
-  color: #757575;
-  font-size: 1.2rem;
-  text-align: center;
-  padding: 0 100px;
-}
-.home-banner .home-content-text span{
-  color: #fa4d60;
-}
-
-.home-elements{
-  width: 100%;
-  height: auto;
-  padding: 100px 0;
-}
-
-.home-elements .home-elements-title{
-  margin: 0;
-  padding: 0;
-}
-
-.home-elements .home-elements-title h3{
-  text-align: center;
-  font-weight: 800;
-  font-size: 2rem;
-  margin: 0;
-  padding: 0;
-}
-.home-elements .home-elements-title p{
-  text-align: center;
-  color: #757575;
-  margin: 20px;
-  padding: 0;
-}
-
-.home-elements .ms-card .ms-card-title h2{
-  font-size: 1.5rem;
-}
-
-.home-infos{
-  width: 100%;
-  background: rgba(var(--main-bg), 1);
-  background: linear-gradient(180deg, rgba(var(--main-bg), 1) 0%, rgba(var(--ligth-bg-color),1) 100%);
-  padding: 60px 0;
-}
-
-.home-infos .home-infos-bloc{
-  margin: 0;
-  padding: 0;
-}
-
-.home-infos .home-infos-bloc .home-infos-picture{
-  max-height: 200px;
-  max-width: 100%;
+/* The skip link sits at `inset-inline-start: 100%`, waiting off-screen to be
+   given focus. The framework's reset gives it back a block size, and it then
+   opens a horizontal scroll of its own width — visible on mobile, where 125px
+   of empty page can be dragged into view. It is taken out of the scroll box as
+   long as it has no focus; once focused, it gets the theme's exact rendering
+   back. */
+[class*="skipToContent"]:not(:focus) {
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
-  display: block;
-  margin: 0 auto;
-  padding: 0;
 }
 
-.home-infos .home-infos-bloc .ms-card{
-  text-align: center;
+/* ── 4. Footer ─────────────────────────────────────────────────────────── */
+.footer {
+  border-block-start: 1px solid var(--pg-line);
+  --ifm-footer-padding-vertical: 3rem;
+}
+.footer__title {
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ms-text);
+}
+.footer__link-item { font-size: .9375rem; }
+.footer__copyright { font-size: .875rem; color: var(--ms-text-muted); }
+
+/* ── 5. Docs: sidebar, TOC, content ────────────────────────────────────── */
+.menu { font-size: .9375rem; }
+.menu__link--active:not(.menu__link--sublist) { font-weight: 600; }
+.table-of-contents { font-size: .8125rem; }
+.markdown h1 { font-family: var(--ms-font-display); letter-spacing: -.02em; }
+.markdown h2 { letter-spacing: -.02em; border-block-start: 1px solid var(--pg-line); padding-block-start: 1.5rem; }
+.theme-doc-markdown code { border: 1px solid var(--pg-line); }
+
+/* Code blocks take the Prism theme's background, which has its own idea of
+   color — a blue-violet for Dracula. Its syntax highlighting is kept, but the
+   background and frame go back to the site's tokens, so the block sits on the
+   page like the other surfaces. */
+:root { --prism-background-color: var(--ms-bg-subtle); }
+html[data-theme='dark'] { --prism-background-color: var(--ms-bg-subtle); }
+.theme-code-block {
+  border: 1px solid var(--pg-line);
+  border-radius: var(--ms-radius);
+  box-shadow: none;
 }
 
-/* Reponsive */
-@media (max-width: 996px){
-  nav .generator-link{
-    display: none;
-  }
-
-  .home-banner .ms-alert{
-    margin-top: 0;
-  }
-
-  .home-banner .home-content-text {
-    padding: 40px 0;
-  }
-  
-  .home-banner .home-content-text h1{
-    font-size: 4rem;
-    line-height: 4rem;
-  }
-
-  .home-banner .home-content-text p {
-    padding: 0;
+/* ── 6. Doc examples ───────────────────────────────────────────────────── */
+/* The .doc-demo div is not decorative: it breaks the direct-child relationship
+   of `.markdown > p`, which would otherwise override the example's blocks. */
+.doc-demo {
+  border: 1px solid var(--pg-line);
+  border-radius: var(--ms-radius) var(--ms-radius) 0 0;
+  background: var(--ms-bg-subtle);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.doc-demo > * + * { margin-block-start: 1rem; }
+.doc-example { margin-block-end: 1.5rem; }
+.doc-example > div[class*="codeBlockContainer"] {
+  margin-block-start: -1px;
+  border-radius: 0 0 var(--ms-radius) var(--ms-radius);
 }
 
-  .home-infos {
-    padding: 20px 0;
-  }
-
-  .home-infos .home-infos-bloc .home-infos-picture {
-    max-height: 150px;
-  }
-
-  .home-infos .home-infos-bloc .ms-card{
-    padding: 0 20px;
-  }
+/* A class name broken at the end of a line — "ms-⏎bg-warning" — reads as two
+   names, and the docs line up dozens of them per family. They stay whole: they
+   are identifiers, not prose. Wrapping is only forbidden for inline code, never
+   for blocks, which must be able to scroll. */
+.markdown p > code,
+.markdown li > code,
+.markdown td > code {
+  white-space: nowrap;
 }

@@ -1,0 +1,142 @@
+---
+id: ms-shell
+title: ms-shell
+sidebar_label: ms-shell
+description: Application frame — top bar, side navigation, main region. Accepts size and density.
+keywords: [shell, ms-shell, app layout, sidebar, dashboard, frame, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-shell`
+
+Application frame: top bar, side navigation, main region.
+
+Family: **layout** — it places. It signals nothing, so it takes no intent and
+no variant.
+
+<Example html={`
+<div class="ms-shell ms-sm" style="min-height: 16rem">
+  <aside class="ms-shell-side">
+    <nav class="ms-menu ms-stacked ms-ghost ms-sm" aria-label="Main">
+      <p class="ms-menu-title">Analytics</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link ms-active" href="/docs/intro" aria-current="page">Overview</a></li>
+        <li><a class="ms-menu-link" href="/docs/install">Reports</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <header class="ms-shell-top">
+    <nav class="ms-menu ms-compact" aria-label="Account">
+      <a class="ms-menu-brand" href="/">Dashboard</a>
+    </nav>
+  </header>
+  <main class="ms-shell-main">
+    <h3>Overview</h3>
+    <p>The main region scrolls independently of the sidebar.</p>
+  </main>
+</div>
+`} />
+
+## Why it exists
+
+The recipe it replaces — `ms-grid` plus `ms-col-3` / `ms-col-9` plus
+`ms-pos-sticky` — works. What it does not have is a **name**, and two agents
+asked for "a dashboard layout" would derive two different structures from it.
+Preventing exactly that is the reason the grammar exists.
+
+So the structure is stated once, in named grid areas: the sidebar spans both
+rows, the top bar sits beside it, the main region below.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-shell-main` | **Yes** | The content region |
+| `ms-shell-side` | No | The navigation column |
+| `ms-shell-top` | No | The header bar |
+
+Only `ms-shell-main` is required, and the shell adapts to what is there:
+**without a sidebar** it collapses to a header and content, with no class to
+change.
+
+<Example html={`
+<div class="ms-shell ms-sm" style="min-height: 10rem">
+  <header class="ms-shell-top">
+    <nav class="ms-menu ms-compact" aria-label="Account">
+      <a class="ms-menu-brand" href="/">No sidebar</a>
+    </nav>
+  </header>
+  <main class="ms-shell-main">
+    <p>Header and content only.</p>
+  </main>
+</div>
+`} />
+
+The sidebar is sticky. Order in the DOM does not have to match the visual
+arrangement — the named areas place each part — but see the accessibility note
+below before relying on that.
+
+## On a narrow screen
+
+Below 48 rem the shell folds into three rows and the sidebar returns to the
+flow, above the content. This is the **one place in the framework that uses a
+media query** rather than a container query, and the reason is mechanical: a
+grid cannot query its own width to change its own tracks.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Density | `ms-cozy` `ms-compact` |
+
+Size is the **width of the sidebar**, and like `ms-container` the block
+overrides the generic scale with its own values:
+
+| Class | Sidebar |
+| --- | --- |
+| `ms-xs` | 12 rem |
+| `ms-sm` | 14 rem |
+| `ms-md` | 16 rem — the default |
+| `ms-lg` | 18 rem |
+| `ms-xl` | 22 rem |
+
+## Accessibility
+
+- Use the real elements: `<aside>` for the sidebar, `<header>` for the top
+  bar, `<main>` for the content. Each is a landmark, and landmark navigation
+  is how many screen reader users move around an application.
+- **One `<main>` per page.** The shell does not enforce it; you must.
+- Named grid areas let the DOM order differ from the visual order. Keep them
+  aligned anyway: the tab key and the screen reader follow the DOM, so a
+  sidebar rendered on the left but written last is reached last.
+- A skip link to `#main` above the shell is worth the two lines. Without it,
+  every page starts with the whole sidebar.
+- The main region has a zero minimum width, so a wide table inside it scrolls
+  instead of pushing the page. Do not override that with a fixed width.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-sidebar` `ms-drawer` `ms-offcanvas` | Not block names | `ms-shell` with an `ms-shell-side` |
+| `ms-layout` | Not a block name | `ms-shell`, or `ms-grid` for a grid |
+| `ms-shell` with no `ms-shell-main` | The required part is missing | Add it |
+| `ms-shell ms-primary` | No Intent axis — a layout block signals nothing | A `ms-bg-*` utility on a part |
+| `ms-shell-content` `ms-shell-nav` | Not parts | `ms-shell-main` and `ms-shell-side` |
+| `<div>` for every region | Loses all three landmarks | `<aside>`, `<header>`, `<main>` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-shell",
+  "kind": "block",
+  "family": "layout",
+  "parts": ["ms-shell-main", "ms-shell-side", "ms-shell-top"],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-shell"
+}
+```

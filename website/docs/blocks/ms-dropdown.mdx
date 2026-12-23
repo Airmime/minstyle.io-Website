@@ -1,0 +1,151 @@
+---
+id: ms-dropdown
+title: ms-dropdown
+sidebar_label: ms-dropdown
+description: A menu revealed on demand, built on the popover API. No JavaScript. Accepts size and shape.
+keywords: [dropdown, ms-dropdown, menu, popover, anchor positioning, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-dropdown`
+
+A menu revealed on demand.
+
+Family: **component** — `ms-dropdown-toggle` and `ms-dropdown-menu` are both
+required, and so is the attribute pair that links them.
+
+<Example html={`
+<div class="ms-dropdown">
+  <button class="ms-dropdown-toggle ms-btn ms-outline" type="button" popovertarget="ex-menu">
+    Actions<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+  </button>
+  <ul class="ms-dropdown-menu" popover id="ex-menu">
+    <li><a href="/docs/intro">Edit</a></li>
+    <li><a href="/docs/install">Share</a></li>
+  </ul>
+</div>
+`} />
+
+## The popover API does the work
+
+Opening, closing on an outside click, closing on Escape, and the stacking
+order above everything else — all four are native, and none of them costs a
+line of JavaScript.
+
+That is why this block moved off `<details>`, which V2 and the first V3 drafts
+used: a `<details>` menu could not close on an outside click or on Escape.
+You had to click the toggle again, and a menu left open behind a modal is a
+bug nobody wants to write a script to fix.
+
+### The attribute pair is the structure
+
+```html
+<button popovertarget="menu">…</button>
+<ul popover id="menu">…</ul>
+```
+
+`popovertarget` on the toggle, the matching `id` on the menu, and `popover` on
+the menu. Miss any of the three and the menu stays in the flow, permanently
+open — which is exactly what a missing required part looks like, and what
+`npx minstyle check` reports.
+
+The `id` must be unique on the page. Two dropdowns sharing one is the most
+common way to get a menu that opens under the wrong button.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-dropdown-toggle` | **Yes** | The button that opens the menu |
+| `ms-dropdown-menu` | **Yes** | The panel, carrying `popover` and an `id` |
+
+The toggle carries **no paint of its own**: pair it with `ms-btn` and it takes
+that block's whole vocabulary. The part contributes one thing — the chevron
+rotates when the menu is open, which is the sole reason
+`ms-icon-chevron-down` exists in a framework that otherwise ships no icons.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <div class="ms-dropdown">
+    <button class="ms-dropdown-toggle ms-btn ms-primary ms-sm" type="button" popovertarget="ex-d1">
+      Primary<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+    </button>
+    <ul class="ms-dropdown-menu" popover id="ex-d1">
+      <li><a href="/docs/intro">Duplicate</a></li>
+      <li><a href="/docs/install">Archive</a></li>
+    </ul>
+  </div>
+  <div class="ms-dropdown">
+    <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="ex-d2">
+      Ghost<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+    </button>
+    <ul class="ms-dropdown-menu" popover id="ex-d2">
+      <li><a href="/docs/axes">Rename</a></li>
+      <li><a href="/docs/grammar">Delete</a></li>
+    </ul>
+  </div>
+</div>
+`} />
+
+## Anchoring, and what happens without it
+
+The menu anchors under its toggle through CSS anchor positioning, with
+fallbacks that flip it when it no longer fits — up when it would overflow the
+bottom of the viewport, and across when it would overflow the side. That is
+the second thing `<details>` could not do: its menu ran off the screen.
+
+Where anchor positioning is unsupported, those declarations are simply invalid
+and drop. The menu then renders in the popover layer without following its
+toggle — degraded, but open, closable and usable.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+
+**No Intent and no Variant.** Both are carried by the `ms-btn` acting as the
+toggle — the block itself is a positioning wrapper, and painting it would
+produce two competing surfaces.
+
+## Accessibility
+
+- The popover API manages focus and Escape. Do not re-implement either; you
+  will fight it.
+- The toggle needs a name. Text is best; an icon-only toggle needs
+  `aria-label`.
+- Do not add `role="menu"` and `role="menuitem"`. Those roles are for
+  application menus with arrow-key navigation, and adding them without the
+  keyboard handling makes the menu *worse* — screen readers stop announcing
+  the links as links and start promising a widget that does not exist.
+- Links in the menu are links; actions are `<button>`s. A destructive action
+  behind an `href="#"` is not reachable by keyboard in a useful way.
+- Keep the menu short. A popover with thirty entries is a page.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| Missing `popover` / `popovertarget` / `id` | The menu stays in flow, permanently open | All three attributes |
+| The same `id` on two dropdowns | The menu opens under the wrong toggle | A unique `id` each |
+| `ms-dropdown ms-primary` | No Intent axis — the toggle carries it | `ms-btn ms-primary` on the toggle |
+| `ms-dropdown ms-outline` | No Variant axis either | `ms-btn ms-outline` on the toggle |
+| `ms-dropdown-item` | Not a part — the links are styled from the menu | Nothing to add |
+| `ms-select` `ms-combobox` | Not block names, and not this thing | `<select>` in an `ms-field` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-dropdown",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-dropdown-menu", "ms-dropdown-toggle"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-dropdown\"><button class=\"ms-dropdown-toggle ms-btn ms-outline\" type=\"button\" popovertarget=\"menu\">Actions<span class=\"ms-icon-chevron-down\" aria-hidden=\"true\"></span></button><ul class=\"ms-dropdown-menu\" popover id=\"menu\"><li><a href=\"/edit\">Edit</a></li></ul></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-dropdown"
+}
+```

@@ -1,0 +1,121 @@
+---
+id: ms-gauge
+title: ms-gauge
+sidebar_label: ms-gauge
+description: A single ratio, drawn as a dial. The value goes in --ms-value, from 0 to 1. Accepts intent and size.
+keywords: [gauge, ms-gauge, dial, radial, donut, ratio, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-gauge`
+
+A single ratio, drawn as a dial.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<div class="ms-gauge" style="--ms-value: 0.72" role="img" aria-label="Completion: 72%">72%</div>
+`} />
+
+## The value is a custom property
+
+`--ms-value`, normalised from **0 to 1**. Not a percentage, not a count out of
+some maximum: one number, one scale, on every block that takes a value.
+`ms-rating` and `ms-bar` read the same property the same way.
+
+That is a grammar decision, not a styling one. A value is data, and data does
+not belong in a class name — `ms-gauge-72` would put a number into a finite
+vocabulary and make it infinite. Custom properties carry values; classes carry
+appearance.
+
+```html
+<div class="ms-gauge" style="--ms-value: 0.4" role="img" aria-label="40%">40%</div>
+```
+
+The **text inside the node is yours**. The dial does not generate the label,
+so you can write `72%`, `18/25`, or nothing at all.
+
+## Not a progress bar
+
+`ms-progress` is about a task advancing. `ms-gauge` is about a ratio that is
+simply true right now — quota used, score, share of a total. If the number
+will keep climbing until the work is done, you want the bar.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-flex-wrap">
+  <div class="ms-gauge ms-success" style="--ms-value: 0.92" role="img" aria-label="Uptime: 92%">92%</div>
+  <div class="ms-gauge ms-warning" style="--ms-value: 0.61" role="img" aria-label="Storage used: 61%">61%</div>
+  <div class="ms-gauge ms-danger" style="--ms-value: 0.18" role="img" aria-label="Credits left: 18%">18%</div>
+</div>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+Size scales the diameter and the label together; the ring keeps its
+thickness, so a small gauge stays legible.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-items-center ms-flex-wrap">
+  <div class="ms-gauge ms-xs" style="--ms-value: 0.5" role="img" aria-label="50%, extra small">50%</div>
+  <div class="ms-gauge ms-md" style="--ms-value: 0.5" role="img" aria-label="50%, medium">50%</div>
+  <div class="ms-gauge ms-xl" style="--ms-value: 0.5" role="img" aria-label="50%, extra large">50%</div>
+</div>
+`} />
+
+### `ms-gradient`
+
+The brand intent paints the arc as a ramp, sweeping from one end of the brand
+colours to the other as the value grows. The starting cap picks up the first
+colour of the ramp rather than the flat intent — otherwise it reads as a dark
+dot stuck on a light arc.
+
+<Example html={`
+<div class="ms-gauge ms-gradient ms-lg" style="--ms-value: 0.78" role="img" aria-label="Score: 78 out of 100">78</div>
+`} />
+
+## Accessibility
+
+- The dial is a drawing. Give the node `role="img"` and an `aria-label` that
+  states the value in words — the arc says nothing to a screen reader, and
+  neither does the bare number `72` without its unit.
+- **Under `forced-colors` the conic gradient and the mask do not render.** The
+  block falls back to a plain circle with a border, and the text at the centre
+  carries the information — which is what it was already doing for assistive
+  technology.
+- Colour must not be the only thing separating "fine" from "critical". A red
+  gauge and a green gauge at the same value are identical to a large share of
+  readers; put the state in the label.
+- At `--ms-value: 0` the starting cap stays visible. That is deliberate — it
+  marks the origin of the arc, and no dial loses anything by showing where it
+  begins.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-gauge` with no `--ms-value` | The dial reads 0 and shows only its origin cap | Set `--ms-value` between 0 and 1 |
+| `style="--ms-value: 72"` | The scale is 0 to 1, not 0 to 100 | `--ms-value: 0.72` |
+| `ms-donut` `ms-radial` `ms-progress-circle` | Not block names | `ms-gauge` |
+| `ms-gauge-72` | A value is not a class — that is what makes a vocabulary infinite | `--ms-value: 0.72` |
+| `ms-gauge ms-outline` | No Variant axis on this block | Drop it |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-gauge",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-gauge\" style=\"--ms-value: 0.72\" role=\"img\" aria-label=\"Completion: 72%\">72%</div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-gauge"
+}
+```

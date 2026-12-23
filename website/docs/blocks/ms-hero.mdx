@@ -1,0 +1,185 @@
+---
+id: ms-hero
+title: ms-hero
+sidebar_label: ms-hero
+description: The opening block of a page — headline, pitch, call to action. Accepts intent, size, variant and density.
+keywords: [hero, ms-hero, banner, headline, landing, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-hero`
+
+The opening block of a page: headline, pitch, call to action.
+
+Family: **component** — `ms-hero-body` is required, so the class alone is not
+a complete render.
+
+<Example html={`
+<section class="ms-hero">
+  <div class="ms-hero-body">
+    <h2 class="ms-hero-title">The CSS framework your agent gets right on the first try.</h2>
+    <p class="ms-hero-subtitle">Semantic components, zero runtime JavaScript.</p>
+    <p class="ms-hero-text"><a class="ms-btn ms-lg" href="/docs/install">Get started</a></p>
+  </div>
+</section>
+`} />
+
+## The body is the content, the block is the band
+
+`ms-hero` is a full-width band that centres whatever it holds. All the
+padding, and all the vertical rhythm between title, subtitle and actions,
+lives in `ms-hero-body` — which is why it is required.
+
+That split is what makes the background image work: the image fills the band
+absolutely, and the body floats above it in flow.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-hero-body` | **Yes** | The centred column that holds everything |
+| `ms-hero-title` | No | The headline |
+| `ms-hero-subtitle` | No | The line under the headline |
+| `ms-hero-eyebrow` | No | The short uppercase line **above** the headline |
+| `ms-hero-text` | No | A paragraph of running text |
+| `ms-hero-actions` | No | The centred row of calls to action |
+| `ms-hero-image` | No | A background photograph, absolutely positioned |
+| `ms-hero-overlay` | No | The scrim that makes text readable over the image |
+
+`ms-hero-eyebrow` is the least guessable name in the framework, and it is kept
+for want of an equivalent: `ms-hero-subtitle` follows the title, and a badge
+is a pill. It is uppercase and letterspaced rather than bold, so it announces
+the section without competing with the headline.
+
+<Example html={`
+<section class="ms-hero ms-soft ms-primary">
+  <div class="ms-hero-body">
+    <p class="ms-hero-eyebrow">Version 3.0</p>
+    <h2 class="ms-hero-title">A vocabulary you can check</h2>
+    <p class="ms-hero-subtitle">336 class names, and a validator that knows all of them.</p>
+    <div class="ms-hero-actions">
+      <a class="ms-btn ms-lg ms-primary" href="/docs/install">Install</a>
+      <a class="ms-btn ms-lg ms-outline" href="/docs/grammar">Read the grammar</a>
+    </div>
+  </div>
+</section>
+`} />
+
+## Over a photograph
+
+Add `ms-hero-image` for the picture and `ms-hero-overlay` for the scrim. The
+overlay is what makes the text legible, and it is not optional in practice: a
+headline on a bare photograph is unreadable on some part of some image, every
+time.
+
+The scrim is a **uniform fill, not a gradient**. The body is centred, so the
+text can land anywhere in the frame — a gradient would only keep its promise
+at the bottom edge, which is nowhere the text actually sits. The value is
+measured, not estimated: against the lightest possible photograph, pure white,
+it still leaves 6.71:1 for the light text, and that figure is re-checked on
+every build.
+
+<Example html={`
+<section class="ms-hero">
+  <img class="ms-hero-image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 6'%3E%3Crect width='16' height='6' fill='%23c8c8c8'/%3E%3C/svg%3E">
+  <div class="ms-hero-overlay"></div>
+  <div class="ms-hero-body">
+    <h2 class="ms-hero-title">Readable over anything</h2>
+    <p class="ms-hero-subtitle">The scrim is measured against pure white.</p>
+  </div>
+</section>
+`} />
+
+Adding the overlay switches the title and subtitle to light text
+automatically — you do not add a colour utility on top.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-soft` |
+| Density | `ms-cozy` `ms-compact` |
+
+**No Shape axis.** A hero spans the full width of the page and touches both
+edges, so a corner radius is not visible. **No Orientation** either: the body
+is a centred column by definition.
+
+Size drives the headline — `ms-hero-title` scales from the fluid display size
+— and the band's padding follows.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <section class="ms-hero ms-xs ms-soft ms-info">
+    <div class="ms-hero-body"><h3 class="ms-hero-title">Extra small</h3></div>
+  </section>
+  <section class="ms-hero ms-lg ms-soft ms-info">
+    <div class="ms-hero-body"><h3 class="ms-hero-title">Large</h3></div>
+  </section>
+</div>
+`} />
+
+### `ms-gradient`
+
+On this block the brand intent paints the **headline** rather than the band —
+a full-width gradient surface is a wall of colour, and the title is where the
+mark belongs.
+
+<Example html={`
+<section class="ms-hero ms-gradient">
+  <div class="ms-hero-body">
+    <h2 class="ms-hero-title">The brand mark, on the words</h2>
+    <p class="ms-hero-subtitle">Not on the band behind them.</p>
+  </div>
+</section>
+`} />
+
+## Accessibility
+
+- One `<h1>` per page. If the hero holds it, no other block may — and if the
+  page title lives elsewhere, the hero headline is an `<h2>`. `ms-hero-title`
+  is a class; it decides nothing about the outline.
+- `ms-hero-image` is background decoration: `alt=""`. If the picture carries
+  information the text does not, it is content and does not belong behind a
+  headline.
+- Keep the overlay whenever there is an image. Without it, contrast depends on
+  which photograph the CMS served that day.
+- Calls to action are links when they navigate and buttons when they act — the
+  same rule as anywhere else. A hero full of `<div>`s that scroll on click is
+  unreachable by keyboard.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-hero` with no `ms-hero-body` | The required part is missing; nothing is padded or centred | Wrap the content |
+| `ms-hero ms-rounded` | No Shape axis — a full-width band has no visible corners | Drop it |
+| `ms-hero ms-outline` | The Variant axis here is `ms-solid` / `ms-soft` | Keep one of the two |
+| `ms-hero-cta` `ms-hero-buttons` | Not parts | `ms-hero-actions` |
+| `ms-hero-tagline` | Not a part | `ms-hero-subtitle`, or `ms-hero-eyebrow` above the title |
+| `ms-banner` `ms-jumbotron` `ms-masthead` | Not block names | `ms-hero` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-hero",
+  "kind": "block",
+  "family": "component",
+  "parts": [
+    "ms-hero-actions",
+    "ms-hero-body",
+    "ms-hero-eyebrow",
+    "ms-hero-image",
+    "ms-hero-overlay",
+    "ms-hero-subtitle",
+    "ms-hero-text",
+    "ms-hero-title"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+}
+```

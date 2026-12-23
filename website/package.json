@@ -1,6 +1,6 @@
 {
-  "name": "website",
-  "version": "2.0.1",
+  "name": "minstyle.io-website",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
@@ -11,31 +11,42 @@
     "clear": "docusaurus clear",
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids"
+    "write-heading-ids": "docusaurus write-heading-ids",
+    "typecheck": "tsc",
+    "sync:css": "cp ../../minstyle.io/dist/minstyle.min.css static/css/minstyle.min.css && cp ../../minstyle.io/dist/minstyle.classes.json static/minstyle.classes.json",
+    "check:coverage": "node scripts/coverage.mjs",
+    "check:classes": "npm run build && node ../../minstyle.io/bin/minstyle.mjs check build --manifest=static/minstyle.classes.json",
+    "check:all": "npm run build && npm run check:coverage && node ../../minstyle.io/bin/minstyle.mjs check build --manifest=static/minstyle.classes.json"
   },
   "dependencies": {
-    "@docusaurus/core": "^2.4.1",
-    "@docusaurus/plugin-google-analytics": "^2.4.1",
-    "@docusaurus/plugin-sitemap": "^2.4.1",
-    "@docusaurus/preset-classic": "^2.4.1",
-    "@docusaurus/theme-live-codeblock": "^2.4.1",
-    "@docusaurus/theme-search-algolia": "^2.4.1",
-    "@mdx-js/react": "^1.6.21",
-    "clsx": "^1.1.1",
-    "prism-react-renderer": "^1.2.1",
-    "react": "^17.0.1",
-    "react-dom": "^17.0.1"
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/faster": "3.10.2",
+    "@docusaurus/plugin-client-redirects": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "^3.0.0",
+    "clsx": "^2.0.0",
+    "prism-react-renderer": "^2.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/react": "^19.0.0",
+    "typescript": "~6.0.2"
   },
   "browserslist": {
     "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
+      "supports css-cascade-layers and supports css-lch-lab and not dead"
     ],
     "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
     ]
+  },
+  "engines": {
+    "node": ">=20.0"
   }
 }

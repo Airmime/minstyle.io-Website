@@ -1,0 +1,120 @@
+---
+id: ms-line
+title: ms-line
+sidebar_label: ms-line
+description: A line chart drawn from a table. Each row carries --ms-from and --ms-to. Accepts intent and size.
+keywords: [line, ms-line, chart, line chart, sparkline, data, table, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-line`
+
+A line chart drawn from a `<table>`.
+
+Family: **component** — the tag structure is the block: a `<table>` with a
+`<caption>`, a `<tbody>`, and one row per point.
+
+<Example html={`
+<table class="ms-line">
+  <caption>Signups by month</caption>
+  <tbody>
+    <tr style="--ms-from: 0.45; --ms-to: 0.45"><th scope="row">Jan</th><td>1,240</td></tr>
+    <tr style="--ms-from: 0.45; --ms-to: 0.4"><th scope="row">Feb</th><td>1,180</td></tr>
+    <tr style="--ms-from: 0.4; --ms-to: 0.62"><th scope="row">Mar</th><td>1,720</td></tr>
+    <tr style="--ms-from: 0.62; --ms-to: 0.88"><th scope="row">Apr</th><td>2,460</td></tr>
+  </tbody>
+</table>
+`} />
+
+## Two values per row
+
+A bar stands on its own; a **segment needs two ends**. So each row carries:
+
+- `--ms-from` — the previous point's value,
+- `--ms-to` — its own, the one the cell states in plain text.
+
+Both normalised from 0 to 1. The first row sets them equal: there is no
+previous point, so the line starts flat at its own height.
+
+```
+--ms-from: <previous> / max
+--ms-to:   <own> / max
+```
+
+Describing the segment entirely from the row is what removes the cap on the
+number of points: no rule is indexed to a position, and CSS never has to look
+at a neighbouring element.
+
+Yes, every value is written twice — once as `--ms-to` on its row and once as
+`--ms-from` on the next. That is the price of a chart with no JavaScript, and
+it is a loop of two lines wherever you generate the markup.
+
+## Same contract as `ms-bar`
+
+The data lives in a table, so the text alternative is free: CSS off, the page
+shows a readable, navigable table of figures; CSS on, the same markup is a
+plotted line.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+Size is the height of the plot. No Variant, no Shape.
+
+<Example html={`
+<table class="ms-line ms-primary ms-sm">
+  <caption>Build time, per week</caption>
+  <tbody>
+    <tr style="--ms-from: 0.8; --ms-to: 0.8"><th scope="row">W1</th><td>2.4s</td></tr>
+    <tr style="--ms-from: 0.8; --ms-to: 0.62"><th scope="row">W2</th><td>1.9s</td></tr>
+    <tr style="--ms-from: 0.62; --ms-to: 0.5"><th scope="row">W3</th><td>1.5s</td></tr>
+    <tr style="--ms-from: 0.5; --ms-to: 0.34"><th scope="row">W4</th><td>1.0s</td></tr>
+  </tbody>
+</table>
+`} />
+
+## Accessibility
+
+- **`<caption>` names the chart.** Without it the table is announced with no
+  subject.
+- `scope="row"` on every label cell.
+- **Under `forced-colors` the block reverts to a plain table.** The line is
+  drawn with borders and pseudo-elements, which do not survive; the figures
+  do.
+- The dot on each point is decorative. Nothing is announced for it, and
+  nothing should be — the value is already in the cell.
+- One series per chart. There is no multi-line support, and stacking two
+  `ms-line` tables on top of each other produces a picture nobody can read.
+  If you need several series, you need a charting library.
+- Do not use this for a sparkline with no labels. The block's whole argument
+  is that the numbers are present and readable.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-chart` `ms-graph` `ms-sparkline` | Not block names | `ms-line` |
+| `--ms-value` on the row | That is `ms-bar`'s property | `--ms-from` and `--ms-to` |
+| Only `--ms-to` | The segment has no starting height; it draws from zero | Set both |
+| `style="--ms-to: 1720"` | The scale is 0 to 1 | Divide by your maximum |
+| `ms-line` with no `<caption>` | Announced as an unnamed table | Add one |
+| Two `<td>`s per row | The block reads one figure per point | One value cell |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-line",
+  "kind": "block",
+  "family": "component",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<table class=\"ms-line\"><caption>Signups by month</caption><tbody><tr style=\"--ms-from: 0.45; --ms-to: 0.45\"><th scope=\"row\">Jan</th><td>1,240</td></tr></tbody></table>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-line"
+}
+```

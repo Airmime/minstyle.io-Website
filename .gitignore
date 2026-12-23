@@ -210,3 +210,10 @@ $RECYCLE.BIN/
 
 # End of https://www.gitignore.io/api/node,linux,macos,windows
 website/build/*
+
+# Internal planning documents — never published
+/planning-v3/
+/planning-v3-claude/
+
+# Local tooling
+.idea/

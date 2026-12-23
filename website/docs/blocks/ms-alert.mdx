@@ -1,0 +1,152 @@
+---
+id: ms-alert
+title: ms-alert
+sidebar_label: ms-alert
+description: A short message about the state of the page, or about the last action. Accepts intent, size, variant, shape, density and orientation.
+keywords: [alert, ms-alert, notification, status, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-alert`
+
+A short message about the state of the page, or about the last action.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<div class="ms-alert" role="status"><strong>Saved.</strong></div>
+`} />
+
+## Which role
+
+The class draws the box. What makes it an alert to a screen reader is the
+role, and the choice between the two is about interruption:
+
+- `role="status"` is announced **when the user gets there**. Use it for the
+  ordinary outcome of an action — saved, copied, sent.
+- `role="alert"` **interrupts** whatever is being read. Reserve it for
+  something the user must handle now: a failed payment, a session about to
+  expire.
+
+Both are live regions, so both must be **in the DOM before the message
+arrives**. An alert inserted and populated in the same frame is often missed
+entirely: render the empty container, then fill it.
+
+An alert that is on the page at load time and never changes is neither. Drop
+the role and let it be read in document order.
+
+## No parts
+
+`ms-alert` has none, and that is deliberate. The title is a `<strong>`, and a
+dismiss button is an `ms-btn` — both already have a name and a behaviour, and
+wrapping them in `ms-alert-title` or `ms-alert-close` would only add a second
+way to say the same thing.
+
+<Example html={`
+<div class="ms-alert ms-danger ms-inline" role="alert">
+  <div>
+    <strong>Payment declined.</strong>
+    <p>Your card was not charged. Try another payment method.</p>
+  </div>
+  <button class="ms-btn ms-sm ms-ghost" type="button" aria-label="Dismiss">
+    <span class="ms-icon-x" aria-hidden="true"></span>
+  </button>
+</div>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-soft` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+Within one axis the values conflict — an alert takes at most one. Across axes
+they combine freely.
+
+### Intent
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-2">
+  <div class="ms-alert ms-success ms-soft" role="status"><strong>Deployed to production.</strong></div>
+  <div class="ms-alert ms-warning ms-soft" role="status"><strong>Two checks are still running.</strong></div>
+  <div class="ms-alert ms-danger ms-soft" role="alert"><strong>Build failed.</strong></div>
+  <div class="ms-alert ms-info ms-soft" role="status"><strong>A new version is available.</strong></div>
+</div>
+`} />
+
+Pick the intent from what the message **means**, never from the colour you
+want. An alert that says "saved" in red is read as a failure by everyone
+skimming, and the words lose to the colour every time.
+
+### Variant
+
+`ms-ghost` is the one value of the Variant axis this block refuses: with no
+surface and no border, the alert would be indistinguishable from a paragraph.
+`npx minstyle check` does not catch it — nothing in the CSS makes it an
+error — but nothing renders either.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-2">
+  <div class="ms-alert ms-info ms-solid" role="status"><strong>Solid.</strong></div>
+  <div class="ms-alert ms-info ms-outline" role="status"><strong>Outline.</strong></div>
+  <div class="ms-alert ms-info ms-soft" role="status"><strong>Soft.</strong></div>
+</div>
+`} />
+
+### Orientation
+
+`ms-stacked` is the default: title above, body below. `ms-inline` puts the
+children on one row and centres them vertically — that is the shape to use
+when the alert carries a trailing action.
+
+<Example html={`
+<div class="ms-alert ms-primary ms-soft ms-inline" role="status">
+  <strong class="ms-flex-grow-1">Your trial ends in three days.</strong>
+  <a class="ms-btn ms-sm ms-primary" href="/pricing">Choose a plan</a>
+</div>
+`} />
+
+## Accessibility
+
+- The role carries the meaning; the colour does not. `ms-danger` is invisible
+  to a screen reader and to anyone who cannot separate red from green — the
+  text must say what happened on its own.
+- A dismiss button whose label is an icon needs `aria-label`. Without it the
+  button is announced as "button" and nothing else.
+- Do not put a live region on a container that also holds unrelated content:
+  every change inside it will be announced, including the parts that did not
+  change.
+- Contrast on a filled alert is **derived, not chosen**: the text colour is
+  computed from the fill in OKLCH, so retheming cannot produce an unreadable
+  message.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-alert-danger` | Composed name — `danger` is an axis word, so it can never be a part | `ms-alert ms-danger` |
+| `ms-alert-title` | `ms-alert` has no parts | A plain `<strong>` |
+| `ms-alert ms-ghost` | The Variant axis on this block stops at `ms-soft` | `ms-soft` |
+| `ms-alert ms-solid ms-soft` | Two values from the Variant axis | Keep one |
+| `ms-notification` | Not a block name | `ms-alert` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-alert",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-alert\" role=\"status\"><strong>Saved.</strong></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-alert"
+}
+```

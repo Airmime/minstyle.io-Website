@@ -1,0 +1,136 @@
+---
+id: ms-grid
+title: ms-grid
+sidebar_label: ms-grid
+description: Twelve-column grid. Children carry ms-col-* classes. Takes no axis at all.
+keywords: [grid, ms-grid, columns, layout, container query, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-grid`
+
+Twelve-column grid. Children carry `ms-col-*`.
+
+Family: **layout** — it places. It signals nothing, so it takes no intent and
+no variant.
+
+<Example html={`
+<div class="ms-grid">
+  <div class="ms-col-4 ms-bg-muted ms-p-3">4</div>
+  <div class="ms-col-4 ms-bg-muted ms-p-3">4</div>
+  <div class="ms-col-4 ms-bg-muted ms-p-3">4</div>
+  <div class="ms-col-6 ms-bg-muted ms-p-3">6</div>
+  <div class="ms-col-3 ms-bg-muted ms-p-3">3</div>
+  <div class="ms-col-3 ms-bg-muted ms-p-3">3</div>
+</div>
+`} />
+
+## Two behaviours, one class
+
+**Without any `ms-col-*`**, the children are equal columns that wrap on their
+own. No width to declare, no breakpoint to pick — this is the common case and
+it needs nothing:
+
+<Example html={`
+<div class="ms-grid">
+  <div class="ms-bg-muted ms-p-3">Equal</div>
+  <div class="ms-bg-muted ms-p-3">Equal</div>
+  <div class="ms-bg-muted ms-p-3">Equal</div>
+</div>
+`} />
+
+**As soon as one child asks for a width**, the grid switches to twelve tracks
+and every child is placed against them. That switch is automatic — there is no
+`ms-grid-12` to write.
+
+## It wraps on its own width, not the window's
+
+The grid is its **own container query context**. A grid nested in a
+half-column wraps when *it* becomes narrow, not when the page does — which is
+the one thing media queries could never do.
+
+The threshold is 30 rem, and the number is deliberate: at 40 rem, a grid
+placed in a half-column of a 1000 px page would still wrap, which defeats the
+point of nesting. Below it, every child takes the full row.
+
+<Example html={`
+<div class="ms-grid">
+  <div class="ms-col-6">
+    <div class="ms-grid">
+      <div class="ms-col-6 ms-bg-muted ms-p-2">Nested</div>
+      <div class="ms-col-6 ms-bg-muted ms-p-2">Nested</div>
+    </div>
+  </div>
+  <div class="ms-col-6 ms-bg-muted ms-p-3">Half the page</div>
+</div>
+`} />
+
+## The columns
+
+`ms-col-1` through `ms-col-12`, on the children. They are **utilities**, not
+parts — they live in the layout layer and they only mean anything inside a
+grid.
+
+The gap is a token, and `ms-gap-*` overrides it:
+
+<Example html={`
+<div class="ms-grid ms-gap-1">
+  <div class="ms-col-3 ms-bg-muted ms-p-2">Tight</div>
+  <div class="ms-col-3 ms-bg-muted ms-p-2">Tight</div>
+  <div class="ms-col-3 ms-bg-muted ms-p-2">Tight</div>
+  <div class="ms-col-3 ms-bg-muted ms-p-2">Tight</div>
+</div>
+`} />
+
+## No axes at all
+
+This is the only block in the framework that accepts **none of the eight
+axes**. There is no size, no shape, no density: a grid has no surface, no
+text and no padding of its own. Everything it could vary belongs to the
+children or to the gap utility.
+
+It is also what replaced V2's 70 kB of compiled Bootstrap, and with it the
+`ms-{0..9}` namespace collision — which is why `ms-1` is a reserved name that
+will never exist.
+
+## Accessibility
+
+- **Source order is reading order.** CSS Grid lets you place a child anywhere,
+  but a screen reader and the tab key follow the DOM. If the visual order and
+  the DOM order disagree, keyboard users get a tab sequence that jumps around
+  the screen.
+- The grid has no semantics. Put it on a `<div>`, or on the sectioning element
+  you were writing anyway.
+- Do not use it for tabular data. Rows and columns of figures need `<table>`
+  and its headers; a grid of divs announces nothing about which column a value
+  is in.
+- The automatic wrap means you rarely need to hide anything at small widths.
+  Reach for `ms-d-none` sparingly — content that disappears on a phone is
+  content some users never get.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-grid ms-primary` | The block takes no axis at all | A `ms-bg-*` utility on a child |
+| `ms-grid ms-lg` | No Size axis either | `ms-container ms-lg` around it |
+| `ms-row` `ms-columns` `ms-layout` | Not block names | `ms-grid`, or `ms-shell` for a page frame |
+| `ms-col-4` outside a grid | The class only means something in one | Put it in an `ms-grid` |
+| `ms-col-13` | The grid has twelve tracks | 1 to 12 |
+| `ms-grid` for tabular data | A grid says nothing about rows and columns | `ms-table` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-grid",
+  "kind": "block",
+  "family": "layout",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-grid\"><div class=\"ms-col-4\">1</div><div class=\"ms-col-4\">2</div><div class=\"ms-col-4\">3</div></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-grid"
+}
+```

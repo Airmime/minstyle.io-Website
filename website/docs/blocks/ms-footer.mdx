@@ -1,0 +1,139 @@
+---
+id: ms-footer
+title: ms-footer
+sidebar_label: ms-footer
+description: The page footer — brand, link columns, legal line. Accepts size and density.
+keywords: [footer, ms-footer, site footer, links, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-footer`
+
+The page footer: brand, link columns, legal line.
+
+Family: **layout** — every one of its five parts is optional, so the class
+alone is a complete render. It places; it signals nothing.
+
+<Example html={`
+<footer class="ms-footer">
+  <div class="ms-grid ms-gap-6">
+    <div class="ms-footer-brand ms-col-4">
+      <strong>minstyle.io</strong>
+      <p>Agent-native CSS framework.</p>
+    </div>
+    <nav class="ms-col-4" aria-label="Documentation">
+      <h3 class="ms-footer-title">Documentation</h3>
+      <ul class="ms-footer-list">
+        <li><a class="ms-footer-link" href="/docs/intro">Getting started</a></li>
+        <li><a class="ms-footer-link" href="/docs/grammar">Grammar</a></li>
+      </ul>
+    </nav>
+    <nav class="ms-col-4" aria-label="Project">
+      <h3 class="ms-footer-title">Project</h3>
+      <ul class="ms-footer-list">
+        <li><a class="ms-footer-link" href="/docs/migration">Migration</a></li>
+        <li><a class="ms-footer-link" href="https://github.com/Airmime/minstyle.io">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ms-footer-bottom">
+    <p>© 2026 minstyle.io</p>
+    <p>MIT License</p>
+  </div>
+</footer>
+`} />
+
+## The parts do not lay anything out
+
+Columns are `ms-grid`'s job, and the footer does not duplicate it. Its five
+parts handle only what composition cannot: neutralising a list, un-underlining
+a link, separating the legal line.
+
+That is also why a one-line footer needs none of them:
+
+<Example html={`
+<footer class="ms-footer ms-compact">
+  <p>© 2026 minstyle.io — MIT License</p>
+</footer>
+`} />
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-footer-brand` | No | The product name and its one-line description |
+| `ms-footer-title` | No | The heading of a link column |
+| `ms-footer-list` | No | The `<ul>` of links, list markers removed |
+| `ms-footer-link` | No | One link — underline dropped, restored on hover |
+| `ms-footer-bottom` | No | The legal line, separated by a rule |
+
+The naming deliberately mirrors `ms-menu`: brand, title, list, link. Two
+navigation bars naming the same roles differently would force anyone — human
+or model — to memorise a lookup table.
+
+`ms-footer-title` is **not** styled like `ms-menu-title`: no uppercase, no
+letterspacing. That one separates groups inside a bar; this one heads a column
+and reads like a heading.
+
+## Why the links lose their underline
+
+In a column of links, position already identifies them as links — WCAG 1.4.1
+is satisfied without the underline. It comes back on hover, where it becomes
+the non-colour cue again.
+
+The link colour is `inherit`, not the muted token, so a footer repainted with
+a `ms-bg-*` utility keeps its links legible.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Density | `ms-cozy` `ms-compact` |
+
+Size is the **vertical padding** of the band. No Intent, no Variant, no Shape:
+a footer spans the page and reports nothing.
+
+## Accessibility
+
+- Use the `<footer>` element. It is the `contentinfo` landmark, and screen
+  reader users navigate to it directly.
+- Each column of links is a `<nav>` with its own `aria-label`. Three unnamed
+  navigation landmarks in one footer are indistinguishable in a landmark list.
+- `ms-footer-title` goes on a real heading — `<h2>` or `<h3>` depending on the
+  page — so the columns show up in the heading outline.
+- `ms-active` works on `ms-footer-link` for the current page; add
+  `aria-current="page"` beside it.
+- Keep the footer at the end of the DOM. A footer positioned last visually but
+  early in the markup is announced in the wrong place.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-footer-column` `ms-footer-nav` | Not parts — columns are `ms-grid`'s job | `ms-col-*` inside an `ms-grid` |
+| `ms-footer-copyright` | Not a part | `ms-footer-bottom` |
+| `ms-footer ms-primary` | No Intent axis — a layout block signals nothing | `ms-bg-primary` as a utility |
+| `ms-footer ms-outline` | No Variant axis either | Drop it |
+| `<div class="ms-footer">` | Loses the `contentinfo` landmark | `<footer class="ms-footer">` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-footer",
+  "kind": "block",
+  "family": "layout",
+  "parts": [
+    "ms-footer-bottom",
+    "ms-footer-brand",
+    "ms-footer-link",
+    "ms-footer-list",
+    "ms-footer-title"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-footer"
+}
+```

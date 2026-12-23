@@ -1,0 +1,159 @@
+---
+id: ms-table
+title: ms-table
+sidebar_label: ms-table
+description: Tabular data. Accepts size, variant and density.
+keywords: [table, ms-table, data, rows, columns, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-table`
+
+Tabular data.
+
+Family: **component** — it imposes a tag structure, so the class alone is not
+enough.
+
+<Example html={`
+<table class="ms-table">
+  <caption>Orders</caption>
+  <thead>
+    <tr><th scope="col">Ref.</th><th scope="col">Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A-01</td><td>Paid</td></tr>
+    <tr><td>A-02</td><td>Refunded</td></tr>
+  </tbody>
+</table>
+`} />
+
+## One class, on the table
+
+Cells, rows and headers are styled **from the block**. There is no
+`ms-table-row`, no `ms-table-cell`, no `ms-table-head`: the tags already say
+all of that, and the class list stays one entry long however many rows you
+have.
+
+The consequence is worth stating: a bare `<table>` with no class stays
+unstyled. The framework does not repaint tables that arrive from a Markdown
+renderer or a CMS field.
+
+## Signals nothing
+
+No Intent axis. Meaning in a table belongs to the **cells**, not to the table
+— one refunded order does not make the table dangerous. Put an `ms-badge` in
+the cell:
+
+<Example html={`
+<table class="ms-table">
+  <caption>Recent runs</caption>
+  <thead>
+    <tr><th scope="col">Commit</th><th scope="col">Duration</th><th scope="col">Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>7a1bb8f</code></td><td>38s</td><td><span class="ms-badge ms-sm ms-success">Passed</span></td></tr>
+    <tr><td><code>6baaccf</code></td><td>41s</td><td><span class="ms-badge ms-sm ms-danger">Failed</span></td></tr>
+    <tr><td><code>de66099</code></td><td>36s</td><td><span class="ms-badge ms-sm ms-warning">Flaky</span></td></tr>
+  </tbody>
+</table>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-outline` |
+| Density | `ms-cozy` `ms-compact` |
+
+**No Shape axis**: a radius on a table breaks `border-collapse`, which is what
+gives the rows their single-pixel separators. If you want rounded corners, put
+the table in a container that has them and clips.
+
+`ms-outline` adds the outer frame; without it the table is a stack of
+horizontal rules, which is the right default inside a card that already has
+a border.
+
+<Example html={`
+<table class="ms-table ms-outline ms-compact ms-sm">
+  <caption>Compact and framed</caption>
+  <thead>
+    <tr><th scope="col">Key</th><th scope="col">Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Budget</td><td>57.0 kB</td></tr>
+    <tr><td>Actual</td><td>56.8 kB</td></tr>
+    <tr><td>Gzip</td><td>10.9 kB</td></tr>
+  </tbody>
+</table>
+`} />
+
+## Striped rows
+
+V2 had `ms-striped`. It is gone: the scope was one component, and the
+grammar's rule is that a modifier applies to every block accepting its axis.
+Three lines of your own CSS replace it:
+
+```css
+.ms-table tbody tr:nth-child(even) {
+  background-color: var(--ms-bg-subtle);
+}
+```
+
+`--ms-bg-subtle` is a framework token, so the stripes follow the theme and the
+dark mode without any further work.
+
+## Wide tables
+
+A table does not shrink below its content. On a narrow screen, put it in a
+container that scrolls, and make that container focusable so a keyboard user
+can reach the scroll:
+
+```html
+<div style="overflow-x: auto" tabindex="0" role="region" aria-label="Orders">
+  <table class="ms-table">…</table>
+</div>
+```
+
+## Accessibility
+
+- **`<caption>` first**, inside the table. It is the table's accessible name,
+  and it is announced before the contents — a table with no caption is
+  announced as "table" and nothing else.
+- **`scope` on every header.** `scope="col"` in the head, `scope="row"` on the
+  first cell of a row when the rows are named. Without it, a screen reader
+  cannot tell the user which column a cell belongs to.
+- Do not use a table for layout. Everything here assumes the rows and columns
+  mean something; `ms-grid` is for arrangement.
+- Row hover is a pointer affordance only. If a row is clickable, the target
+  must be a link or a button inside it — a `<tr>` with an `onclick` has no
+  focus, no Enter, and no announcement.
+- Keep the header row a real `<thead>`. A first `<tr>` of bold `<td>`s looks
+  the same and is invisible to assistive technology.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-striped` | Removed in 3.0 — its scope was a single component | `tbody tr:nth-child(even)` in your own CSS |
+| `ms-table-row` `ms-table-cell` `ms-table-header` | Not parts — the tags are styled from the block | Nothing to add |
+| `ms-table ms-rounded` | No Shape axis — a radius breaks `border-collapse` | Wrap it in a container that clips |
+| `ms-table ms-primary` | No Intent axis — meaning belongs to the cells | `ms-badge` in the cell |
+| `ms-table ms-soft` | The Variant axis here is `ms-outline` only | Drop it |
+| `ms-datatable` `ms-grid` for data | `ms-grid` is a layout block | `ms-table` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-table",
+  "kind": "block",
+  "family": "component",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<table class=\"ms-table\"><caption>Orders</caption><thead><tr><th scope=\"col\">Ref.</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>A-01</td><td>Paid</td></tr></tbody></table>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-table"
+}
+```

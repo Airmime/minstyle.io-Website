@@ -1,0 +1,131 @@
+---
+id: ms-bar
+title: ms-bar
+sidebar_label: ms-bar
+description: A bar chart drawn from a table. Each cell carries --ms-value. Accepts intent and size.
+keywords: [bar, ms-bar, chart, bar chart, data, table, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-bar`
+
+A bar chart drawn from a `<table>`.
+
+Family: **component** — the tag structure is the block: a `<table>` with a
+`<caption>`, a `<tbody>`, and one row per category.
+
+<Example html={`
+<table class="ms-bar">
+  <caption>Sales by quarter</caption>
+  <tbody>
+    <tr><th scope="row">Q1</th><td style="--ms-value: 0.45">1,240</td></tr>
+    <tr><th scope="row">Q2</th><td style="--ms-value: 0.4">1,180</td></tr>
+    <tr><th scope="row">Q3</th><td style="--ms-value: 0.78">2,090</td></tr>
+    <tr><th scope="row">Q4</th><td style="--ms-value: 1">2,460</td></tr>
+  </tbody>
+</table>
+`} />
+
+## The data is a table, and that is the point
+
+Not an `<svg>`, not a `<canvas>`. The markup is a real table of figures, and
+CSS turns it into a chart.
+
+That is not an aesthetic preference — it is what makes the **text alternative
+free**. Disable CSS, or read the page with a screen reader, and you get a
+navigable table of numbers with row headers. No canvas-based chart keeps that
+promise without you writing the alternative twice and keeping both in sync.
+
+The figure in each cell is the real value, written out. The bar is drawn from
+`--ms-value` beside it, and the two cannot disagree because you write them
+together.
+
+## Normalise to 0–1
+
+`--ms-value` goes on the `<td>`, from 0 to 1 — the same scale as `ms-gauge`
+and `ms-rating`. Divide by your maximum on the way in:
+
+```
+--ms-value = value / max
+```
+
+The bar has no neighbour to consult, so the value stays on the cell that
+describes it. That is the difference from `ms-line`, where a segment needs
+two.
+
+There is no cap on the number of categories: no rule is indexed to a
+position.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+Size is the **height** of the plot; the width comes from the container. No
+Variant, no Shape — a bar chart has one form.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-4">
+  <table class="ms-bar ms-success ms-sm">
+    <caption>Tests passing, per day</caption>
+    <tbody>
+      <tr><th scope="row">Mon</th><td style="--ms-value: 0.9">180</td></tr>
+      <tr><th scope="row">Tue</th><td style="--ms-value: 0.95">190</td></tr>
+      <tr><th scope="row">Wed</th><td style="--ms-value: 1">200</td></tr>
+    </tbody>
+  </table>
+  <table class="ms-bar ms-gradient ms-lg">
+    <caption>Downloads, per release</caption>
+    <tbody>
+      <tr><th scope="row">3.0.0-a.0</th><td style="--ms-value: 0.3">312</td></tr>
+      <tr><th scope="row">3.0.0-a.1</th><td style="--ms-value: 0.62">640</td></tr>
+      <tr><th scope="row">3.0.0-a.2</th><td style="--ms-value: 1">1,032</td></tr>
+    </tbody>
+  </table>
+</div>
+`} />
+
+## Accessibility
+
+- **`<caption>` is required in practice.** It names the chart, and it is the
+  first thing announced. "Sales by quarter" is the difference between data and
+  a shape.
+- `scope="row"` on every category header. Without it, a screen reader cannot
+  tie a figure to its label.
+- **Under `forced-colors` the block reverts to a plain table.** The bars are
+  backgrounds, and backgrounds do not survive; the figures do, and they were
+  always the information.
+- Do not encode a second dimension in colour. The Intent axis paints the whole
+  chart one colour — there is no per-series palette here, and a chart that
+  needs one needs a real charting library.
+- Keep the number of categories readable. Twelve bars in a card is a smear;
+  the table underneath stays fine, but the picture stops helping.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-barchart` `ms-histogram` `ms-columnchart` | Not block names | `ms-bar` |
+| `style="--ms-value: 1240"` | The scale is 0 to 1 | Divide by your maximum |
+| `--ms-value` on the `<tr>` | On this block the value belongs to the cell | Put it on the `<td>` |
+| `--ms-from` / `--ms-to` | Those are `ms-line`'s properties | `--ms-value` |
+| `ms-bar` with no `<caption>` | The chart is announced as an unnamed table | Add one |
+| `ms-bar ms-outline` | No Variant axis on this block | Drop it |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-bar",
+  "kind": "block",
+  "family": "component",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<table class=\"ms-bar\"><caption>Sales by quarter</caption><tbody><tr><th scope=\"row\">Q1</th><td style=\"--ms-value: 0.45\">1,240</td></tr></tbody></table>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-bar"
+}
+```

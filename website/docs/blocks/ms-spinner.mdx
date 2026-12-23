@@ -1,0 +1,116 @@
+---
+id: ms-spinner
+title: ms-spinner
+sidebar_label: ms-spinner
+description: Work in progress, of unknown duration. Accepts intent and size.
+keywords: [spinner, ms-spinner, loading, busy, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-spinner`
+
+Work in progress, of unknown duration.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<span class="ms-spinner" role="status" aria-label="Loading"></span>
+`} />
+
+## Empty by design
+
+The spinner is a single empty node. It has no content, so it has no accessible
+name of its own — which is why the canonical example carries both
+`role="status"` and `aria-label`. Without them, a screen reader finds an empty
+`<span>` and says nothing at all: the user is left waiting with no indication
+that anything is happening.
+
+If there is already visible text beside it saying "Loading…", put the role on
+the container instead and mark the spinner `aria-hidden="true"`. Two
+announcements of the same fact are worse than one.
+
+<Example html={`
+<p class="ms-d-flex ms-gap-2 ms-items-center" role="status">
+  <span class="ms-spinner ms-sm" aria-hidden="true"></span>
+  Fetching results…
+</p>
+`} />
+
+## Not the same thing as `ms-loading`
+
+`ms-spinner` is a **block**: a standalone indicator, placed where the content
+will appear. `ms-loading` is a **State modifier** on `ms-btn`: it marks a
+control that is busy, and draws its own spinner inside the button.
+
+In V2 both were called `ms-loading`, which is exactly the collision the
+grammar forbids — a word cannot be a block and an axis value at once. If you
+want a busy button, do not put a spinner inside it:
+
+```html
+<!-- wrong: two spinners, one meaning -->
+<button class="ms-btn" type="button"><span class="ms-spinner"></span> Saving</button>
+
+<!-- right -->
+<button class="ms-btn ms-loading" type="button" aria-busy="true">Saving</button>
+```
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+No Variant, no Shape: a ring is a ring. Size scales the diameter and the
+stroke together.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-items-center">
+  <span class="ms-spinner ms-xs" role="status" aria-label="Loading, extra small"></span>
+  <span class="ms-spinner ms-sm ms-info" role="status" aria-label="Loading, small"></span>
+  <span class="ms-spinner ms-md ms-primary" role="status" aria-label="Loading, medium"></span>
+  <span class="ms-spinner ms-lg ms-success" role="status" aria-label="Loading, large"></span>
+  <span class="ms-spinner ms-xl ms-danger" role="status" aria-label="Loading, extra large"></span>
+</div>
+`} />
+
+## Accessibility
+
+- **Under `prefers-reduced-motion` the spinner slows to 2.4 seconds per turn,
+  it does not stop.** It is actively informing, and a frozen spinner is the
+  universal sign of a hung page. `ms-skeleton`, which informs of nothing,
+  stops instead.
+- `role="status"` announces politely, when the user reaches a pause.
+  `role="alert"` would interrupt — wrong for a wait that is going normally.
+- Announce the **end** of the wait too. A live region that says "Loading" and
+  then falls silent leaves a screen reader user with no idea whether it
+  finished or failed.
+- A spinner that is still turning after a few seconds should be replaced by
+  something that says how long. If you know the length, use `ms-progress`; if
+  you know the shape of what is coming, use `ms-skeleton`.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-loading` as a block | The V2 name for this block; in V3 it is a State modifier | `ms-spinner` |
+| `ms-loader` `ms-loading-spinner` | Not block names | `ms-spinner` |
+| `ms-spinner ms-lg ms-sm` | Two values from the Size axis | Keep one |
+| `ms-spinner ms-outline` | No Variant axis on this block | Drop it |
+| `<span class="ms-spinner"></span>` alone | Empty node, no accessible name — announced as nothing | Add `role="status"` and `aria-label` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-spinner",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<span class=\"ms-spinner\" role=\"status\" aria-label=\"Loading\"></span>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-spinner"
+}
+```

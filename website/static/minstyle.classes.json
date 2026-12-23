@@ -1,0 +1,4388 @@
+[
+  {
+    "name": "ms-accordion",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "Disclosure panels; a shared `name` keeps one open at a time. Accepts size, variant, shape, density.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-accordion\"><details name=\"faq\" open><summary>Is it free?</summary><p>Yes, under the MIT license.</p></details><details name=\"faq\"><summary>Do I need a build step?</summary><p>No. A single stylesheet is enough.</p></details></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-accordion"
+  },
+  {
+    "name": "ms-active",
+    "kind": "modifier",
+    "family": null,
+    "axis": "State",
+    "description": "State modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-disabled",
+      "ms-loading"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#state"
+  },
+  {
+    "name": "ms-alert",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A short message about the state of the page, or about the last action. Accepts intent, size, variant, shape, density, orientation.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-alert\" role=\"status\"><strong>Saved.</strong></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-alert"
+  },
+  {
+    "name": "ms-article",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A preview of a piece of content: image, title, excerpt, metadata. Accepts size, variant, shape, density, orientation.",
+    "parts": [
+      "ms-article-image",
+      "ms-article-meta",
+      "ms-article-overlay",
+      "ms-article-tags",
+      "ms-article-text",
+      "ms-article-title"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<article class=\"ms-article\"><img class=\"ms-article-image\" alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23b4b4b4'/%3E%3C/svg%3E\"><h3 class=\"ms-article-title\">Writing a class grammar</h3><p class=\"ms-article-meta\">August 12, 2026 · 6 min</p><p class=\"ms-article-text\">Why a finite class vocabulary makes a validator possible.</p><p class=\"ms-article-tags\"><span class=\"ms-badge ms-sm ms-soft\">CSS</span><span class=\"ms-badge ms-sm ms-soft\">Agents</span></p></article>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+  },
+  {
+    "name": "ms-article-image",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-article`.",
+    "parts": [],
+    "requires": [
+      "ms-article"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+  },
+  {
+    "name": "ms-article-meta",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-article`.",
+    "parts": [],
+    "requires": [
+      "ms-article"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+  },
+  {
+    "name": "ms-article-overlay",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-article`.",
+    "parts": [],
+    "requires": [
+      "ms-article"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+  },
+  {
+    "name": "ms-article-tags",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-article`.",
+    "parts": [],
+    "requires": [
+      "ms-article"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+  },
+  {
+    "name": "ms-article-text",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-article`.",
+    "parts": [],
+    "requires": [
+      "ms-article"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+  },
+  {
+    "name": "ms-article-title",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-article`.",
+    "parts": [],
+    "requires": [
+      "ms-article"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-article"
+  },
+  {
+    "name": "ms-avatar",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A person, as initials or an image, with an optional status dot. Accepts size, variant, shape.",
+    "parts": [
+      "ms-avatar-status"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<span class=\"ms-avatar\" role=\"img\" aria-label=\"Remi Marion\">RM<span class=\"ms-avatar-status ms-bg-success\"></span></span>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-avatar"
+  },
+  {
+    "name": "ms-avatar-status",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-avatar`.",
+    "parts": [],
+    "requires": [
+      "ms-avatar"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-avatar"
+  },
+  {
+    "name": "ms-badge",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A short static label: a count, a state, a tag. Accepts intent, size, variant, shape, state, density.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<span class=\"ms-badge\">New</span>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-badge"
+  },
+  {
+    "name": "ms-bar",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A bar chart drawn from a `<table>`. Each cell carries `--ms-value`. Accepts intent, size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<table class=\"ms-bar\"><caption>Sales by quarter</caption><tbody><tr><th scope=\"row\">Q1</th><td style=\"--ms-value: 0.45\">1,240</td></tr><tr><th scope=\"row\">Q2</th><td style=\"--ms-value: 0.4\">1,180</td></tr><tr><th scope=\"row\">Q3</th><td style=\"--ms-value: 0.78\">2,090</td></tr><tr><th scope=\"row\">Q4</th><td style=\"--ms-value: 1\">2,460</td></tr></tbody></table>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-bar"
+  },
+  {
+    "name": "ms-bg-danger",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Background color.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#bg"
+  },
+  {
+    "name": "ms-bg-info",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Background color.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#bg"
+  },
+  {
+    "name": "ms-bg-muted",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Background color.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#bg"
+  },
+  {
+    "name": "ms-bg-primary",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Background color.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#bg"
+  },
+  {
+    "name": "ms-bg-success",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Background color.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#bg"
+  },
+  {
+    "name": "ms-bg-surface",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Background color.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#bg"
+  },
+  {
+    "name": "ms-bg-warning",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Background color.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#bg"
+  },
+  {
+    "name": "ms-block",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Width",
+    "description": "Width modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#width"
+  },
+  {
+    "name": "ms-breadcrumb",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "The path back up from the current page. Accepts size, variant, shape, density.",
+    "parts": [
+      "ms-breadcrumb-link"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<nav class=\"ms-breadcrumb\" aria-label=\"Breadcrumb\"><ol><li><a class=\"ms-breadcrumb-link\" href=\"/\">Home</a></li><li><a class=\"ms-breadcrumb-link\" href=\"/docs\">Docs</a></li><li><a class=\"ms-breadcrumb-link\" href=\"/docs/grammar\" aria-current=\"page\">Grammar</a></li></ol></nav>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-breadcrumb"
+  },
+  {
+    "name": "ms-breadcrumb-link",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-breadcrumb`.",
+    "parts": [],
+    "requires": [
+      "ms-breadcrumb"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-breadcrumb"
+  },
+  {
+    "name": "ms-browser",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "Frames a screenshot in a browser window. Accepts size, shape.",
+    "parts": [
+      "ms-browser-bar",
+      "ms-browser-content",
+      "ms-browser-dots",
+      "ms-browser-url"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-browser\"><div class=\"ms-browser-bar\"><span class=\"ms-browser-dots\"><span class=\"ms-dot-red\"></span><span class=\"ms-dot-yellow\"></span><span class=\"ms-dot-green\"></span></span><span class=\"ms-browser-url\">minstyle.io</span></div><div class=\"ms-browser-content\"><p>A screenshot, framed.</p></div></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-browser"
+  },
+  {
+    "name": "ms-browser-bar",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-browser`.",
+    "parts": [],
+    "requires": [
+      "ms-browser"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-browser"
+  },
+  {
+    "name": "ms-browser-content",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-browser`.",
+    "parts": [],
+    "requires": [
+      "ms-browser"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-browser"
+  },
+  {
+    "name": "ms-browser-dots",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-browser`.",
+    "parts": [],
+    "requires": [
+      "ms-browser"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-browser"
+  },
+  {
+    "name": "ms-browser-url",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-browser`.",
+    "parts": [],
+    "requires": [
+      "ms-browser"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-browser"
+  },
+  {
+    "name": "ms-btn",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "An action. `<button>` for a command, `<a>` for a destination. Accepts intent, size, variant, shape, state, width, density.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<button class=\"ms-btn\" type=\"button\">Send</button>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-btn"
+  },
+  {
+    "name": "ms-card",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A self-contained block of related content. Accepts intent, size, variant, shape, density, orientation.",
+    "parts": [
+      "ms-card-actions",
+      "ms-card-body",
+      "ms-card-icon",
+      "ms-card-image",
+      "ms-card-section",
+      "ms-card-section-item",
+      "ms-card-title"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<article class=\"ms-card\"><div class=\"ms-card-body\"><h3 class=\"ms-card-title\">Title</h3><p>Card text.</p><div class=\"ms-card-actions\"><button class=\"ms-btn ms-sm\" type=\"button\">Read</button></div></div></article>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-card-actions",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-card`.",
+    "parts": [],
+    "requires": [
+      "ms-card"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-card-body",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-card`.",
+    "parts": [],
+    "requires": [
+      "ms-card"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-card-icon",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-card`.",
+    "parts": [],
+    "requires": [
+      "ms-card"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-card-image",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-card`.",
+    "parts": [],
+    "requires": [
+      "ms-card"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-card-section",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-card`.",
+    "parts": [],
+    "requires": [
+      "ms-card"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-card-section-item",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-card`.",
+    "parts": [],
+    "requires": [
+      "ms-card"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-card-title",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-card`.",
+    "parts": [],
+    "requires": [
+      "ms-card"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+  },
+  {
+    "name": "ms-code",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A code sample, optionally titled by a bar. Accepts size, shape.",
+    "parts": [
+      "ms-code-bar",
+      "ms-code-content"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-code\"><p class=\"ms-code-bar\">tokens.css</p><pre class=\"ms-code-content\"><code>.ms-btn { --_i: var(--ms-primary); }</code></pre></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-code"
+  },
+  {
+    "name": "ms-code-bar",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-code`.",
+    "parts": [],
+    "requires": [
+      "ms-code"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-code"
+  },
+  {
+    "name": "ms-code-content",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-code`.",
+    "parts": [],
+    "requires": [
+      "ms-code"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-code"
+  },
+  {
+    "name": "ms-col-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-10",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-11",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-12",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-col-9",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Column span on the 12-column grid.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#col"
+  },
+  {
+    "name": "ms-compact",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Density",
+    "description": "Density modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-cozy"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#density"
+  },
+  {
+    "name": "ms-container",
+    "kind": "block",
+    "family": "layout",
+    "axis": null,
+    "description": "Centers content and bounds its width. Accepts size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-container\"><p>Centered content, bounded width.</p></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-container"
+  },
+  {
+    "name": "ms-cozy",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Density",
+    "description": "Density modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-compact"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#density"
+  },
+  {
+    "name": "ms-d-block",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Display.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#d"
+  },
+  {
+    "name": "ms-d-flex",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Display.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#d"
+  },
+  {
+    "name": "ms-d-grid",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Display.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#d"
+  },
+  {
+    "name": "ms-d-inline",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Display.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#d"
+  },
+  {
+    "name": "ms-d-inline-block",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Display.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#d"
+  },
+  {
+    "name": "ms-d-none",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Display.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#d"
+  },
+  {
+    "name": "ms-danger",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Intent",
+    "description": "Intent modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-primary",
+      "ms-success",
+      "ms-warning",
+      "ms-info",
+      "ms-gradient"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#intent"
+  },
+  {
+    "name": "ms-disabled",
+    "kind": "modifier",
+    "family": null,
+    "axis": "State",
+    "description": "State modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-active",
+      "ms-loading"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#state"
+  },
+  {
+    "name": "ms-divider",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A horizontal rule, optionally labelled. Accepts size, density, orientation.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-divider\" role=\"separator\">Or continue with</div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-divider"
+  },
+  {
+    "name": "ms-dot-danger",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-green",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-info",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-muted",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-primary",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-red",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-success",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-warning",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dot-yellow",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "A small colored dot.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#dot"
+  },
+  {
+    "name": "ms-dropdown",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A menu revealed on demand. Built on the popover API, no JavaScript. Accepts size, shape.",
+    "parts": [
+      "ms-dropdown-menu",
+      "ms-dropdown-toggle"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-dropdown\"><button class=\"ms-dropdown-toggle ms-btn ms-outline\" type=\"button\" popovertarget=\"menu\">Actions<span class=\"ms-icon-chevron-down\" aria-hidden=\"true\"></span></button><ul class=\"ms-dropdown-menu\" popover id=\"menu\"><li><a href=\"/edit\">Edit</a></li><li><a href=\"/share\">Share</a></li></ul></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-dropdown"
+  },
+  {
+    "name": "ms-dropdown-menu",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-dropdown`.",
+    "parts": [],
+    "requires": [
+      "ms-dropdown"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-dropdown"
+  },
+  {
+    "name": "ms-dropdown-toggle",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-dropdown`.",
+    "parts": [],
+    "requires": [
+      "ms-dropdown"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-dropdown"
+  },
+  {
+    "name": "ms-empty",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A placeholder for a list, table or view with nothing in it yet. Accepts size, variant, shape, density.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-empty\" role=\"status\"><h3>No projects</h3><p>Create your first project to get started.</p><button class=\"ms-btn ms-primary\" type=\"button\">New project</button></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-empty"
+  },
+  {
+    "name": "ms-field",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "One form control with its label and hint. Validates via `:user-invalid`. Accepts intent, size, shape, density, orientation.",
+    "parts": [
+      "ms-field-hint"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-field\"><label for=\"ex-mail\">Email</label><input id=\"ex-mail\" type=\"email\" aria-describedby=\"ex-hint\"><p class=\"ms-field-hint\" id=\"ex-hint\">Expected format: name@domain.com</p></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-field"
+  },
+  {
+    "name": "ms-field-hint",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-field`.",
+    "parts": [],
+    "requires": [
+      "ms-field"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-field"
+  },
+  {
+    "name": "ms-flex-col",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Flex direction, wrapping and growth.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#flex"
+  },
+  {
+    "name": "ms-flex-grow-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Flex direction, wrapping and growth.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#flex"
+  },
+  {
+    "name": "ms-flex-nowrap",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Flex direction, wrapping and growth.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#flex"
+  },
+  {
+    "name": "ms-flex-row",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Flex direction, wrapping and growth.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#flex"
+  },
+  {
+    "name": "ms-flex-wrap",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Flex direction, wrapping and growth.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#flex"
+  },
+  {
+    "name": "ms-footer",
+    "kind": "block",
+    "family": "layout",
+    "axis": null,
+    "description": "The page footer: brand, link columns, legal line. Accepts size, density.",
+    "parts": [
+      "ms-footer-bottom",
+      "ms-footer-brand",
+      "ms-footer-link",
+      "ms-footer-list",
+      "ms-footer-title"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<footer class=\"ms-footer\"><div class=\"ms-grid ms-gap-6\"><div class=\"ms-footer-brand ms-col-4\"><strong>minstyle.io</strong><p>Agent-native CSS framework.</p></div><nav class=\"ms-col-4\" aria-label=\"Documentation\"><h3 class=\"ms-footer-title\">Documentation</h3><ul class=\"ms-footer-list\"><li><a class=\"ms-footer-link\" href=\"/docs\">Getting started</a></li><li><a class=\"ms-footer-link\" href=\"/grammar\">Grammar</a></li></ul></nav><nav class=\"ms-col-4\" aria-label=\"Project\"><h3 class=\"ms-footer-title\">Project</h3><ul class=\"ms-footer-list\"><li><a class=\"ms-footer-link\" href=\"/blog\">Blog</a></li><li><a class=\"ms-footer-link\" href=\"https://github.com/Airmime/minstyle.io\">GitHub</a></li></ul></nav></div><div class=\"ms-footer-bottom\"><p>© 2026 minstyle.io</p><p>MIT License</p></div></footer>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-footer"
+  },
+  {
+    "name": "ms-footer-bottom",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-footer`.",
+    "parts": [],
+    "requires": [
+      "ms-footer"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-footer"
+  },
+  {
+    "name": "ms-footer-brand",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-footer`.",
+    "parts": [],
+    "requires": [
+      "ms-footer"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-footer"
+  },
+  {
+    "name": "ms-footer-link",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-footer`.",
+    "parts": [],
+    "requires": [
+      "ms-footer"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-footer"
+  },
+  {
+    "name": "ms-footer-list",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-footer`.",
+    "parts": [],
+    "requires": [
+      "ms-footer"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-footer"
+  },
+  {
+    "name": "ms-footer-title",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-footer`.",
+    "parts": [],
+    "requires": [
+      "ms-footer"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-footer"
+  },
+  {
+    "name": "ms-gap-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gap-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Gap between grid or flex children.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#gap"
+  },
+  {
+    "name": "ms-gauge",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A single ratio, drawn as a dial. Value in `--ms-value`, 0 to 1. Accepts intent, size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-gauge\" style=\"--ms-value: 0.72\" role=\"img\" aria-label=\"Completion: 72%\">72%</div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-gauge"
+  },
+  {
+    "name": "ms-ghost",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Variant",
+    "description": "Variant modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-solid",
+      "ms-outline",
+      "ms-soft"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#variant"
+  },
+  {
+    "name": "ms-gradient",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Intent",
+    "description": "Intent modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-primary",
+      "ms-success",
+      "ms-warning",
+      "ms-danger",
+      "ms-info"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#intent"
+  },
+  {
+    "name": "ms-grid",
+    "kind": "block",
+    "family": "layout",
+    "axis": null,
+    "description": "Twelve-column grid. Children carry `ms-col-*`.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-grid\"><div class=\"ms-col-4 ms-bg-muted ms-p-3\">1</div><div class=\"ms-col-4 ms-bg-muted ms-p-3\">2</div><div class=\"ms-col-4 ms-bg-muted ms-p-3\">3</div><div class=\"ms-col-6 ms-bg-muted ms-p-3\">4</div><div class=\"ms-col-3 ms-bg-muted ms-p-3\">5</div><div class=\"ms-col-3 ms-bg-muted ms-p-3\">6</div></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-grid"
+  },
+  {
+    "name": "ms-hero",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "The opening block of a page: headline, pitch, call to action. Accepts intent, size, variant, density.",
+    "parts": [
+      "ms-hero-actions",
+      "ms-hero-body",
+      "ms-hero-eyebrow",
+      "ms-hero-image",
+      "ms-hero-overlay",
+      "ms-hero-subtitle",
+      "ms-hero-text",
+      "ms-hero-title"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<section class=\"ms-hero\"><div class=\"ms-hero-body\"><h2 class=\"ms-hero-title\">The CSS framework your agent gets right on the first try.</h2><p class=\"ms-hero-subtitle\">Semantic components, zero runtime JavaScript.</p><p class=\"ms-hero-text\"><a class=\"ms-btn ms-lg\" href=\"/docs\">Get started</a></p></div></section>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-actions",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-body",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-eyebrow",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-image",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-overlay",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-subtitle",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-text",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-hero-title",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-hero`.",
+    "parts": [],
+    "requires": [
+      "ms-hero"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-hero"
+  },
+  {
+    "name": "ms-icon-chevron-down",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "An inline icon, drawn in CSS.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#icon"
+  },
+  {
+    "name": "ms-icon-menu",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "An inline icon, drawn in CSS.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#icon"
+  },
+  {
+    "name": "ms-icon-x",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "An inline icon, drawn in CSS.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#icon"
+  },
+  {
+    "name": "ms-info",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Intent",
+    "description": "Intent modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-primary",
+      "ms-success",
+      "ms-warning",
+      "ms-danger",
+      "ms-gradient"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#intent"
+  },
+  {
+    "name": "ms-inline",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Orientation",
+    "description": "Orientation modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-stacked"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#orientation"
+  },
+  {
+    "name": "ms-items-baseline",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Cross-axis alignment (`align-items`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#items"
+  },
+  {
+    "name": "ms-items-center",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Cross-axis alignment (`align-items`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#items"
+  },
+  {
+    "name": "ms-items-end",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Cross-axis alignment (`align-items`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#items"
+  },
+  {
+    "name": "ms-items-start",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Cross-axis alignment (`align-items`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#items"
+  },
+  {
+    "name": "ms-items-stretch",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Cross-axis alignment (`align-items`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#items"
+  },
+  {
+    "name": "ms-justify-around",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Main-axis distribution (`justify-content`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#justify"
+  },
+  {
+    "name": "ms-justify-between",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Main-axis distribution (`justify-content`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#justify"
+  },
+  {
+    "name": "ms-justify-center",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Main-axis distribution (`justify-content`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#justify"
+  },
+  {
+    "name": "ms-justify-end",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Main-axis distribution (`justify-content`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#justify"
+  },
+  {
+    "name": "ms-justify-evenly",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Main-axis distribution (`justify-content`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#justify"
+  },
+  {
+    "name": "ms-justify-start",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Main-axis distribution (`justify-content`).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#justify"
+  },
+  {
+    "name": "ms-lg",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Size",
+    "description": "Size modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-xs",
+      "ms-sm",
+      "ms-md",
+      "ms-xl"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#size"
+  },
+  {
+    "name": "ms-line",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A line chart drawn from a `<table>`. Each row carries `--ms-from` and `--ms-to`. Accepts intent, size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<table class=\"ms-line\"><caption>Signups by month</caption><tbody><tr style=\"--ms-from: 0.45; --ms-to: 0.45\"><th scope=\"row\">Jan</th><td>1,240</td></tr><tr style=\"--ms-from: 0.45; --ms-to: 0.4\"><th scope=\"row\">Feb</th><td>1,180</td></tr><tr style=\"--ms-from: 0.4; --ms-to: 0.62\"><th scope=\"row\">Mar</th><td>1,720</td></tr><tr style=\"--ms-from: 0.62; --ms-to: 0.88\"><th scope=\"row\">Apr</th><td>2,460</td></tr></tbody></table>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-line"
+  },
+  {
+    "name": "ms-list",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A vertical list of items, navigable when the items are links. Accepts size, variant, shape, density, orientation.",
+    "parts": [
+      "ms-list-link"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<ul class=\"ms-list\"><li><a class=\"ms-list-link\" href=\"/settings/profile\">Profile</a></li><li><a class=\"ms-list-link\" href=\"/settings/billing\">Billing</a></li><li>Version 3.0.0</li></ul>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-list"
+  },
+  {
+    "name": "ms-list-link",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-list`.",
+    "parts": [],
+    "requires": [
+      "ms-list"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-list"
+  },
+  {
+    "name": "ms-loading",
+    "kind": "modifier",
+    "family": null,
+    "axis": "State",
+    "description": "State modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-active",
+      "ms-disabled"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#state"
+  },
+  {
+    "name": "ms-m-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-m-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#m"
+  },
+  {
+    "name": "ms-mb-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-mb-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mb"
+  },
+  {
+    "name": "ms-md",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Size",
+    "description": "Size modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-xs",
+      "ms-sm",
+      "ms-lg",
+      "ms-xl"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#size"
+  },
+  {
+    "name": "ms-me-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-me-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#me"
+  },
+  {
+    "name": "ms-menu",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "Site navigation: brand, links, and a toggle on small screens. Accepts size, variant, density, orientation.",
+    "parts": [
+      "ms-menu-brand",
+      "ms-menu-link",
+      "ms-menu-list",
+      "ms-menu-title",
+      "ms-menu-toggle"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<nav class=\"ms-menu\" aria-label=\"Main\"><a class=\"ms-menu-brand\" href=\"/\">minstyle.io</a><button class=\"ms-menu-toggle ms-btn ms-ghost\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\"><span class=\"ms-icon-menu\" aria-hidden=\"true\"></span></button><ul class=\"ms-menu-list\"><li><a class=\"ms-menu-link ms-active\" href=\"/docs\">Docs</a></li><li><a class=\"ms-menu-link\" href=\"/blog\">Blog</a></li></ul></nav>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-menu"
+  },
+  {
+    "name": "ms-menu-brand",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-menu`.",
+    "parts": [],
+    "requires": [
+      "ms-menu"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-menu"
+  },
+  {
+    "name": "ms-menu-link",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-menu`.",
+    "parts": [],
+    "requires": [
+      "ms-menu"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-menu"
+  },
+  {
+    "name": "ms-menu-list",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-menu`.",
+    "parts": [],
+    "requires": [
+      "ms-menu"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-menu"
+  },
+  {
+    "name": "ms-menu-title",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-menu`.",
+    "parts": [],
+    "requires": [
+      "ms-menu"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-menu"
+  },
+  {
+    "name": "ms-menu-toggle",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-menu`.",
+    "parts": [],
+    "requires": [
+      "ms-menu"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-menu"
+  },
+  {
+    "name": "ms-mobile",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "Frames a screenshot in a phone case. Accepts size.",
+    "parts": [
+      "ms-mobile-content"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-mobile\"><div class=\"ms-mobile-content\"><p>A screenshot, on a phone.</p></div></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-mobile"
+  },
+  {
+    "name": "ms-mobile-content",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-mobile`.",
+    "parts": [],
+    "requires": [
+      "ms-mobile"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-mobile"
+  },
+  {
+    "name": "ms-ms-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-ms-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ms"
+  },
+  {
+    "name": "ms-mt-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mt-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mt"
+  },
+  {
+    "name": "ms-mx-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-mx-auto",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#mx"
+  },
+  {
+    "name": "ms-my-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-my-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Margin, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#my"
+  },
+  {
+    "name": "ms-outline",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Variant",
+    "description": "Variant modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-solid",
+      "ms-soft",
+      "ms-ghost"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#variant"
+  },
+  {
+    "name": "ms-p-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-p-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding on all sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#p"
+  },
+  {
+    "name": "ms-pagination",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "Numbered navigation across pages of results. Accepts intent, size, variant, shape, density.",
+    "parts": [
+      "ms-pagination-link"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<nav class=\"ms-pagination\" aria-label=\"Pagination\"><ul><li><a class=\"ms-pagination-link\" href=\"?p=1\">1</a></li><li><a class=\"ms-pagination-link ms-active\" href=\"?p=2\" aria-current=\"page\">2</a></li><li><a class=\"ms-pagination-link\" href=\"?p=3\">3</a></li><li><a class=\"ms-pagination-link\" href=\"?p=3\" rel=\"next\">Next</a></li></ul></nav>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-pagination"
+  },
+  {
+    "name": "ms-pagination-link",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-pagination`.",
+    "parts": [],
+    "requires": [
+      "ms-pagination"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-pagination"
+  },
+  {
+    "name": "ms-pb-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pb-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block end (bottom).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pb"
+  },
+  {
+    "name": "ms-pe-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pe-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline end (right in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pe"
+  },
+  {
+    "name": "ms-pill",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Shape",
+    "description": "Shape modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-sharp",
+      "ms-rounded"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#shape"
+  },
+  {
+    "name": "ms-pin-bottom",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Which edge a positioned element sticks to.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pin"
+  },
+  {
+    "name": "ms-pin-end",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Which edge a positioned element sticks to.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pin"
+  },
+  {
+    "name": "ms-pin-start",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Which edge a positioned element sticks to.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pin"
+  },
+  {
+    "name": "ms-pin-top",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Which edge a positioned element sticks to.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pin"
+  },
+  {
+    "name": "ms-pos-absolute",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Positioning scheme.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pos"
+  },
+  {
+    "name": "ms-pos-fixed",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Positioning scheme.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pos"
+  },
+  {
+    "name": "ms-pos-relative",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Positioning scheme.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pos"
+  },
+  {
+    "name": "ms-pos-static",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Positioning scheme.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pos"
+  },
+  {
+    "name": "ms-pos-sticky",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Positioning scheme.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pos"
+  },
+  {
+    "name": "ms-price",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A price, with its unit or period set smaller. Accepts intent, size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<p class=\"ms-price\">29 €<small>/month</small></p>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-price"
+  },
+  {
+    "name": "ms-primary",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Intent",
+    "description": "Intent modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-success",
+      "ms-warning",
+      "ms-danger",
+      "ms-info",
+      "ms-gradient"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#intent"
+  },
+  {
+    "name": "ms-progress",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "How far a task of known length has got. Native `<progress>`. Accepts intent, size, variant, shape.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<progress class=\"ms-progress\" value=\"70\" max=\"100\" aria-label=\"Upload\">70%</progress>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-progress"
+  },
+  {
+    "name": "ms-ps-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-ps-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, inline start (left in a left-to-right document).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#ps"
+  },
+  {
+    "name": "ms-pt-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-pt-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, block start (top).",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#pt"
+  },
+  {
+    "name": "ms-px-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-px-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both inline sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#px"
+  },
+  {
+    "name": "ms-py-0",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-1",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-2",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-3",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-4",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-5",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-6",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-7",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-py-8",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Padding, both block sides.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#py"
+  },
+  {
+    "name": "ms-quote",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A quotation set apart from the running text. Accepts intent, size, variant, shape.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<blockquote class=\"ms-quote\">The best code is the code you don't write.</blockquote>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-quote"
+  },
+  {
+    "name": "ms-rating",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A score out of five, drawn as stars. Value in `--ms-value`, 0 to 1. Accepts intent, size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<span class=\"ms-rating\" style=\"--ms-value: 0.9\" role=\"img\" aria-label=\"4.5 out of 5\"></span>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-rating"
+  },
+  {
+    "name": "ms-rounded",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Shape",
+    "description": "Shape modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-sharp",
+      "ms-pill"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#shape"
+  },
+  {
+    "name": "ms-shadow-lg",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Elevation shadow.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#shadow"
+  },
+  {
+    "name": "ms-shadow-md",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Elevation shadow.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#shadow"
+  },
+  {
+    "name": "ms-shadow-none",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Elevation shadow.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#shadow"
+  },
+  {
+    "name": "ms-shadow-sm",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Elevation shadow.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#shadow"
+  },
+  {
+    "name": "ms-sharp",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Shape",
+    "description": "Shape modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-rounded",
+      "ms-pill"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#shape"
+  },
+  {
+    "name": "ms-shell",
+    "kind": "block",
+    "family": "layout",
+    "axis": null,
+    "description": "Application frame: top bar, side navigation, main region. Accepts size, density.",
+    "parts": [
+      "ms-shell-main",
+      "ms-shell-side",
+      "ms-shell-top"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-shell\"><aside class=\"ms-shell-side\"><nav class=\"ms-menu ms-stacked ms-ghost\" aria-label=\"Main\"><p class=\"ms-menu-title\">Analytics</p><ul class=\"ms-menu-list\"><li><a class=\"ms-menu-link ms-active\" href=\"/\" aria-current=\"page\">Overview</a></li><li><a class=\"ms-menu-link\" href=\"/reports\">Reports</a></li></ul></nav></aside><header class=\"ms-shell-top\"><nav class=\"ms-menu\" aria-label=\"Account\"><a class=\"ms-menu-brand\" href=\"/\">Dashboard</a></nav></header><main class=\"ms-shell-main\"><h1>Overview</h1></main></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-shell"
+  },
+  {
+    "name": "ms-shell-main",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-shell`.",
+    "parts": [],
+    "requires": [
+      "ms-shell"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-shell"
+  },
+  {
+    "name": "ms-shell-side",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-shell`.",
+    "parts": [],
+    "requires": [
+      "ms-shell"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-shell"
+  },
+  {
+    "name": "ms-shell-top",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-shell`.",
+    "parts": [],
+    "requires": [
+      "ms-shell"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-shell"
+  },
+  {
+    "name": "ms-skeleton",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A placeholder holding the shape of content still loading. Accepts size, shape.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-skeleton ms-w-full\"></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-skeleton"
+  },
+  {
+    "name": "ms-sm",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Size",
+    "description": "Size modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-xs",
+      "ms-md",
+      "ms-lg",
+      "ms-xl"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#size"
+  },
+  {
+    "name": "ms-soft",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Variant",
+    "description": "Variant modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-solid",
+      "ms-outline",
+      "ms-ghost"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#variant"
+  },
+  {
+    "name": "ms-solid",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Variant",
+    "description": "Variant modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-outline",
+      "ms-soft",
+      "ms-ghost"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#variant"
+  },
+  {
+    "name": "ms-spinner",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "Work in progress, of unknown duration. Accepts intent, size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<span class=\"ms-spinner\" role=\"status\" aria-label=\"Loading\"></span>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-spinner"
+  },
+  {
+    "name": "ms-sr-only",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Visible to screen readers only.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#sr"
+  },
+  {
+    "name": "ms-stacked",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Orientation",
+    "description": "Orientation modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-inline"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#orientation"
+  },
+  {
+    "name": "ms-stat",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "One number, and what it measures. Accepts intent, size, variant, shape, density, orientation.",
+    "parts": [
+      "ms-stat-label",
+      "ms-stat-value"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-stat\"><p class=\"ms-stat-value\">12,480</p><p class=\"ms-stat-label\">Active users</p></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-stat"
+  },
+  {
+    "name": "ms-stat-label",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-stat`.",
+    "parts": [],
+    "requires": [
+      "ms-stat"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-stat"
+  },
+  {
+    "name": "ms-stat-value",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-stat`.",
+    "parts": [],
+    "requires": [
+      "ms-stat"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-stat"
+  },
+  {
+    "name": "ms-step",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "An ordered sequence of stages, the current one marked `aria-current`. Accepts intent, size, variant, density, orientation.",
+    "parts": [
+      "ms-step-icon",
+      "ms-step-item"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<ol class=\"ms-step\"><li class=\"ms-step-item\"><h3>Connect</h3><p>Your data syncs on its own.</p></li><li class=\"ms-step-item\" aria-current=\"step\"><h3>Understand</h3><p>One dashboard, everything in one place.</p></li></ol>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-step"
+  },
+  {
+    "name": "ms-step-icon",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-step`.",
+    "parts": [],
+    "requires": [
+      "ms-step"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-step"
+  },
+  {
+    "name": "ms-step-item",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-step`.",
+    "parts": [],
+    "requires": [
+      "ms-step"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-step"
+  },
+  {
+    "name": "ms-success",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Intent",
+    "description": "Intent modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-primary",
+      "ms-warning",
+      "ms-danger",
+      "ms-info",
+      "ms-gradient"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#intent"
+  },
+  {
+    "name": "ms-switch",
+    "kind": "block",
+    "family": "element",
+    "axis": null,
+    "description": "A binary setting that applies immediately. Native checkbox. Accepts intent, size.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<input class=\"ms-switch\" type=\"checkbox\" aria-label=\"Notifications\">",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-switch"
+  },
+  {
+    "name": "ms-tab",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "Sibling panels, one visible at a time. Accepts size, variant, width, density, orientation.",
+    "parts": [
+      "ms-tab-brand",
+      "ms-tab-link"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<nav class=\"ms-tab\" aria-label=\"View\"><a class=\"ms-tab-link ms-active\" href=\"?v=day\" aria-current=\"page\">Day</a><a class=\"ms-tab-link\" href=\"?v=week\">Week</a><a class=\"ms-tab-link\" href=\"?v=month\">Month</a></nav>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-tab"
+  },
+  {
+    "name": "ms-tab-brand",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-tab`.",
+    "parts": [],
+    "requires": [
+      "ms-tab"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-tab"
+  },
+  {
+    "name": "ms-tab-link",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-tab`.",
+    "parts": [],
+    "requires": [
+      "ms-tab"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-tab"
+  },
+  {
+    "name": "ms-table",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "Tabular data. Accepts size, variant, density.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "<table class=\"ms-table\"><caption>Orders</caption><thead><tr><th scope=\"col\">Ref.</th><th scope=\"col\">Status</th></tr></thead><tbody><tr><td>A-01</td><td>Paid</td></tr></tbody></table>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-table"
+  },
+  {
+    "name": "ms-text-center",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-danger",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-end",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-info",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-muted",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-primary",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-start",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-success",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-text-warning",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Text color, or text alignment.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#text"
+  },
+  {
+    "name": "ms-user",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A person, with their handle, bio and metadata. Accepts size, variant, shape, density, orientation.",
+    "parts": [
+      "ms-user-content",
+      "ms-user-meta",
+      "ms-user-pinned",
+      "ms-user-title"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<div class=\"ms-user\"><span class=\"ms-avatar\" role=\"img\" aria-label=\"Remi Marion\">RM<span class=\"ms-avatar-status ms-bg-success\"></span></span><span class=\"ms-badge ms-sm ms-user-pinned\">Pinned</span><p class=\"ms-user-title\">Remi Marion</p><p class=\"ms-user-meta\">Maintainer</p><p class=\"ms-user-content\">Writes CSS so others don't have to.</p></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-user"
+  },
+  {
+    "name": "ms-user-content",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-user`.",
+    "parts": [],
+    "requires": [
+      "ms-user"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-user"
+  },
+  {
+    "name": "ms-user-meta",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-user`.",
+    "parts": [],
+    "requires": [
+      "ms-user"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-user"
+  },
+  {
+    "name": "ms-user-pinned",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-user`.",
+    "parts": [],
+    "requires": [
+      "ms-user"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-user"
+  },
+  {
+    "name": "ms-user-title",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-user`.",
+    "parts": [],
+    "requires": [
+      "ms-user"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-user"
+  },
+  {
+    "name": "ms-w-auto",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Width.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#w"
+  },
+  {
+    "name": "ms-w-full",
+    "kind": "utility",
+    "family": null,
+    "axis": null,
+    "description": "Width.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/utilities#w"
+  },
+  {
+    "name": "ms-warning",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Intent",
+    "description": "Intent modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-primary",
+      "ms-success",
+      "ms-danger",
+      "ms-info",
+      "ms-gradient"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#intent"
+  },
+  {
+    "name": "ms-xl",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Size",
+    "description": "Size modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-xs",
+      "ms-sm",
+      "ms-md",
+      "ms-lg"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#size"
+  },
+  {
+    "name": "ms-xs",
+    "kind": "modifier",
+    "family": null,
+    "axis": "Size",
+    "description": "Size modifier.",
+    "parts": [],
+    "requires": [],
+    "conflicts": [
+      "ms-sm",
+      "ms-md",
+      "ms-lg",
+      "ms-xl"
+    ],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/axes#size"
+  }
+]

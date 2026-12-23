@@ -1,0 +1,129 @@
+---
+id: ms-skeleton
+title: ms-skeleton
+sidebar_label: ms-skeleton
+description: A placeholder holding the shape of content still loading. Accepts size and shape.
+keywords: [skeleton, ms-skeleton, placeholder, loading, shimmer, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-skeleton`
+
+A placeholder holding the shape of content still loading.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<div class="ms-skeleton ms-w-full"></div>
+`} />
+
+## Size is a height, width is yours
+
+This is the one block whose Size axis does not scale everything: it sets the
+**height** of the bar, and nothing else. Width comes from the layout — a
+utility like `ms-w-full`, a grid column, or the container.
+
+That split is what lets a skeleton match the text it stands in for. A heading
+placeholder is tall and short; a paragraph is a stack of thin full-width bars
+with the last one cut off, because that is what the last line of a paragraph
+looks like.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-2">
+  <div class="ms-skeleton ms-lg" style="width: 45%"></div>
+  <div class="ms-skeleton ms-w-full"></div>
+  <div class="ms-skeleton ms-w-full"></div>
+  <div class="ms-skeleton" style="width: 70%"></div>
+</div>
+`} />
+
+## Mirror the real layout
+
+A skeleton is only useful if what replaces it lands in the same place.
+Build it out of the same blocks as the finished view, so nothing shifts when
+the data arrives:
+
+<Example html={`
+<article class="ms-card" aria-hidden="true">
+  <div class="ms-card-body">
+    <div class="ms-d-flex ms-gap-3 ms-items-center ms-mb-3">
+      <div class="ms-skeleton ms-xl ms-pill" style="width: 2.5rem"></div>
+      <div class="ms-d-flex ms-flex-col ms-gap-2 ms-flex-grow-1">
+        <div class="ms-skeleton ms-sm" style="width: 40%"></div>
+        <div class="ms-skeleton ms-xs" style="width: 25%"></div>
+      </div>
+    </div>
+    <div class="ms-skeleton ms-w-full ms-mb-2"></div>
+    <div class="ms-skeleton ms-w-full ms-mb-2"></div>
+    <div class="ms-skeleton" style="width: 60%"></div>
+  </div>
+</article>
+`} />
+
+Note the `aria-hidden="true"` on the wrapper. That is the important part of
+using a skeleton correctly, and it gets its own section below.
+
+## Signals nothing
+
+No Intent axis. A placeholder reports no status — there is no such thing as a
+successful or dangerous piece of content that has not arrived yet. The same
+reasoning keeps intent off `ms-divider` and `ms-grid`.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+
+`ms-pill` plus an explicit width is how you get a circle, for an avatar
+placeholder.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-items-center">
+  <div class="ms-skeleton ms-xl ms-pill" style="width: 3rem"></div>
+  <div class="ms-skeleton ms-md ms-rounded" style="width: 8rem"></div>
+  <div class="ms-skeleton ms-md ms-sharp" style="width: 8rem"></div>
+</div>
+`} />
+
+## Accessibility
+
+- **Hide it.** A screen reader has nothing to gain from a wall of empty boxes.
+  Put `aria-hidden="true"` on the container that holds the skeleton, and
+  announce the wait once, in a live region — a single "Loading results" beats
+  twelve unnamed placeholders.
+- **Under `prefers-reduced-motion` the shimmer stops completely.** Unlike
+  `ms-spinner` and the indeterminate `ms-progress`, this animation carries no
+  information: the shape already says content is coming, so the sweep is pure
+  decoration and decoration is what reduced-motion is for.
+- Keep the placeholder on screen for as long as the wait actually lasts. A
+  skeleton that flashes for 80 ms is worse than none — it reads as a glitch.
+- Do not animate the swap. The content replacing the skeleton should appear
+  where the skeleton was, at the same size, with no transition to follow.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-skeleton ms-primary` | No Intent axis — a placeholder signals nothing | Drop it |
+| `ms-placeholder` `ms-shimmer` `ms-ghost-loader` | Not block names | `ms-skeleton` |
+| `ms-skeleton ms-block` | No Width axis on this block | `ms-w-full`, or a grid column |
+| `ms-skeleton-text` `ms-skeleton-avatar` | `ms-skeleton` has no parts | One `ms-skeleton` per bar, sized by utilities |
+| A skeleton with no `aria-hidden` | Every empty box is announced | `aria-hidden="true"` on the wrapper |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-skeleton",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-skeleton ms-w-full\"></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-skeleton"
+}
+```

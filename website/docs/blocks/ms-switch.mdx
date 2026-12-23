@@ -1,0 +1,149 @@
+---
+id: ms-switch
+title: ms-switch
+sidebar_label: ms-switch
+description: A binary setting that applies immediately. Built on a native checkbox. Accepts intent and size.
+keywords: [switch, ms-switch, toggle, checkbox, setting, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-switch`
+
+A binary setting that applies immediately.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<input class="ms-switch" type="checkbox" aria-label="Notifications">
+`} />
+
+## Switch or checkbox
+
+The class goes on `<input type="checkbox">`. What changes is not the markup
+but the **contract with the user**:
+
+- A **switch** takes effect the moment it is flipped. Dark mode, notifications
+  on, a feature enabled. There is no Save button waiting for it.
+- A **checkbox** is a value in a form. It does nothing until the form is
+  submitted.
+
+Style it as a switch only when the first is true. A switch inside a form that
+needs saving promises immediacy the page does not deliver.
+
+## No State axis
+
+`:checked` and the `disabled` attribute are authoritative, so the block has
+neither `ms-active` nor `ms-disabled`. The DOM already holds the state, and a
+class that duplicated it could disagree with it — which is precisely the
+silent failure the grammar is built to avoid.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-items-center">
+  <input class="ms-switch" type="checkbox" aria-label="Off">
+  <input class="ms-switch" type="checkbox" aria-label="On" checked>
+  <input class="ms-switch" type="checkbox" aria-label="Disabled" disabled>
+  <input class="ms-switch" type="checkbox" aria-label="On and disabled" checked disabled>
+</div>
+`} />
+
+## With a label
+
+An unlabelled switch needs `aria-label`. When there is visible text — and
+there usually should be — pair it with a `<label for>` instead, which also
+makes the text itself a click target:
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <div class="ms-d-flex ms-gap-3 ms-items-center">
+    <input class="ms-switch" id="ex-sw-mail" type="checkbox" checked>
+    <label for="ex-sw-mail">Email me about releases</label>
+  </div>
+  <div class="ms-d-flex ms-gap-3 ms-items-center">
+    <input class="ms-switch" id="ex-sw-beta" type="checkbox">
+    <label for="ex-sw-beta">Join the beta channel</label>
+  </div>
+</div>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+No Shape axis: the track is always a pill, and a square switch reads as a
+checkbox. No Variant: there is no surface to vary.
+
+The intent paints the **checked** track. Unchecked, the switch stays neutral
+whatever the intent — an off switch reports nothing.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-items-center ms-flex-wrap">
+  <input class="ms-switch ms-primary" type="checkbox" aria-label="Primary" checked>
+  <input class="ms-switch ms-success" type="checkbox" aria-label="Success" checked>
+  <input class="ms-switch ms-danger" type="checkbox" aria-label="Danger" checked>
+  <input class="ms-switch ms-gradient" type="checkbox" aria-label="Brand" checked>
+</div>
+`} />
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-items-center">
+  <input class="ms-switch ms-xs" type="checkbox" aria-label="Extra small" checked>
+  <input class="ms-switch ms-sm" type="checkbox" aria-label="Small" checked>
+  <input class="ms-switch ms-md" type="checkbox" aria-label="Medium" checked>
+  <input class="ms-switch ms-lg" type="checkbox" aria-label="Large" checked>
+  <input class="ms-switch ms-xl" type="checkbox" aria-label="Extra large" checked>
+</div>
+`} />
+
+## Right-to-left
+
+The thumb slides from the correct edge in a right-to-left document. This is
+the one place in the framework that needs an explicit `[dir="rtl"]` rule:
+`background-position` is physical, not logical, so without it the thumb would
+start on the wrong side and travel backwards.
+
+Nothing to do on your side — set `dir="rtl"` and it works.
+
+## Accessibility
+
+- The control must have an accessible name: `aria-label`, or a `<label for>`
+  when there is visible text.
+- Do not add `role="switch"` unless you also keep `aria-checked` in sync by
+  hand. A native checkbox is already announced with its checked state, and the
+  role without the attribute is worse than no role.
+- Use `disabled`, never `ms-disabled` — the attribute removes the control from
+  the tab order, which a class cannot do.
+- **Under `forced-colors` the switch repaints itself** with `Canvas` /
+  `CanvasText` when off and `Highlight` / `HighlightText` when on, so the two
+  states stay distinguishable when the user's own colours take over.
+- The label should name the setting, not the action: "Email notifications",
+  not "Turn on email notifications". The switch itself says which way it is.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-switch ms-active` | No State axis — `:checked` is authoritative | The `checked` attribute |
+| `ms-switch ms-disabled` | Same rule | The `disabled` attribute |
+| `ms-toggle` | Not a block name | `ms-switch` |
+| `ms-switch ms-pill` | No Shape axis — the track is always a pill | Drop it |
+| `<div class="ms-switch">` | Not a control: no focus, no keyboard, no form value | `<input type="checkbox" class="ms-switch">` |
+| `ms-switch` with no label | Announced as an unnamed checkbox | `aria-label`, or `<label for>` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-switch",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<input class=\"ms-switch\" type=\"checkbox\" aria-label=\"Notifications\">",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-switch"
+}
+```

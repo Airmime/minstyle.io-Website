@@ -1,0 +1,135 @@
+---
+id: axes
+title: Axes
+sidebar_label: Axes
+description: Eight orthogonal axes, twenty-six words. Every block draws its modifiers from the same closed vocabulary.
+keywords: [axes, modifiers, intent, size, variant, shape, state, density, orientation, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# Axes
+
+Eight orthogonal axes, **twenty-six words total**. Every block draws from the
+same vocabulary — each block's page lists the subset it accepts.
+
+Orthogonal means the axes do not know about each other, and none of them knows
+which block it landed on. That is what makes the API derivable rather than
+memorised: learn `ms-btn ms-primary ms-lg`, and `ms-badge ms-primary ms-lg`
+comes for free.
+
+Within one axis the words **conflict**: a block takes at most one. Across axes
+they combine freely.
+
+## Intent
+
+`ms-primary` · `ms-success` · `ms-warning` · `ms-danger` · `ms-info` · `ms-gradient`
+
+Five statuses and one brand mark. This is the one axis that is not purely
+semantic: `ms-gradient` says how a thing looks, not what it means.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <span class="ms-badge ms-primary">Primary</span>
+  <span class="ms-badge ms-success">Success</span>
+  <span class="ms-badge ms-warning">Warning</span>
+  <span class="ms-badge ms-danger">Danger</span>
+  <span class="ms-badge ms-info">Info</span>
+</div>
+`} />
+
+The label on a filled control is **computed from the fill**, in OKLCH: above a
+lightness of 0.65 it flips to black. Retheming cannot produce unreadable text,
+and nobody has to remember which fills need which label.
+
+## Size
+
+`ms-xs` · `ms-sm` · `ms-md` · `ms-lg` · `ms-xl`
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-items-center ms-flex-wrap">
+  <button class="ms-btn ms-xs" type="button">Extra small</button>
+  <button class="ms-btn ms-sm" type="button">Small</button>
+  <button class="ms-btn ms-md" type="button">Medium</button>
+  <button class="ms-btn ms-lg" type="button">Large</button>
+  <button class="ms-btn ms-xl" type="button">Extra large</button>
+</div>
+`} />
+
+## Variant
+
+`ms-solid` · `ms-outline` · `ms-soft` · `ms-ghost`
+
+How much surface the block paints. `ms-solid` is the default and rarely needs
+writing.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <button class="ms-btn ms-primary ms-solid" type="button">Solid</button>
+  <button class="ms-btn ms-primary ms-outline" type="button">Outline</button>
+  <button class="ms-btn ms-primary ms-soft" type="button">Soft</button>
+  <button class="ms-btn ms-primary ms-ghost" type="button">Ghost</button>
+</div>
+`} />
+
+## Shape
+
+`ms-sharp` · `ms-rounded` · `ms-pill`
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <button class="ms-btn ms-sharp" type="button">Sharp</button>
+  <button class="ms-btn ms-rounded" type="button">Rounded</button>
+  <button class="ms-btn ms-pill" type="button">Pill</button>
+</div>
+`} />
+
+## State
+
+`ms-active` · `ms-disabled` · `ms-loading`
+
+`ms-disabled` styles a control as unavailable; it does not disable it. On a
+`<button>`, use the native `disabled` attribute — it also removes the control
+from the tab order, which the class cannot do. The class is for `<a>` and other
+elements that have no such attribute, and there it needs `aria-disabled` beside
+it. `npx minstyle check` reports `ms-disabled` on a `<button>` as an error.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-items-center ms-flex-wrap">
+  <button class="ms-btn ms-active" type="button">Active</button>
+  <button class="ms-btn" type="button" disabled>Disabled</button>
+  <button class="ms-btn ms-loading" type="button">Loading</button>
+  <a class="ms-btn ms-disabled" role="link" aria-disabled="true">Disabled link</a>
+</div>
+`} />
+
+## Width
+
+`ms-block`
+
+The block fills its container's inline size.
+
+## Density
+
+`ms-cozy` · `ms-compact`
+
+## Orientation
+
+`ms-stacked` · `ms-inline`
+
+<Example html={`
+<div class="ms-user ms-inline">
+  <span class="ms-avatar ms-sm">IL</span>
+  <div>
+    <p class="ms-user-title">Ines Lambert</p>
+    <p class="ms-user-meta">Staff engineer</p>
+  </div>
+</div>
+`} />
+
+## What is not an axis
+
+There is no colour axis beyond Intent, no spacing axis, no typography axis.
+Those are [utilities](./utilities.md): one property, one value, one class.
+Keeping them out of the axis vocabulary is what keeps the modifier list at
+twenty-six words.

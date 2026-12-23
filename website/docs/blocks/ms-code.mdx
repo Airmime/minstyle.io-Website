@@ -1,0 +1,126 @@
+---
+id: ms-code
+title: ms-code
+sidebar_label: ms-code
+description: A code sample, optionally titled by a bar. Accepts size and shape.
+keywords: [code, ms-code, snippet, pre, editor, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-code`
+
+A code sample, optionally titled by a bar.
+
+Family: **component** — `ms-code-content` is required, so the class alone is
+not a complete render.
+
+<Example html={`
+<div class="ms-code">
+  <p class="ms-code-bar">tokens.css</p>
+  <pre class="ms-code-content"><code>.ms-btn { --_i: var(--ms-primary); }</code></pre>
+</div>
+`} />
+
+## A frame, not a highlighter
+
+`ms-code` is the editor counterpart to `ms-browser` and `ms-mobile`: it draws
+the chrome around a snippet and nothing else. **It does not colour syntax.**
+There is no JavaScript in this framework, so there is no tokeniser — bring
+your own highlighter and it will paint inside the frame.
+
+You do not need this block to show code. A bare `<pre><code>` is already
+styled by the base layer: monospace font, padding, horizontal scroll. Reach
+for `ms-code` when you want the frame and the filename bar.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-code-content` | **Yes** | The `<pre>` holding the snippet |
+| `ms-code-bar` | No | The title bar — a filename, a shell prompt, a language |
+
+`ms-code-content` goes on the `<pre>`, and it mostly **reclaims** what the
+base layer already gave that element: the padding, the scroll and the
+monospace family come from there, and the part fits them to the frame.
+
+<Example html={`
+<div class="ms-code">
+  <p class="ms-code-bar">Terminal</p>
+  <pre class="ms-code-content"><code>npx minstyle check "src/**/*.html"
+No errors.</code></pre>
+</div>
+`} />
+
+## Without the bar
+
+<Example html={`
+<div class="ms-code ms-sm">
+  <pre class="ms-code-content"><code>&lt;button class="ms-btn ms-primary" type="button"&gt;Send&lt;/button&gt;</code></pre>
+</div>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+
+No Intent, no Variant. Like the other two frames, it frames and signals
+nothing — a code sample is not successful or dangerous, and a green snippet
+would be telling the reader something the framework cannot back up.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <div class="ms-code ms-xs ms-sharp">
+    <p class="ms-code-bar">xs, sharp</p>
+    <pre class="ms-code-content"><code>--ms-primary: oklch(0.668 0.208 18.8);</code></pre>
+  </div>
+  <div class="ms-code ms-lg">
+    <p class="ms-code-bar">lg</p>
+    <pre class="ms-code-content"><code>--ms-primary: oklch(0.668 0.208 18.8);</code></pre>
+  </div>
+</div>
+`} />
+
+## Accessibility
+
+- Keep the `<pre><code>` pair. `<pre>` preserves the whitespace, `<code>`
+  says it is code — a `<div>` with a monospace font says neither, and screen
+  readers use the distinction to switch to character-by-character reading.
+- The snippet scrolls horizontally rather than wrapping. That scroll container
+  must be reachable by keyboard: give the `<pre>` `tabindex="0"` when the
+  content is wide enough to overflow.
+- `ms-code-bar` is a label, not a heading. Do not put an `<h2>` in it — the
+  filename is not a section of the document.
+- Escape your markup. A snippet showing HTML needs `&lt;` and `&gt;`, or the
+  browser renders it instead of displaying it.
+- A copy button belongs beside the bar as a real `<button>` with a label, not
+  as a click handler on the frame.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-code` with no `ms-code-content` | The required part is missing | Put it on the `<pre>` |
+| `ms-code-header` `ms-code-title` | Not parts | `ms-code-bar` |
+| `ms-code ms-primary` | No Intent axis — a frame signals nothing | Drop it |
+| `ms-code ms-outline` | No Variant axis either | Drop it |
+| `ms-snippet` `ms-pre` `ms-codeblock` | Not block names | `ms-code`, or a bare `<pre><code>` |
+| `<div class="ms-code-content">` | Loses whitespace preservation and the code semantics | `<pre class="ms-code-content"><code>` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-code",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-code-bar", "ms-code-content"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-code\"><p class=\"ms-code-bar\">tokens.css</p><pre class=\"ms-code-content\"><code>.ms-btn { --_i: var(--ms-primary); }</code></pre></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-code"
+}
+```

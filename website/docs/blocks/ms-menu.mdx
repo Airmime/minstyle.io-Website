@@ -1,0 +1,169 @@
+---
+id: ms-menu
+title: ms-menu
+sidebar_label: ms-menu
+description: Site navigation — brand, links, and a toggle on small screens. Accepts size, variant, density and orientation.
+keywords: [menu, ms-menu, navbar, navigation, header, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-menu`
+
+Site navigation: brand, links, and a toggle on small screens.
+
+Family: **component** — `ms-menu-list` and `ms-menu-link` are both required.
+
+<Example html={`
+<nav class="ms-menu" aria-label="Main">
+  <a class="ms-menu-brand" href="/">minstyle.io</a>
+  <button class="ms-menu-toggle ms-btn ms-ghost" type="button" aria-expanded="false" aria-label="Menu">
+    <span class="ms-icon-menu" aria-hidden="true"></span>
+  </button>
+  <ul class="ms-menu-list">
+    <li><a class="ms-menu-link ms-active" href="/docs/intro" aria-current="page">Docs</a></li>
+    <li><a class="ms-menu-link" href="/docs/install">Install</a></li>
+    <li><a class="ms-menu-link" href="/docs/migration">Migration</a></li>
+  </ul>
+</nav>
+`} />
+
+## It collapses on its own width
+
+The bar is its **own container query context**. A menu placed in a narrow
+column collapses because *it* is narrow, not because the window is — which is
+what makes it usable in a sidebar, inside a card, or in a preview pane.
+
+The threshold is the same number the grid uses. One value across the whole
+framework.
+
+Below it, the toggle appears and the list folds into a column. The mechanism
+is CSS only, driven by the toggle's `aria-expanded`:
+
+```css
+.ms-menu:has(.ms-menu-toggle[aria-expanded="false"]) .ms-menu-list { display: none }
+```
+
+**You must flip that attribute.** It is the one place in the framework where a
+line of JavaScript is required, and the reason is deliberate: `aria-expanded`
+is what a screen reader reads, so making the visual state depend on it removes
+any chance of the two disagreeing.
+
+```js
+toggle.addEventListener('click', () => {
+  const open = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!open));
+});
+```
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-menu-list` | **Yes** | The `<ul>` of links |
+| `ms-menu-link` | **Yes** | One link |
+| `ms-menu-brand` | No | The product name or logo; pushes the rest to the end |
+| `ms-menu-toggle` | No | The small-screen button, paired with `ms-btn` |
+| `ms-menu-title` | No | A group heading, in a vertical menu |
+
+`ms-menu-title` only makes sense in a sidebar — "Analytics", "Settings" above
+a group of links. It does not check that it is in one; a horizontal menu will
+simply never carry it.
+
+## Vertical navigation
+
+`ms-stacked` turns the bar into a sidebar. Combined with `ms-menu-title`, that
+is the navigation column of an `ms-shell`:
+
+<Example html={`
+<nav class="ms-menu ms-stacked ms-ghost ms-sm" aria-label="Settings" style="max-width: 14rem">
+  <p class="ms-menu-title">Account</p>
+  <ul class="ms-menu-list">
+    <li><a class="ms-menu-link ms-active" href="/docs/intro" aria-current="page">Profile</a></li>
+    <li><a class="ms-menu-link" href="/docs/install">Security</a></li>
+  </ul>
+  <p class="ms-menu-title">Workspace</p>
+  <ul class="ms-menu-list">
+    <li><a class="ms-menu-link" href="/docs/axes">Members</a></li>
+    <li><a class="ms-menu-link" href="/docs/grammar">Billing</a></li>
+  </ul>
+</nav>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-ghost` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+No Intent axis: a navigation bar carries no status. Paint it with a `ms-bg-*`
+utility if you want a coloured header.
+
+No Shape either — the bar spans its container and its corners are not visible.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <nav class="ms-menu ms-solid ms-compact ms-sm" aria-label="Solid">
+    <a class="ms-menu-brand" href="/">Solid</a>
+    <ul class="ms-menu-list">
+      <li><a class="ms-menu-link" href="/docs/intro">One</a></li>
+      <li><a class="ms-menu-link" href="/docs/install">Two</a></li>
+    </ul>
+  </nav>
+  <nav class="ms-menu ms-ghost ms-compact ms-sm" aria-label="Ghost">
+    <a class="ms-menu-brand" href="/">Ghost</a>
+    <ul class="ms-menu-list">
+      <li><a class="ms-menu-link" href="/docs/intro">One</a></li>
+      <li><a class="ms-menu-link" href="/docs/install">Two</a></li>
+    </ul>
+  </nav>
+</div>
+`} />
+
+## Accessibility
+
+- Put it in a `<nav>` with an `aria-label`. A page with a main nav, a footer
+  nav and a sidebar has three landmarks, and they need distinguishing names.
+- `ms-active` is paint. The current page also needs `aria-current="page"` —
+  that is the part that is announced.
+- The toggle needs `aria-expanded` kept in sync, and a name. An icon-only
+  button with no `aria-label` is announced as "button".
+- Do not add `role="navigation"` on the `<nav>`; it is already there. And do
+  not add `role="menu"` — that role is for application menus with arrow-key
+  navigation, not for a list of links.
+- Keep the links in a real `<ul>`. The item count is announced, and it tells
+  the user how much navigation there is before they commit to reading it.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-nav` `ms-navbar` `ms-header` | Not block names | `ms-menu` |
+| `ms-menu-item` | Not a part — the `<li>` is styled from the block | `ms-menu-link` on the link |
+| `ms-menu ms-primary` | No Intent axis on this block | `ms-bg-primary` as a utility |
+| `ms-menu ms-outline` | The Variant axis here is `ms-solid` / `ms-ghost` | Keep one of the two |
+| `ms-active` on the `<li>` | The State axis belongs to the link | `ms-menu-link ms-active` |
+| A toggle with no script | The list never reappears — the CSS reads `aria-expanded` | Flip the attribute on click |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-menu",
+  "kind": "block",
+  "family": "component",
+  "parts": [
+    "ms-menu-brand",
+    "ms-menu-link",
+    "ms-menu-list",
+    "ms-menu-title",
+    "ms-menu-toggle"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-menu"
+}
+```

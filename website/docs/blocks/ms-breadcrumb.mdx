@@ -1,0 +1,135 @@
+---
+id: ms-breadcrumb
+title: ms-breadcrumb
+sidebar_label: ms-breadcrumb
+description: The path back up from the current page. Accepts size, variant, shape and density.
+keywords: [breadcrumb, ms-breadcrumb, navigation, path, hierarchy, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-breadcrumb`
+
+The path back up from the current page.
+
+Family: **component** — `ms-breadcrumb-link` is required, and the `<ol>` is
+part of the structure.
+
+<Example html={`
+<nav class="ms-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a class="ms-breadcrumb-link" href="/">Home</a></li>
+    <li><a class="ms-breadcrumb-link" href="/docs/intro">Docs</a></li>
+    <li><a class="ms-breadcrumb-link" href="/docs/grammar" aria-current="page">Grammar</a></li>
+  </ol>
+</nav>
+`} />
+
+## The `<ol>` is not optional
+
+A breadcrumb is an **ordered** list: the sequence is the hierarchy, and
+reversing it would be wrong. The block styles `ms-breadcrumb ol` directly, so
+a `<ul>` or a row of `<span>`s gets none of the layout.
+
+The separator between items is drawn by the CSS, on the item — it is not a
+character you type. Writing your own "/" between links puts a stray slash into
+the accessible name of the list.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-breadcrumb-link` | **Yes** | One step in the path |
+
+The last item is still a link, and it still carries the class — mark it
+`aria-current="page"` and it is styled as the current location. Making it a
+plain `<span>` also works, but the link is preferable: it gives the user
+something to click to reload or copy.
+
+## Where it belongs
+
+A breadcrumb reflects the **site's hierarchy**, not the user's history. It
+answers "where am I?", not "where have I been" — a trail of the last five
+pages visited is not a breadcrumb, it is a back button.
+
+If the page has no parent, it has no breadcrumb.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-outline` `ms-soft` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+
+`ms-ghost` is the plain trail. `ms-soft` and `ms-outline` give it a surface,
+which suits a breadcrumb sitting alone above a page header.
+
+No Intent axis: a path carries no status.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <nav class="ms-breadcrumb ms-ghost ms-sm" aria-label="Ghost">
+    <ol>
+      <li><a class="ms-breadcrumb-link" href="/">Home</a></li>
+      <li><a class="ms-breadcrumb-link" href="/docs/intro">Docs</a></li>
+      <li><a class="ms-breadcrumb-link" href="/docs/axes" aria-current="page">Axes</a></li>
+    </ol>
+  </nav>
+  <nav class="ms-breadcrumb ms-soft ms-pill ms-sm" aria-label="Soft">
+    <ol>
+      <li><a class="ms-breadcrumb-link" href="/">Home</a></li>
+      <li><a class="ms-breadcrumb-link" href="/docs/intro">Docs</a></li>
+      <li><a class="ms-breadcrumb-link" href="/docs/axes" aria-current="page">Axes</a></li>
+    </ol>
+  </nav>
+  <nav class="ms-breadcrumb ms-outline ms-sm ms-compact" aria-label="Outline">
+    <ol>
+      <li><a class="ms-breadcrumb-link" href="/">Home</a></li>
+      <li><a class="ms-breadcrumb-link" href="/docs/intro">Docs</a></li>
+      <li><a class="ms-breadcrumb-link" href="/docs/axes" aria-current="page">Axes</a></li>
+    </ol>
+  </nav>
+</div>
+`} />
+
+## Accessibility
+
+- `<nav aria-label="Breadcrumb">` around the list. The label is what tells a
+  screen reader which of the page's navigation landmarks this one is, and
+  "Breadcrumb" is the conventional string.
+- `aria-current="page"` on the last item. Without it, nothing says which of the
+  links is where the user actually is.
+- The separators are CSS pseudo-elements, so they are not announced. That is
+  correct — "Home slash Docs slash Grammar" is noise.
+- Do not truncate the middle with an ellipsis unless the hidden items are
+  still reachable somehow. A path that omits its middle is not a path.
+- Keep it above the main heading in the DOM. Reading order is document order,
+  and the location should come before the content.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `<ul>` instead of `<ol>` | The order is the hierarchy; the block styles `ol` | `<ol>` |
+| A typed "/" between links | Ends up in the accessible name | The CSS draws it |
+| `ms-breadcrumb-item` | Not a part — the `<li>` is styled from the block | `ms-breadcrumb-link` |
+| `ms-breadcrumb ms-primary` | No Intent axis on this block | Drop it |
+| `ms-breadcrumb ms-solid` | The Variant axis here is outline / soft / ghost | Keep one of the three |
+| `ms-breadcrumbs` `ms-crumbs` | Not block names | `ms-breadcrumb` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-breadcrumb",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-breadcrumb-link"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<nav class=\"ms-breadcrumb\" aria-label=\"Breadcrumb\"><ol><li><a class=\"ms-breadcrumb-link\" href=\"/\">Home</a></li><li><a class=\"ms-breadcrumb-link\" href=\"/docs/grammar\" aria-current=\"page\">Grammar</a></li></ol></nav>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-breadcrumb"
+}
+```

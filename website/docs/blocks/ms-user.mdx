@@ -1,0 +1,167 @@
+---
+id: ms-user
+title: ms-user
+sidebar_label: ms-user
+description: A person, with their handle, bio and metadata. Accepts size, variant, shape, density and orientation.
+keywords: [user, ms-user, profile, person, bio, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-user`
+
+A person, with their handle, bio and metadata.
+
+Family: **component** — `ms-user-title` and `ms-user-content` are both
+required.
+
+<Example html={`
+<div class="ms-user" style="max-width: 18rem">
+  <span class="ms-avatar" role="img" aria-label="Remi Marion">RM
+    <span class="ms-avatar-status ms-bg-success"></span>
+  </span>
+  <span class="ms-badge ms-sm ms-user-pinned">Pinned</span>
+  <p class="ms-user-title">Remi Marion</p>
+  <p class="ms-user-meta">Maintainer</p>
+  <p class="ms-user-content">Writes CSS so others don't have to.</p>
+</div>
+`} />
+
+## The avatar is a separate block
+
+`ms-user` does not draw the picture — `ms-avatar` does, nested inside. That
+is composition rather than a part: the avatar is a complete block on its own
+and works anywhere, so duplicating it as `ms-user-avatar` would create two
+names for one thing.
+
+The same goes for the pinned marker: `ms-user-pinned` is a **position**, not
+an appearance. Put it on an `ms-badge` and the badge keeps its whole Intent
+axis while the part parks it in the corner.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-user-title` | **Yes** | The person's name |
+| `ms-user-content` | **Yes** | The bio |
+| `ms-user-meta` | No | Role, handle, location |
+| `ms-user-pinned` | No | Positions a badge in the corner |
+
+### There is no `ms-user-info`
+
+V2 had one, and it is untranslatable as written: `info` is a word from the
+Intent axis, so `ms-user-info` reads as "the `ms-user` block plus `ms-info`"
+under the grammar's composition rule. The manifest generator refuses the name
+in the framework's own sources — which is exactly what it was written for.
+
+The replacement invents nothing: `title` and `meta` are already the names used
+by `ms-card`, `ms-article` and `ms-hero`. A model guesses them.
+
+`npx minstyle check` reports `ms-user-info` with its replacement.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+No Intent axis: a person does not carry a semantic status. Presence goes on
+`ms-avatar-status`; a role or a plan goes in a badge.
+
+### Orientation
+
+`ms-stacked` is the default — centred, avatar above the name. `ms-inline`
+puts the avatar beside the text and aligns everything to the start, which is
+the shape for a comment header or a list of members.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <div class="ms-user ms-inline ms-outline ms-compact">
+    <span class="ms-avatar ms-sm" role="img" aria-label="Ines Lambert">IL</span>
+    <div>
+      <p class="ms-user-title">Ines Lambert</p>
+      <p class="ms-user-meta">Staff engineer · @ines</p>
+      <p class="ms-user-content">Works on the validator.</p>
+    </div>
+  </div>
+  <div class="ms-user ms-inline ms-outline ms-compact">
+    <span class="ms-avatar ms-sm" role="img" aria-label="Marc Ollivier">MO</span>
+    <div>
+      <p class="ms-user-title">Marc Ollivier</p>
+      <p class="ms-user-meta">Design · @marc</p>
+      <p class="ms-user-content">Keeps the contrast honest.</p>
+    </div>
+  </div>
+</div>
+`} />
+
+### Variant
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-flex-wrap">
+  <div class="ms-user ms-solid ms-sm" style="width: 11rem">
+    <span class="ms-avatar ms-sm" role="img" aria-label="Solid">SO</span>
+    <p class="ms-user-title">Solid</p>
+    <p class="ms-user-content">Filled surface.</p>
+  </div>
+  <div class="ms-user ms-outline ms-sm" style="width: 11rem">
+    <span class="ms-avatar ms-sm" role="img" aria-label="Outline">OU</span>
+    <p class="ms-user-title">Outline</p>
+    <p class="ms-user-content">Border only.</p>
+  </div>
+  <div class="ms-user ms-ghost ms-sm" style="width: 11rem">
+    <span class="ms-avatar ms-sm" role="img" aria-label="Ghost">GH</span>
+    <p class="ms-user-title">Ghost</p>
+    <p class="ms-user-content">Neither.</p>
+  </div>
+</div>
+`} />
+
+## Accessibility
+
+- `ms-user-title` is a class, not a heading. In a page that lists people, put
+  it on a heading of the right level so the list is navigable; in a comment
+  header a `<p>` is right.
+- The nested avatar needs its own label — see [`ms-avatar`](./ms-avatar.mdx).
+  If the name is written right next to it, mark the avatar
+  `aria-hidden="true"` instead of labelling it twice.
+- The pinned badge must say what it means. "Pinned" is fine; a bare icon in
+  the corner is not.
+- Do not make the whole card a link. The accessible name would be the name,
+  the role, the bio and the badge read end to end.
+- Reading order follows the DOM, not the visual arrangement. In `ms-inline`
+  the avatar still comes first in the markup, which is what you want.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-user-info` | `info` is an axis word — the name is unreadable under the grammar | `ms-user-title` and `ms-user-meta` |
+| `ms-user-avatar` | Not a part — the avatar is its own block | `ms-avatar` nested inside |
+| `ms-user-name` `ms-user-bio` | Not parts | `ms-user-title` and `ms-user-content` |
+| `ms-user ms-primary` | No Intent axis — a person carries no status | A badge, or the presence dot |
+| `ms-profile` `ms-person` `ms-member` | Not block names | `ms-user` |
+| `ms-user ms-soft` | The Variant axis here is solid / outline / ghost | Keep one of the three |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-user",
+  "kind": "block",
+  "family": "component",
+  "parts": [
+    "ms-user-content",
+    "ms-user-meta",
+    "ms-user-pinned",
+    "ms-user-title"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-user"
+}
+```

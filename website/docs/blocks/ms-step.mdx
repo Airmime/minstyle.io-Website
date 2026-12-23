@@ -1,0 +1,143 @@
+---
+id: ms-step
+title: ms-step
+sidebar_label: ms-step
+description: An ordered sequence of stages, the current one marked with aria-current. Accepts intent, size, variant, density and orientation.
+keywords: [step, ms-step, stepper, wizard, timeline, sequence, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-step`
+
+An ordered sequence of stages, the current one marked `aria-current`.
+
+Family: **component** — `ms-step-item` is required.
+
+<Example html={`
+<ol class="ms-step">
+  <li class="ms-step-item"><h3>Connect</h3><p>Your data syncs on its own.</p></li>
+  <li class="ms-step-item" aria-current="step"><h3>Understand</h3><p>One dashboard, everything in one place.</p></li>
+  <li class="ms-step-item"><h3>Decide</h3><p>Act on what you see.</p></li>
+</ol>
+`} />
+
+## The numbers are a CSS counter
+
+You never type them. Inserting a stage in the middle renumbers the rest for
+free, and it is impossible to end up with two "02"s — which is exactly the
+kind of mistake an agent editing markup makes and nobody notices.
+
+They are rendered as `01`, `02`, `03`: two digits keep the column width
+constant, so the text beside them stays aligned past the tenth step.
+
+## The current step is an attribute
+
+`aria-current="step"` marks it — **not** `ms-active`. Two reasons, and both
+are general rules rather than a quirk of this block:
+
+- `ms-step-item` is not an interactive part, and the State axis belongs to
+  parts you can operate.
+- A state that HTML can express natively must be expressed that way. The style
+  follows the attribute, never the other way round.
+
+The consequence is worth having: the marker cannot drift out of sync with what
+a screen reader announces, because they are the same thing.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-step-item` | **Yes** | One stage — the `<li>` |
+| `ms-step-icon` | No | A framed square for an inline SVG, in place of the number |
+
+`ms-step-icon` shares its rule with `ms-card-icon`: same object, same sizing
+driven by the block's Size axis, written once. As there, the framework
+supplies the frame and you supply the glyph.
+
+## `ms-stacked` is the timeline
+
+There is no `ms-timeline` block. A vertical sequence of dated events is
+`ms-step ms-stacked` — the same ordered list, laid out down the page:
+
+<Example html={`
+<ol class="ms-step ms-stacked ms-sm ms-ghost">
+  <li class="ms-step-item"><h3>Grammar frozen</h3><p>July 2026</p></li>
+  <li class="ms-step-item"><h3>Validator shipped</h3><p>August 2026</p></li>
+  <li class="ms-step-item" aria-current="step"><h3>Documentation</h3><p>In progress</p></li>
+  <li class="ms-step-item"><h3>3.0.0 on npm</h3><p>Next</p></li>
+</ol>
+`} />
+
+`npx minstyle check` reports `ms-timeline` and points here.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-ghost` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+No Shape axis: the item's radius is fixed, and the counter is a circle
+whatever you do.
+
+The intent paints the **current** step's number — the one place in the
+sequence where colour carries information.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-4">
+  <ol class="ms-step ms-primary ms-sm ms-outline">
+    <li class="ms-step-item"><h3>Cart</h3></li>
+    <li class="ms-step-item" aria-current="step"><h3>Delivery</h3></li>
+    <li class="ms-step-item"><h3>Payment</h3></li>
+  </ol>
+  <ol class="ms-step ms-success ms-sm ms-ghost">
+    <li class="ms-step-item"><h3>Cart</h3></li>
+    <li class="ms-step-item"><h3>Delivery</h3></li>
+    <li class="ms-step-item" aria-current="step"><h3>Payment</h3></li>
+  </ol>
+</div>
+`} />
+
+## Accessibility
+
+- Use `<ol>`. The order is the meaning, and the element is announced with its
+  item count — "list of four items" tells the user how long the process is.
+- `aria-current="step"` on exactly one item. More than one is a contradiction;
+  none leaves the user with no idea where they are.
+- The generated numbers are pseudo-element content. Most screen readers do not
+  announce them, which is fine — the list is already ordered. Do not rely on
+  the number being read.
+- Headings inside the items should fit the page outline. `<h3>` in the
+  examples assumes an `<h2>` above them.
+- A step that has been completed is not "disabled". If it is still reachable,
+  it is a link; if it is not, it is plain text.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-timeline` | Not a block name | `ms-step ms-stacked` |
+| `ms-steps` `ms-stepper` `ms-wizard` | Not block names | `ms-step` |
+| `ms-step-item ms-active` | The State axis is not on this part | `aria-current="step"` |
+| Hand-typed numbers in the markup | The counter already draws them; yours will duplicate | Remove them |
+| `<ul>` instead of `<ol>` | The sequence is ordered | `<ol>` |
+| `ms-step ms-rounded` | No Shape axis on this block | Drop it |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-step",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-step-icon", "ms-step-item"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<ol class=\"ms-step\"><li class=\"ms-step-item\"><h3>Connect</h3><p>Your data syncs on its own.</p></li><li class=\"ms-step-item\" aria-current=\"step\"><h3>Understand</h3></li></ol>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-step"
+}
+```

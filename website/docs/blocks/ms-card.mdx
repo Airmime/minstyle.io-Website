@@ -1,0 +1,199 @@
+---
+id: ms-card
+title: ms-card
+sidebar_label: ms-card
+description: A self-contained block of related content. Accepts intent, size, variant, shape, density and orientation.
+keywords: [card, ms-card, panel, container, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-card`
+
+A self-contained block of related content.
+
+Family: **component** — `ms-card-body` is required, so the class alone is not
+a complete render.
+
+<Example html={`
+<article class="ms-card">
+  <div class="ms-card-body">
+    <h3 class="ms-card-title">Title</h3>
+    <p>Card text.</p>
+    <div class="ms-card-actions">
+      <button class="ms-btn ms-sm" type="button">Read</button>
+    </div>
+  </div>
+</article>
+`} />
+
+## Why the body is required
+
+`ms-card` draws the frame — border, radius, surface — and clips whatever it
+contains so an image can meet the corners. It applies **no padding**. That is
+`ms-card-body`'s job, and separating the two is what lets a full-bleed image
+sit flush against the edge while the text beside it stays inset.
+
+A card with text directly inside it therefore renders with the text touching
+the border. `npx minstyle check` reports the missing required part.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-card-body` | **Yes** | The padded region. Everything textual goes here |
+| `ms-card-title` | No | The heading, inside the body |
+| `ms-card-image` | No | A full-bleed image, outside the body |
+| `ms-card-icon` | No | A framed square hosting an inline SVG |
+| `ms-card-actions` | No | The row of buttons at the end of the body |
+| `ms-card-section` | No | A bordered region appended after the body |
+| `ms-card-section-item` | No | One row inside a section |
+
+<Example html={`
+<article class="ms-card" style="max-width: 22rem">
+  <img class="ms-card-image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23b4b4b4'/%3E%3C/svg%3E">
+  <div class="ms-card-body">
+    <h3 class="ms-card-title">Deployment pipeline</h3>
+    <p>Every push runs the validator before the build is published.</p>
+    <div class="ms-card-actions">
+      <a class="ms-btn ms-sm ms-primary" href="/docs/install">Set it up</a>
+      <button class="ms-btn ms-sm ms-ghost" type="button">Later</button>
+    </div>
+  </div>
+  <div class="ms-card-section">
+    <span class="ms-card-section-item">Last run: 4 minutes ago</span>
+    <span class="ms-card-section-item">Duration: 38s</span>
+  </div>
+</article>
+`} />
+
+`ms-card-section-item` draws its own separator between siblings, so a list of
+metadata rows needs no extra markup.
+
+### The icon frame
+
+`ms-card-icon` supplies **the frame, never the glyph**. Put your own inline
+SVG inside it — the framework ships three icons and no more, because a
+catalogue of a thousand icon names would be the largest hallucination surface
+in the project.
+
+<Example html={`
+<article class="ms-card ms-inline" style="max-width: 26rem">
+  <span class="ms-card-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l6 6L20 6"/></svg>
+  </span>
+  <div class="ms-card-body">
+    <h3 class="ms-card-title">Contrast is derived</h3>
+    <p>Label colours are computed from the fill, so retheming cannot break them.</p>
+  </div>
+</article>
+`} />
+
+## Intent tints the border, never the fill
+
+This is the one block that departs from the usual protocol, and it is
+deliberate: a card painted edge to edge in colour is no longer a card, it is
+an `ms-alert`. The intent colours the border and the accent, and the surface
+stays neutral.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-flex-wrap">
+  <article class="ms-card ms-success" style="width: 14rem">
+    <div class="ms-card-body"><h3 class="ms-card-title">Passing</h3><p>All checks green.</p></div>
+  </article>
+  <article class="ms-card ms-danger" style="width: 14rem">
+    <div class="ms-card-body"><h3 class="ms-card-title">Failing</h3><p>Two checks red.</p></div>
+  </article>
+</div>
+`} />
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-soft` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+`ms-rounded` on a card resolves to the **large** radius, not the standard one:
+a card is a large surface and the standard corner reads as square on it.
+
+### Variant
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-flex-wrap">
+  <article class="ms-card ms-solid" style="width: 11rem"><div class="ms-card-body"><strong>Solid</strong></div></article>
+  <article class="ms-card ms-outline" style="width: 11rem"><div class="ms-card-body"><strong>Outline</strong></div></article>
+  <article class="ms-card ms-soft" style="width: 11rem"><div class="ms-card-body"><strong>Soft</strong></div></article>
+</div>
+`} />
+
+There is no `ms-ghost`: with neither border nor surface, nothing distinguishes
+the card from the page.
+
+### Orientation
+
+`ms-inline` puts the image or icon beside the body instead of above it.
+
+<Example html={`
+<article class="ms-card ms-inline ms-compact" style="max-width: 26rem">
+  <img class="ms-card-image" alt="" style="width: 6rem" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23b4b4b4'/%3E%3C/svg%3E">
+  <div class="ms-card-body">
+    <h3 class="ms-card-title">Inline, compact</h3>
+    <p>Density scales every padding in the card at once.</p>
+  </div>
+</article>
+`} />
+
+## Accessibility
+
+- Use a real sectioning element — `<article>` or `<section>` — when the card
+  is a piece of content. A `<div>` is fine for a purely visual grouping.
+- `ms-card-title` is a **class, not a heading**. Put it on an `<h2>` … `<h4>`
+  that fits the page's outline. A card in a list of ten should not contain ten
+  `<h1>`s, and a `<div class="ms-card-title">` is not in the outline at all.
+- Do not make the whole card clickable by wrapping it in an `<a>`. A link
+  containing a heading, a paragraph and two buttons announces all of it as one
+  enormous link name, and the nested buttons become unreachable. Link the
+  title, or put the action in `ms-card-actions`.
+- An `ms-card-image` that carries no information takes `alt=""`. One that does
+  needs a real description — and if the description repeats the title, it is
+  decorative.
+- `ms-card-icon` is a frame around an SVG. Mark the icon `aria-hidden="true"`
+  when the text beside it already says the same thing.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-card` with no `ms-card-body` | The required part is missing; text touches the border | Wrap the content in `ms-card-body` |
+| `ms-card-header` `ms-card-footer` | Not parts | `ms-card-title` in the body, `ms-card-section` after it |
+| `ms-card-content` | Not a part | `ms-card-body` |
+| `ms-card ms-ghost` | The Variant axis here stops at `ms-soft` | `ms-soft`, or no variant |
+| `ms-card-primary` | Composed name — `primary` is an axis word | `ms-card ms-primary` |
+| `ms-panel` `ms-box` `ms-tile` | Not block names | `ms-card` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-card",
+  "kind": "block",
+  "family": "component",
+  "parts": [
+    "ms-card-actions",
+    "ms-card-body",
+    "ms-card-icon",
+    "ms-card-image",
+    "ms-card-section",
+    "ms-card-section-item",
+    "ms-card-title"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-card"
+}
+```

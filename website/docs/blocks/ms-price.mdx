@@ -1,0 +1,124 @@
+---
+id: ms-price
+title: ms-price
+sidebar_label: ms-price
+description: A price, with its unit or period set smaller. Accepts intent and size.
+keywords: [price, ms-price, pricing, amount, plan, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-price`
+
+A price, with its unit or period set smaller.
+
+Family: **component** — it imposes a tag structure, so the class alone is not
+enough.
+
+<Example html={`
+<p class="ms-price">29 €<small>/month</small></p>
+`} />
+
+## Typography, not a pricing table
+
+This block is one line: the amount, and its period or unit set smaller and
+aligned to the baseline. That is all it does.
+
+There is **no `ms-pricing` block**, and that is deliberate. A pricing grid is
+an `ms-card` whose title is the plan name, whose features are
+`ms-card-section-item`s, and whose action is in `ms-card-actions`. Defining a
+dedicated block would have duplicated four existing parts for the sake of one
+typographic treatment.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-flex-wrap">
+  <article class="ms-card ms-outline" style="width: 14rem">
+    <div class="ms-card-body">
+      <h3 class="ms-card-title">Free</h3>
+      <p class="ms-price">0 €<small>/month</small></p>
+      <div class="ms-card-actions"><a class="ms-btn ms-sm ms-outline ms-block" href="/docs/install">Start</a></div>
+    </div>
+    <div class="ms-card-section">
+      <span class="ms-card-section-item">Unlimited projects</span>
+      <span class="ms-card-section-item">Community support</span>
+    </div>
+  </article>
+  <article class="ms-card ms-primary ms-outline" style="width: 14rem">
+    <div class="ms-card-body">
+      <h3 class="ms-card-title">Team</h3>
+      <p class="ms-price ms-primary">29 €<small>/month</small></p>
+      <div class="ms-card-actions"><a class="ms-btn ms-sm ms-primary ms-block" href="/docs/install">Choose Team</a></div>
+    </div>
+    <div class="ms-card-section">
+      <span class="ms-card-section-item">Everything in Free</span>
+      <span class="ms-card-section-item">Priority support</span>
+    </div>
+  </article>
+</div>
+`} />
+
+## The `<small>` is the structure
+
+The smaller half is a `<small>` element, not a part. The tag already means
+"side comment", it is already smaller, and naming it `ms-price-period` would
+add a class for something the markup says.
+
+Everything before the `<small>` is the amount. Put the currency where your
+locale puts it — the block does not reorder anything.
+
+Digits are **tabular**: two prices in a grid line up their units in the same
+column, which is what makes the comparison readable.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+No Variant, no Shape: there is no surface here, only text.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-items-baseline ms-flex-wrap">
+  <p class="ms-price ms-xs">9 €<small>/mo</small></p>
+  <p class="ms-price ms-md">29 €<small>/mo</small></p>
+  <p class="ms-price ms-xl ms-gradient">99 €<small>/mo</small></p>
+</div>
+`} />
+
+## Accessibility
+
+- Write the currency and the period so they read correctly aloud. "29 €/month"
+  is announced as written; an unlabelled "29" beside a separate "month" is not
+  a price.
+- Do not use the intent alone to mark the recommended plan. Add a badge, or
+  say it in the card title — colour is not announced.
+- A struck-through original price needs `<s>` or `<del>` around it, and the
+  reason in text. A screen reader does not report the line through by default.
+- Keep the amount in the DOM. A price assembled by CSS `content` is invisible
+  to assistive technology and to search engines.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-pricing` `ms-plan` | Not block names | `ms-card` with an `ms-price` for the amount |
+| `ms-price-period` `ms-price-currency` | Not parts | A `<small>` inside the block |
+| `ms-price ms-outline` | No Variant axis — there is no surface | Drop it |
+| `ms-price ms-pill` | No Shape axis either | Drop it |
+| `<div class="ms-price">` with two `<span>`s | The smaller half must be a `<small>` | `29 €<small>/month</small>` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-price",
+  "kind": "block",
+  "family": "component",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<p class=\"ms-price\">29 €<small>/month</small></p>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-price"
+}
+```

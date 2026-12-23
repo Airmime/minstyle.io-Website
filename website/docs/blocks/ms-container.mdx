@@ -1,0 +1,112 @@
+---
+id: ms-container
+title: ms-container
+sidebar_label: ms-container
+description: Centers content and bounds its width. Accepts size.
+keywords: [container, ms-container, wrapper, max-width, layout, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-container`
+
+Centres content and bounds its width.
+
+Family: **layout** — it places. It signals nothing, so it takes no intent and
+no variant.
+
+<Example html={`
+<div class="ms-container ms-bg-muted ms-p-4">
+  <p>Centred content, bounded width.</p>
+</div>
+`} />
+
+## What it does, exactly
+
+Three declarations: a maximum inline size, `margin-inline: auto`, and a
+horizontal padding so the text never touches the edge of a narrow screen.
+That is the whole block.
+
+It is the outermost wrapper of a page section. Nest it inside another
+container and you get the padding twice for no gain.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+Size is the **maximum width**, and it is the one axis where the block
+overrides the generic scale with its own values:
+
+| Class | Max width |
+| --- | --- |
+| `ms-xs` | 36 rem |
+| `ms-sm` | 48 rem |
+| `ms-md` | 64 rem — the default |
+| `ms-lg` | 80 rem |
+| `ms-xl` | 96 rem |
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-2">
+  <div class="ms-container ms-xs ms-bg-muted ms-p-2 ms-text-center">xs · 36rem</div>
+  <div class="ms-container ms-sm ms-bg-muted ms-p-2 ms-text-center">sm · 48rem</div>
+  <div class="ms-container ms-md ms-bg-muted ms-p-2 ms-text-center">md · 64rem</div>
+</div>
+`} />
+
+`ms-xs` is the reading measure — around 70 characters at the base size, which
+is where long-form text belongs. `ms-xl` is for dashboards, where the extra
+width earns its keep.
+
+## It is not `ms-grid`
+
+Two different jobs, often used together:
+
+- `ms-container` bounds and centres **one** column of content.
+- `ms-grid` divides a width into **several** columns.
+
+```html
+<div class="ms-container ms-lg">
+  <div class="ms-grid">
+    <div class="ms-col-8">Main</div>
+    <div class="ms-col-4">Aside</div>
+  </div>
+</div>
+```
+
+## Accessibility
+
+- The block has no semantics. Put it on a `<div>`, or on the sectioning
+  element you were going to write anyway — `<main>`, `<section>`, `<article>`.
+  Do not add a role.
+- Bounding the measure **is** an accessibility feature: WCAG 1.4.8 asks for no
+  more than 80 characters per line in blocks of text, and `ms-xs` or `ms-sm`
+  gets you there without a magic number in your own CSS.
+- The horizontal padding is what keeps text off the screen edge at 320 px.
+  Do not remove it with `ms-px-0` unless something else provides it.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-container ms-primary` | No Intent axis — a layout block signals nothing | A `ms-bg-*` utility |
+| `ms-container ms-outline` | No Variant axis either | A `ms-border-*` utility |
+| `ms-container-fluid` | Not a class — V2's full-width variant is gone | No container, or `ms-w-full` |
+| `ms-wrapper` `ms-content` `ms-page` | Not block names | `ms-container` |
+| Nested containers | The padding applies twice | One per section |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-container",
+  "kind": "block",
+  "family": "layout",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-container\"><p>Centered content, bounded width.</p></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-container"
+}
+```

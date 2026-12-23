@@ -1,2 +1,10 @@
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://minstyle.io/sitemap.xml
+
+# For agents and models: the documentation as text, and the complete
+# machine-readable class vocabulary the validator checks against.
+# https://minstyle.io/llms.txt
+# https://minstyle.io/llms-full.txt
+# https://minstyle.io/minstyle.classes.json

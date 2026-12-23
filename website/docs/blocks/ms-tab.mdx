@@ -1,0 +1,156 @@
+---
+id: ms-tab
+title: ms-tab
+sidebar_label: ms-tab
+description: Sibling panels, one visible at a time. Accepts size, variant, width, density and orientation.
+keywords: [tab, ms-tab, tabs, segmented control, switcher, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-tab`
+
+Sibling panels, one visible at a time.
+
+Family: **component** — `ms-tab-link` is required.
+
+<Example html={`
+<nav class="ms-tab" aria-label="View">
+  <a class="ms-tab-link ms-active" href="?v=day" aria-current="page">Day</a>
+  <a class="ms-tab-link" href="?v=week">Week</a>
+  <a class="ms-tab-link" href="?v=month">Month</a>
+</nav>
+`} />
+
+## Links, not an ARIA tablist
+
+The framework ships **no JavaScript**, and a real ARIA tablist is a keyboard
+widget: arrow keys move between tabs, Home and End jump to the ends, only the
+active tab is in the tab order, and `aria-selected` and `aria-controls` tie
+each tab to its panel. None of that can be done in CSS, and half a tablist is
+worse than none — a `role="tab"` with no arrow-key handling announces a
+contract the page does not honour.
+
+So `ms-tab` styles **navigation**: links that change the view, marked with
+`aria-current`. That is honest, it works with no script, and it is what most
+"tabs" on the web actually are.
+
+If you genuinely need panels switching in place without a page load, write the
+tablist behaviour yourself and put these classes on it — the CSS does not care
+which roles the nodes carry.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-tab-link` | **Yes** | One tab |
+| `ms-tab-brand` | No | A label at the start; pushes the tabs to the end |
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-soft` `ms-ghost` |
+| Width | `ms-block` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+No Intent axis: a set of tabs carries no status. The active marker follows the
+brand colour, as links do.
+
+### Variant changes the control, not just the paint
+
+This is the one block where the Variant axis changes what the thing *is*:
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-4">
+  <nav class="ms-tab ms-solid ms-sm" aria-label="Underline">
+    <a class="ms-tab-link ms-active" href="?a" aria-current="page">Underline</a>
+    <a class="ms-tab-link" href="?b">Second</a>
+    <a class="ms-tab-link" href="?c">Third</a>
+  </nav>
+  <nav class="ms-tab ms-soft ms-sm" aria-label="Segmented">
+    <a class="ms-tab-link ms-active" href="?a" aria-current="page">Segmented</a>
+    <a class="ms-tab-link" href="?b">Second</a>
+    <a class="ms-tab-link" href="?c">Third</a>
+  </nav>
+  <nav class="ms-tab ms-outline ms-sm" aria-label="Framed">
+    <a class="ms-tab-link ms-active" href="?a" aria-current="page">Framed</a>
+    <a class="ms-tab-link" href="?b">Second</a>
+    <a class="ms-tab-link" href="?c">Third</a>
+  </nav>
+  <nav class="ms-tab ms-ghost ms-sm" aria-label="Ghost">
+    <a class="ms-tab-link ms-active" href="?a" aria-current="page">Ghost</a>
+    <a class="ms-tab-link" href="?b">Second</a>
+    <a class="ms-tab-link" href="?c">Third</a>
+  </nav>
+</div>
+`} />
+
+`ms-soft` is the segmented control — which is also the replacement for V2's
+`ms-btn-group`, removed in 3.0. If you were joining buttons together to make
+a switcher, this is the block you want.
+
+### Width
+
+`ms-block` spreads the tabs across the full width, each taking an equal share.
+
+<Example html={`
+<nav class="ms-tab ms-soft ms-block ms-sm" aria-label="Period">
+  <a class="ms-tab-link ms-active" href="?p=m" aria-current="page">Monthly</a>
+  <a class="ms-tab-link" href="?p=y">Yearly</a>
+</nav>
+`} />
+
+### Orientation
+
+`ms-stacked` runs the tabs down the side.
+
+<Example html={`
+<nav class="ms-tab ms-stacked ms-soft ms-sm" aria-label="Section" style="max-width: 10rem">
+  <a class="ms-tab-link ms-active" href="?s=1" aria-current="page">General</a>
+  <a class="ms-tab-link" href="?s=2">Access</a>
+  <a class="ms-tab-link" href="?s=3">Billing</a>
+</nav>
+`} />
+
+## Accessibility
+
+- `ms-active` is paint; `aria-current="page"` is the announcement. Both, on the
+  same link.
+- Wrap the set in a `<nav>` with an `aria-label` — "View", "Period", "Section".
+  It is a navigation landmark and needs a name to be told apart from the
+  others.
+- Do not add `role="tab"` / `role="tablist"` without also implementing arrow
+  keys, `aria-selected` and `aria-controls`. A half-built tablist misleads.
+- Tap targets are 36 px tall, above the 24 px floor. `ms-compact` scales the
+  inline padding, not that minimum.
+- Keep the tab labels short and distinct. They are read one after another with
+  no context between them.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-btn-group` | Removed in 3.0 | `ms-tab ms-soft` for a switcher, or `ms-d-flex ms-gap-2` |
+| `ms-tabs` `ms-tablist` `ms-segmented` | Not block names | `ms-tab` |
+| `ms-tab-item` `ms-tab-panel` | Not parts | `ms-tab-link`; the panel is your own markup |
+| `ms-tab ms-primary` | No Intent axis on this block | Drop it |
+| `ms-active` on the `<nav>` | The State axis belongs to the link | `ms-tab-link ms-active` |
+| `role="tab"` with no keyboard handling | Announces a contract the page does not honour | Plain links with `aria-current` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-tab",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-tab-brand", "ms-tab-link"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<nav class=\"ms-tab\" aria-label=\"View\"><a class=\"ms-tab-link ms-active\" href=\"?v=day\" aria-current=\"page\">Day</a><a class=\"ms-tab-link\" href=\"?v=week\">Week</a></nav>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-tab"
+}
+```

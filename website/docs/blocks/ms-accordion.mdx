@@ -1,0 +1,127 @@
+---
+id: ms-accordion
+title: ms-accordion
+sidebar_label: ms-accordion
+description: Disclosure panels; a shared name attribute keeps one open at a time. Accepts size, variant, shape and density.
+keywords: [accordion, ms-accordion, faq, disclosure, details, collapse, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-accordion`
+
+Disclosure panels; a shared `name` keeps one open at a time.
+
+Family: **component** — it imposes a tag structure: `<details>` children with
+a `<summary>` each.
+
+<Example html={`
+<div class="ms-accordion">
+  <details name="ex-faq" open>
+    <summary>Is it free?</summary>
+    <p>Yes, under the MIT license.</p>
+  </details>
+  <details name="ex-faq">
+    <summary>Do I need a build step?</summary>
+    <p>No. A single stylesheet is enough.</p>
+  </details>
+  <details name="ex-faq">
+    <summary>Does it ship JavaScript?</summary>
+    <p>None at runtime. The CLI is a development tool.</p>
+  </details>
+</div>
+`} />
+
+## Container only, no parts
+
+The `<details>` elements are styled **from the parent**, the way `ms-table`
+styles its rows. The class list stays one entry long however many panels you
+have, and the block is an element by the mechanical rule: no part is required.
+
+## Zero JavaScript, and no state class
+
+`open` is a **native attribute**, so it is reported to assistive technology
+without anyone doing anything. There is no `ms-open`, and there is no State
+axis on this block — a class describing what the DOM already says could only
+ever go out of sync with it.
+
+Exclusivity — one panel open at a time — comes from the `name` attribute on
+`<details>`. Give every panel in the group the same name:
+
+```html
+<details name="faq">…</details>
+<details name="faq">…</details>
+```
+
+This is progressive enhancement in the strict sense. Where `name` is not
+supported, several panels can be open at once and **nothing else changes** —
+no broken layout, no dead control. Leave the names off entirely and you get an
+accordion where panels open independently, which is often what you want.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+
+No Intent axis: a set of panels carries no status.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-4">
+  <div class="ms-accordion ms-outline ms-sm">
+    <details name="ex-v1" open><summary>Outline</summary><p>Framed panels.</p></details>
+    <details name="ex-v1"><summary>Second panel</summary><p>Closed.</p></details>
+  </div>
+  <div class="ms-accordion ms-ghost ms-sm">
+    <details name="ex-v2" open><summary>Ghost</summary><p>No frame, just separators.</p></details>
+    <details name="ex-v2"><summary>Second panel</summary><p>Closed.</p></details>
+  </div>
+</div>
+`} />
+
+The chevron on the right rotates when the panel opens, and the rotation is
+suppressed under `prefers-reduced-motion`.
+
+## Accessibility
+
+- Keep `<summary>` as the **first child** of `<details>`. Anywhere else and
+  the browser generates its own, and you end up with two toggles.
+- The summary is already a button to assistive technology: focusable,
+  operable with Enter and Space, and announced with its expanded state. Do not
+  add `role="button"` or `tabindex` — both make it worse.
+- Put a real heading inside the summary when the panels are sections of the
+  page: `<summary><h3>Question</h3></summary>` keeps the document navigable
+  by heading.
+- Tap target is 2.75 rem tall, comfortably above the 24 px floor. `ms-compact`
+  scales the padding, not that minimum.
+- Content that must be found by the browser's in-page search should not be
+  inside a closed panel — search does not open them.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-faq` `ms-collapse` `ms-disclosure` | Not block names | `ms-accordion` |
+| `ms-accordion-item` `ms-accordion-header` | Not parts — `<details>` and `<summary>` are styled from the block | Nothing to add |
+| `ms-active` or `ms-open` on a panel | No State axis — `open` is a native attribute | `open` |
+| `<div>` panels with a click handler | No keyboard, no announced state | `<details>` / `<summary>` |
+| `ms-accordion ms-primary` | No Intent axis on this block | Drop it |
+| Different `name` per panel | Exclusivity comes from a **shared** name | The same name on all of them |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-accordion",
+  "kind": "block",
+  "family": "component",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-accordion\"><details name=\"faq\" open><summary>Is it free?</summary><p>Yes, under the MIT license.</p></details><details name=\"faq\"><summary>Do I need a build step?</summary><p>No.</p></details></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-accordion"
+}
+```

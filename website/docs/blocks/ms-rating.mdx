@@ -1,0 +1,122 @@
+---
+id: ms-rating
+title: ms-rating
+sidebar_label: ms-rating
+description: A score out of five, drawn as stars. The value goes in --ms-value, from 0 to 1. Accepts intent and size.
+keywords: [rating, ms-rating, stars, score, review, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-rating`
+
+A score out of five, drawn as stars.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<span class="ms-rating" style="--ms-value: 0.9" role="img" aria-label="4.5 out of 5"></span>
+`} />
+
+## Read-only, and half-stars come free
+
+The block is a **single node**. The star is a mask repeated five times, and
+the filled portion is painted by a gradient with a hard stop — which is what
+makes fractional ratings possible at all. "4.5 out of 5" is
+`--ms-value: 0.9`, and five separate star nodes could only ever have produced
+whole numbers.
+
+Convert once, on the way in: `value / 5`.
+
+| Score | `--ms-value` |
+| --- | --- |
+| 5 / 5 | `1` |
+| 4.5 / 5 | `0.9` |
+| 3 / 5 | `0.6` |
+| 2.4 / 5 | `0.48` |
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-2">
+  <span class="ms-rating" style="--ms-value: 1" role="img" aria-label="5 out of 5"></span>
+  <span class="ms-rating" style="--ms-value: 0.9" role="img" aria-label="4.5 out of 5"></span>
+  <span class="ms-rating" style="--ms-value: 0.6" role="img" aria-label="3 out of 5"></span>
+  <span class="ms-rating" style="--ms-value: 0.24" role="img" aria-label="1.2 out of 5"></span>
+</div>
+`} />
+
+## It does not take input
+
+This block **displays** a score. It is not a star picker: there is no radio
+group behind it, nothing is focusable, and nothing can be submitted.
+
+An input rating is a different thing entirely — a fieldset of five radios,
+labelled, keyboard-operable. The framework does not ship one, and dressing
+`ms-rating` up with a click handler produces a control no keyboard can reach.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-2">
+  <span class="ms-rating ms-xs ms-warning" style="--ms-value: 0.8" role="img" aria-label="4 out of 5, extra small"></span>
+  <span class="ms-rating ms-md ms-warning" style="--ms-value: 0.8" role="img" aria-label="4 out of 5, medium"></span>
+  <span class="ms-rating ms-xl ms-gradient" style="--ms-value: 0.8" role="img" aria-label="4 out of 5, extra large"></span>
+</div>
+`} />
+
+## Beside the score
+
+Stars alone are imprecise on purpose — nobody reads 4.2 off a row of glyphs.
+Put the number next to them when it matters:
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-items-center">
+  <span class="ms-rating ms-sm ms-warning" style="--ms-value: 0.84" role="img" aria-label="4.2 out of 5"></span>
+  <strong>4.2</strong>
+  <span class="ms-text-muted">· 1,284 reviews</span>
+</div>
+`} />
+
+## Accessibility
+
+- `role="img"` plus an `aria-label` saying the score in full. The stars are a
+  drawing with no text in them; without the label the element is announced as
+  nothing at all.
+- Write the label as "4.5 out of 5", not "4.5". The scale is not obvious, and
+  a bare number is ambiguous out of context.
+- **Under `forced-colors` the block is hidden entirely.** Neither the mask nor
+  the gradient survives, and what remained would be a meaningless empty
+  rectangle. The accessible name — which is required anyway — carries the
+  score on its own, and that is correct: it says "4.5 out of 5", which the
+  drawing only ever illustrated.
+- If you show many ratings in a list, make sure each label is distinct enough
+  to tell the items apart when read in sequence.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `style="--ms-value: 4.5"` | The scale is 0 to 1 — 4.5 clamps to full | `--ms-value: 0.9` |
+| `ms-stars` `ms-review` `ms-score` | Not block names | `ms-rating` |
+| `ms-icon-star` | The icon family is closed; the block reads the token directly | Nothing to add — `ms-rating` draws it |
+| Five `<span class="ms-rating">` in a row | The block already draws all five stars | One node, one `--ms-value` |
+| A click handler on `ms-rating` | Read-only, not focusable, not keyboard-operable | A fieldset of radio inputs |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-rating",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<span class=\"ms-rating\" style=\"--ms-value: 0.9\" role=\"img\" aria-label=\"4.5 out of 5\"></span>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-rating"
+}
+```

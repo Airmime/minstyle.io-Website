@@ -1,0 +1,147 @@
+---
+id: ms-list
+title: ms-list
+sidebar_label: ms-list
+description: A vertical list of items, navigable when the items are links. Accepts size, variant, shape, density and orientation.
+keywords: [list, ms-list, list group, items, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-list`
+
+A vertical list of items, navigable when the items are links.
+
+Family: **component** — it imposes a tag structure, so the class alone is not
+enough.
+
+<Example html={`
+<ul class="ms-list">
+  <li><a class="ms-list-link" href="/docs/intro">Profile</a></li>
+  <li><a class="ms-list-link" href="/docs/install">Billing</a></li>
+  <li>Version 3.0.0</li>
+</ul>
+`} />
+
+## The `<li>` carries no class
+
+Items are styled from the block: `ms-list > li` gets the padding and the
+separator. A class on the item would have to be repeated on every row, and
+the framework's rule is to name a node only when it is interactive.
+
+`ms-list-link` is that exception — and it is a real one. When an item is a
+link, the padding moves **from the `<li>` onto the link itself**, so the whole
+row becomes the click target instead of just the words. Put the link inside
+the item without the class and you get a small target in a large row.
+
+Mixed lists work: some items links, some plain text, in the same list.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-list-link` | No | An item that navigates — takes the row's padding |
+
+## Which list block
+
+| What it is | Block |
+| --- | --- |
+| Site navigation, with a brand and a mobile toggle | `ms-menu` |
+| Panels that open and close | `ms-accordion` |
+| Rows of content, some of them links | `ms-list` |
+| Rows and columns of data | `ms-table` |
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-outline` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+No Intent axis: a list of things carries no status. An individual row can, via
+a badge inside it.
+
+### Variant
+
+`ms-solid` is the default — a bordered surface. `ms-outline` keeps the frame
+without the fill, `ms-ghost` drops both and leaves only the separators.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-flex-wrap">
+  <ul class="ms-list ms-solid ms-sm" style="width: 12rem">
+    <li>Solid</li><li>Second row</li>
+  </ul>
+  <ul class="ms-list ms-outline ms-sm" style="width: 12rem">
+    <li>Outline</li><li>Second row</li>
+  </ul>
+  <ul class="ms-list ms-ghost ms-sm" style="width: 12rem">
+    <li>Ghost</li><li>Second row</li>
+  </ul>
+</div>
+`} />
+
+### State on a link
+
+`ms-active` marks the current row. It goes on the **link**, not on the list.
+
+<Example html={`
+<ul class="ms-list" style="max-width: 16rem">
+  <li><a class="ms-list-link" href="/docs/intro">Overview</a></li>
+  <li><a class="ms-list-link ms-active" href="/docs/grammar" aria-current="page">Grammar</a></li>
+  <li><a class="ms-list-link" href="/docs/axes">Axes</a></li>
+</ul>
+`} />
+
+### Orientation
+
+`ms-inline` lays the items in a row — a compact strip of links or values.
+
+<Example html={`
+<ul class="ms-list ms-inline ms-ghost ms-compact">
+  <li><a class="ms-list-link" href="/docs/intro">Docs</a></li>
+  <li><a class="ms-list-link" href="/docs/install">Install</a></li>
+  <li><a class="ms-list-link" href="/docs/migration">Migration</a></li>
+</ul>
+`} />
+
+## Accessibility
+
+- Use `<ul>` for an unordered list and `<ol>` when the order is meaningful.
+  Both are announced with their item count, which a stack of `<div>`s is not.
+- `ms-active` is paint. Add `aria-current="page"` on the link that is the
+  current page — that is the part a screen reader reads.
+- A row that acts rather than navigates is a `<button>` inside the `<li>`, not
+  a link with `href="#"`.
+- Keep the click target the whole row by using `ms-list-link`. A small target
+  in a tall row is a WCAG 2.5.8 problem as well as an annoyance.
+- Do not nest interactive controls inside a row that is itself a link — the
+  inner control becomes unreachable.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-list-item` | Not a part — the `<li>` is styled from the block | Nothing to add |
+| `ms-list ms-primary` | No Intent axis on this block | A badge in the row |
+| `ms-list ms-soft` | The Variant axis here is solid / outline / ghost | Keep one of the three |
+| `ms-list-group` `ms-listgroup` | Not block names | `ms-list` |
+| `ms-active` on the `<ul>` | The State axis belongs to the link | `ms-list-link ms-active` |
+| A link inside `<li>` with no `ms-list-link` | The row's padding stays on the item; the target is only the text | Add the part |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-list",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-list-link"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<ul class=\"ms-list\"><li><a class=\"ms-list-link\" href=\"/settings/profile\">Profile</a></li><li>Version 3.0.0</li></ul>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-list"
+}
+```

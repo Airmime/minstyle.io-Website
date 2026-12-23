@@ -1,0 +1,125 @@
+---
+id: ms-divider
+title: ms-divider
+sidebar_label: ms-divider
+description: A horizontal rule, optionally labelled. Accepts size, density and orientation.
+keywords: [divider, ms-divider, separator, rule, hr, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-divider`
+
+A horizontal rule, optionally labelled.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<div class="ms-divider" role="separator">Or continue with</div>
+`} />
+
+## Which tag, and whether you need the class at all
+
+Two cases, and only one of them needs `ms-divider`:
+
+- **A bare hairline.** Use `<hr>`. It is already styled by the framework, it
+  already carries the separator role, and it needs no class. Reaching for
+  `<div class="ms-divider">` with nothing inside it is more markup for the
+  same line.
+- **A rule with a label in it.** Only a container can hold text, so this is
+  where the block earns its place. A `<div>` has no semantics of its own, so
+  `role="separator"` becomes explicit.
+
+<Example html={`
+<hr>
+`} />
+
+The label sits between two rules that each take half the remaining space, so
+it stays centred whatever its length.
+
+## Signals nothing
+
+There is no Intent axis and no Variant axis on this block. A separator marks a
+boundary; it does not report a status. A red divider would be telling the
+reader something the framework cannot back up — the same reasoning that keeps
+`ms-grid` free of intent.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+### Size
+
+Size drives the label, and the gap around it follows.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-4">
+  <div class="ms-divider ms-xs" role="separator">Extra small</div>
+  <div class="ms-divider ms-md" role="separator">Medium</div>
+  <div class="ms-divider ms-xl" role="separator">Extra large</div>
+</div>
+`} />
+
+### Orientation
+
+`ms-stacked` is the default and needs no writing: the divider is horizontal,
+separating content that stacks. `ms-inline` turns it vertical, for content
+that already flows in a row.
+
+Read the word the same way as on `ms-field`: it describes the **neighbouring
+content**, not the block's own direction.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-items-center">
+  <a href="/docs/intro">Docs</a>
+  <div class="ms-divider ms-inline" role="separator" aria-orientation="vertical"></div>
+  <a href="/docs/install">Install</a>
+  <div class="ms-divider ms-inline" role="separator" aria-orientation="vertical"></div>
+  <a href="/docs/grammar">Grammar</a>
+</div>
+`} />
+
+A vertical divider needs a height to fill: it stretches to its flex parent, so
+give the row a height or let the content set one.
+
+## Accessibility
+
+- `role="separator"` on a `<div>` is required — without it the element is a
+  generic container and the boundary is invisible to a screen reader. On
+  `<hr>` it is already there; do not repeat it.
+- A vertical divider needs `aria-orientation="vertical"`. The default for the
+  role is horizontal, and the class does not change what is announced.
+- A **labelled** separator is announced with its label, which is usually what
+  you want. A purely decorative one between two paragraphs is noise: use
+  `<hr>`, or nothing at all if the spacing already does the job.
+- The rule is drawn with a background colour, so it survives `forced-colors`
+  as long as you do not repaint it yourself.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-divider ms-primary` | The block has no Intent axis — it signals nothing | Drop it |
+| `ms-divider ms-outline` | No Variant axis either | Drop it |
+| `ms-separator` `ms-hr` `ms-rule` | Not block names | `ms-divider`, or a bare `<hr>` |
+| `ms-divider ms-stacked ms-inline` | Two values from the Orientation axis | Keep one |
+| `<div class="ms-divider">` with no role | A `<div>` has no semantics; the boundary is not announced | Add `role="separator"` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-divider",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-divider\" role=\"separator\">Or continue with</div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-divider"
+}
+```
