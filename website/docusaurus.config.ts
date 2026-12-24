@@ -119,6 +119,15 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           editUrl:
             'https://github.com/Airmime/minstyle.io-Website/tree/master/website/',
+          // V3 is `docs/`, served at /docs. V2 and V1 are frozen copies, served
+          // at /docs/2.0.2 and /docs/1.1.0. No version badge: V3 pages do not
+          // need one, and the banner of the others already names the version.
+          lastVersion: 'current',
+          versions: {
+            current: {label: '3.x', badge: false},
+            '2.0.2': {banner: 'unmaintained', badge: false},
+            '1.1.0': {banner: 'unmaintained', badge: false},
+          },
         },
         blog: false,
         theme: {
@@ -139,6 +148,9 @@ const config: Config = {
               if (path === '/') return {...item, priority: 1.0, changefreq: 'weekly'};
               if (['/docs/intro', '/docs/install'].includes(path)) {
                 return {...item, priority: 0.9, changefreq: 'weekly'};
+              }
+              if (/^\/docs\/\d/.test(path)) {
+                return {...item, priority: 0.3, changefreq: 'yearly'};
               }
               if (path.startsWith('/docs/blocks/') && path !== '/docs/blocks') {
                 return {...item, priority: 0.6, changefreq: 'monthly'};
@@ -199,14 +211,18 @@ const config: Config = {
     [
       '@docusaurus/plugin-client-redirects',
       {
-        // The site's V2 URLs. Their content is not carried over, but indexed
-        // addresses must land on their V3 equivalent.
+        // The site's V2 URLs, from when V2 was the current version. Indexed
+        // addresses must land on their V3 equivalent; V2 itself is served under
+        // /docs/2.0.2. The case is the one V2 published, `Contributors` and
+        // `Hero` included.
         redirects: [
+          {from: '/docs/1.1.0', to: '/docs/1.1.0/installation'},
           {from: '/docs/about', to: '/docs/intro'},
-          {from: '/docs/contributors', to: '/docs/intro'},
+          {from: '/docs/Contributors', to: '/docs/intro'},
           {from: '/docs/get-started/installation', to: '/docs/install'},
 
           // Layout
+          {from: '/docs/Layout', to: '/docs/blocks'},
           {from: '/docs/Layout/layout', to: '/docs/blocks'},
           {from: '/docs/Layout/grid', to: '/docs/blocks/ms-grid'},
           {from: '/docs/Layout/footer', to: '/docs/blocks/ms-footer'},
@@ -215,6 +231,7 @@ const config: Config = {
           {from: '/docs/Layout/generator', to: '/docs/intro'},
 
           // Contents
+          {from: '/docs/contents', to: '/docs/grammar'},
           {from: '/docs/contents/contents', to: '/docs/grammar'},
           {from: '/docs/contents/typography', to: '/docs/grammar'},
           {from: '/docs/contents/titles', to: '/docs/grammar'},
@@ -224,6 +241,7 @@ const config: Config = {
           {from: '/docs/contents/blockquote', to: '/docs/blocks/ms-quote'},
 
           // Elements
+          {from: '/docs/elements', to: '/docs/blocks'},
           {from: '/docs/elements/elements', to: '/docs/blocks'},
           {from: '/docs/elements/button', to: '/docs/blocks/ms-btn'},
           {from: '/docs/elements/button-group', to: '/docs/blocks/ms-btn'},
@@ -236,6 +254,7 @@ const config: Config = {
           {from: '/docs/elements/progress-bar', to: '/docs/blocks/ms-progress'},
 
           // Components
+          {from: '/docs/components', to: '/docs/blocks'},
           {from: '/docs/components/components', to: '/docs/blocks'},
           {from: '/docs/components/article', to: '/docs/blocks/ms-article'},
           {from: '/docs/components/avatar', to: '/docs/blocks/ms-avatar'},
@@ -247,6 +266,7 @@ const config: Config = {
           {from: '/docs/components/user', to: '/docs/blocks/ms-user'},
 
           // Helpers
+          {from: '/docs/helpers', to: '/docs/utilities'},
           {from: '/docs/helpers/helpers', to: '/docs/utilities'},
           {from: '/docs/helpers/colors', to: '/docs/utilities'},
           {from: '/docs/helpers/display', to: '/docs/utilities'},
@@ -261,13 +281,15 @@ const config: Config = {
           {from: '/docs/versions/V0.0.X', to: '/docs/migration'},
           {from: '/docs/versions/V1.0.X', to: '/docs/migration'},
         ],
-        // The two frozen V2 versions (2.0.0 and 2.0.1) shared the same tree:
-        // the whole prefix goes to the migration page.
+        // V2 used to publish 2.0.0 and 2.0.1 as well. Their pages are the same
+        // as those of 2.0.2, the only V2 version kept.
         createRedirects(existingPath: string) {
-          if (existingPath === '/docs/migration') {
-            return ['/docs/2.0.0', '/docs/2.0.1'];
-          }
-          return undefined;
+          const [, page] = existingPath.split('/docs/2.0.2/');
+          if (!page) return undefined;
+          const old = [`/docs/2.0.0/${page}`, `/docs/2.0.1/${page}`];
+          return page === 'about'
+            ? [...old, '/docs/2.0.0', '/docs/2.0.1', '/docs/2.0.2']
+            : old;
         },
       },
     ],
@@ -323,6 +345,7 @@ const config: Config = {
           label: 'GitHub',
           position: 'right',
         },
+        {type: 'docsVersionDropdown', position: 'right'},
         {
           type: 'html',
           position: 'right',
@@ -349,6 +372,7 @@ const config: Config = {
             {label: 'Blocks', to: '/docs/blocks'},
             {label: 'Utilities', to: '/docs/utilities'},
             {label: 'V2 → V3', to: '/docs/migration'},
+            {label: 'V2 documentation', to: '/docs/2.0.2/about'},
           ],
         },
         {

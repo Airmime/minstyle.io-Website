@@ -1,0 +1,35 @@
+/* Loaded inside the frame of an archived example, after that version's own
+   stylesheet, and nowhere else. See src/components/ArchivedExample.tsx.
+
+   It holds what the old sites added around their examples, not the framework. */
+
+/* The component sets the frame to the height of its content. An example wider
+   than a phone scrolls sideways, and that scrollbar must not bring the other. */
+html { overflow: auto hidden; }
+
+body { padding: 1rem; }
+
+/* V1 adds the padding to the width: its full-width blocks stick out by 2rem. */
+html[data-version="1.1.0"] body { padding-inline-end: 2rem; }
+
+/* The anchor of what an example positions absolutely, like the menu's icon. */
+.frame-content { position: relative; }
+
+/* `vh` counts from the frame, whose height follows its content: these two would
+   grow forever. The component gives the height of the reader's window. */
+.ms-hero.ms-half-screen { min-height: calc(var(--screen-height) / 2); }
+.ms-hero.ms-full-screen { min-height: var(--screen-height); }
+
+:focus-visible { outline: 2px solid #3b82f6 !important; outline-offset: 2px; }
+
+/* V2's icons no longer load: its Font Awesome kit is closed. What holds nothing
+   but an icon, the menu's toggle included, keeps the height of a line. */
+:where(a, button, label) > :where(i:only-child:empty)::before { content: "\200b"; }
+
+/* Classes of the V2 site's own stylesheet that a few examples use. */
+.thirty-percent { width: 30%; }
+.shape {
+  width: 100px;
+  height: 100px;
+  background-color: rgba(var(--primary-bg-color), 1);
+}

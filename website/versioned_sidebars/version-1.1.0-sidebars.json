@@ -1,0 +1,35 @@
+{
+  "docs-1.1.0": {
+    "Getting started": [
+      "installation",
+      "browsers-support",
+      "changelog"
+    ],
+    "Layout": [
+      "dark",
+      "grid"
+    ],
+    "Content": [
+      "icons",
+      "tables",
+      "typographie"
+    ],
+    "Components": [
+      "alerts",
+      "avatars",
+      "articles",
+      "breadcrumbs",
+      "buttons",
+      "browser",
+      "cards",
+      "dropdown",
+      "forms",
+      "labels",
+      "menu",
+      "pagination",
+      "progress-bars",
+      "tabs",
+      "users"
+    ]
+  }
+}

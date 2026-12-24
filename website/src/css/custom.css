@@ -96,6 +96,7 @@ html[data-theme="dark"] {
 .navbar__link { color: var(--ifm-navbar-link-color); }
 .navbar__link:hover,
 .navbar__link--active { color: var(--ifm-navbar-link-hover-color); }
+.dropdown__link { color: var(--ifm-dropdown-link-color); }
 
 .menu__link { color: var(--ifm-menu-color); }
 .menu__link--active,
@@ -198,6 +199,7 @@ code:where(:not(.markdown *), .doc-demo *) { border: 0; }
 .breadcrumbs { padding-inline-start: 0; margin-block: 0; }
 .pagination { padding-inline-start: 0; }
 .menu__list { padding-inline-start: 0; margin-block: 0; }
+.dropdown__menu { padding-inline-start: .5rem; }
 .menu__list .menu__list { padding-inline-start: var(--ifm-menu-link-padding-horizontal); }
 .table-of-contents,
 .table-of-contents ul { padding-inline-start: var(--ifm-toc-padding-horizontal); }
@@ -237,6 +239,11 @@ code:where(:not(.markdown *), .doc-demo *) { border: 0; }
   padding-inline: clamp(0.25rem, 2vw, 1.5rem);
 }
 .navbar-sidebar .navbar__inner { max-width: none; padding-inline: 0; }
+/* A backdrop filter makes the navbar the containing block of the mobile menu,
+   which would then be no taller than the navbar. Over the page, the menu needs
+   an opaque background instead of the navbar's. */
+.navbar-sidebar--show { backdrop-filter: none; }
+.navbar-sidebar { background-color: var(--ms-bg); }
 
 .navbar__brand { font-family: var(--ms-font-display); }
 .navbar__title {
@@ -355,6 +362,17 @@ html[data-theme='dark'] { --prism-background-color: var(--ms-bg-subtle); }
   margin-block-start: -1px;
   border-radius: 0 0 var(--ms-radius) var(--ms-radius);
 }
+
+/* The archived versions' examples: same box, but the content is a frame. It is
+   laid out at its own width, then scaled down, hence the clipping. */
+.doc-archived {
+  box-sizing: content-box;
+  overflow: hidden;
+  border: 1px solid var(--pg-line);
+  border-radius: var(--ms-radius) var(--ms-radius) 0 0;
+}
+.doc-archived:last-child { border-radius: var(--ms-radius); }
+.doc-archived iframe { display: block; max-inline-size: none; border: 0; transform-origin: 0 0; }
 
 /* A class name broken at the end of a line — "ms-⏎bg-warning" — reads as two
    names, and the docs line up dozens of them per family. They stay whole: they

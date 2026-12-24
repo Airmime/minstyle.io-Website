@@ -54,12 +54,28 @@ applies:
 bundler: the minifier rewrites OKLCH colors to hex, which breaks the framework's
 contrast computation.
 
+## The V2 and V1 documentation
+
+`versioned_docs/` holds a frozen copy of the V2 and V1 docs, served at
+`/docs/2.0.2/` and `/docs/1.1.0/`. They are archives: fix a broken link, do not
+rewrite them.
+
+All versions share the `ms-` prefix, so an old example is rendered in an iframe
+that loads `static/examples/<version>/minstyle.css`. In those pages, a fence marked
+` ```html live ` is rendered above its code, and `hide-source` leaves the code
+out. `src/components/ArchivedExample.tsx` has the details.
+
+`check:classes` covers these pages too: old markup written outside a `live` fence
+fails it, as it would be styled by V3.
+
 ## Structure
 
 ```
 docs/            documentation pages (md and mdx)
+versioned_docs/  the V2 and V1 docs, frozen
 src/components/  Mark (the logo), Example (rendering + code), Home/ (sections)
 src/css/         fonts.css, custom.css        — bundled
 static/css/      minstyle.min.css, design.css — served as is
+static/examples/ stylesheets of the V2 and V1 examples — loaded in their iframes only
 sidebars.ts      explicit sidebar: only written pages appear in it
 ```
