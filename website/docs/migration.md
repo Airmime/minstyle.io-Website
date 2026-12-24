@@ -71,8 +71,8 @@ from 1 rem to 0.25 rem. The same applies to `ms-mt-*`, `ms-mb-*`, `ms-p-*`,
 
 **The unprefixed grid is gone.** V2 included Bootstrap's `container`, `row`,
 `col-*` and utilities such as `d-flex`. V3 has `ms-container`, `ms-grid`,
-`ms-col-*` and `ms-d-*`. The check only reads `ms-` names, so search for the
-others yourself.
+`ms-col-*` and `ms-d-*`. The check does not look for the old names, which could
+be your project's own, so search for them yourself.
 
 ## A migration that is not a big bang
 
