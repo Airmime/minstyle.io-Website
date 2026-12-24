@@ -45,15 +45,20 @@ way to say the same thing.
 
 <Example html={`
 <div class="ms-alert ms-danger ms-inline" role="alert">
-  <div>
+  <div class="ms-flex-grow-1">
     <strong>Payment declined.</strong>
     <p>Your card was not charged. Try another payment method.</p>
   </div>
-  <button class="ms-btn ms-sm ms-ghost" type="button" aria-label="Dismiss">
+  <button class="ms-btn ms-sm ms-danger" type="button" aria-label="Dismiss">
     <span class="ms-icon-x" aria-hidden="true"></span>
   </button>
 </div>
 `} />
+
+`ms-flex-grow-1` on the text pushes the button to the end of the row. On a
+filled alert, give the button **the alert's own intent**: it blends into the
+fill and its icon takes the colour computed for it. `ms-ghost` would draw the
+icon in the brand colour, unreadable on the red.
 
 ## Axes
 

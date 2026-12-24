@@ -53,8 +53,8 @@ metadata, excerpt, tags — and no frame by default.
 ## Two layouts, one part apart
 
 Add `ms-article-overlay` and the same markup becomes a cover: the title moves
-onto the image, in light text over a gradient. Remove it and the title falls
-back under the image, in flow.
+onto the image, in light text over a gradient. The metadata, the excerpt and the
+tags stay below the image. Remove the overlay and the title joins them, in flow.
 
 The gradient is allowed here — unlike on `ms-hero` — because the title is
 anchored to the bottom edge, so it always lands in the fully opaque zone that
@@ -91,19 +91,25 @@ which is what you want when several sit side by side on a plain background.
 
 ### Orientation
 
-`ms-inline` puts the thumbnail beside the text: the shape for a list of
-results rather than a grid of cards.
+`ms-inline` puts the thumbnail on one side and stacks every other part on the
+other: the shape for a list of results rather than a grid of cards. The markup is
+the same, with no wrapper around the text. The image takes a third of the width
+at most; give it a width of its own to make it smaller. With
+`ms-article-overlay`, the preview stays a cover and `ms-inline` has no effect on
+the layout.
 
 <Example html={`
 <div class="ms-d-flex ms-flex-col ms-gap-3">
   <article class="ms-article ms-inline ms-outline ms-compact">
     <img class="ms-article-image" alt="" style="width: 7rem" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23b4b4b4'/%3E%3C/svg%3E">
     <h3 class="ms-article-title">Derivable class names</h3>
+    <p class="ms-article-meta">August 12, 2026 · 6 min</p>
     <p class="ms-article-text">Learn one block, get the rest for free.</p>
   </article>
   <article class="ms-article ms-inline ms-outline ms-compact">
     <img class="ms-article-image" alt="" style="width: 7rem" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23b4b4b4'/%3E%3C/svg%3E">
     <h3 class="ms-article-title">Zero important</h3>
+    <p class="ms-article-meta">August 4, 2026 · 4 min</p>
     <p class="ms-article-text">Cascade layers instead of a specificity war.</p>
   </article>
 </div>

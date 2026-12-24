@@ -315,7 +315,9 @@ html[data-theme-choice="system"] .navbar [class*="systemToggleIcon"] { display: 
 .table-of-contents { font-size: .8125rem; }
 .markdown h1 { font-family: var(--ms-font-display); letter-spacing: -.02em; }
 .markdown h2 { letter-spacing: -.02em; border-block-start: 1px solid var(--pg-line); padding-block-start: 1.5rem; }
-.theme-doc-markdown code { border: 1px solid var(--pg-line); }
+/* Inline code only: a block already has its frame, and an example must render as
+   it does for a user. */
+.theme-doc-markdown :not(pre) > code:not(.doc-demo *) { border: 1px solid var(--pg-line); }
 
 /* Code blocks take the Prism theme's background, which has its own idea of
    color — a blue-violet for Dracula. Its syntax highlighting is kept, but the
@@ -328,6 +330,15 @@ html[data-theme='dark'] { --prism-background-color: var(--ms-bg-subtle); }
   border-radius: var(--ms-radius);
   box-shadow: none;
 }
+/* The theme pads the <code>; ms.base adds its own margin and padding on <pre>. */
+.theme-code-block pre { margin: 0; padding: 0; }
+
+/* Admonitions: the site's surface, on which the links keep their contrast. The
+   reset took the icon's margin, and ms.base leaves one under the last line. */
+.theme-admonition { --ifm-alert-background-color: var(--ms-bg-subtle); }
+.theme-admonition [class*="admonitionIcon_"] { margin-inline-end: .4em; }
+.theme-admonition [class*="admonitionContent_"] > :first-child { margin-block-start: .5rem; }
+.theme-admonition [class*="admonitionContent_"] > :last-child { margin-block-end: 0; }
 
 /* ── 6. Doc examples ───────────────────────────────────────────────────── */
 /* The .doc-demo div is not decorative: it breaks the direct-child relationship

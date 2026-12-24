@@ -48,13 +48,19 @@ the control itself — the field styles it from the parent, which is what keeps
 ### Checkbox, radio, switch
 
 These keep their own size instead of filling the width. Add `ms-inline` to put
-the label beside the control, and write the control first.
+the label beside the control, and write the control first. A checkbox and a radio
+are drawn by the framework: they follow the theme, the Size axis and the field's
+intent.
 
 <Example html={`
 <form>
   <div class="ms-field ms-inline">
     <input id="ex-news" type="checkbox" checked>
     <label for="ex-news">Send me the newsletter</label>
+  </div>
+  <div class="ms-field ms-inline">
+    <input id="ex-plan" type="radio" name="ex-plan" checked>
+    <label for="ex-plan">Monthly plan</label>
   </div>
   <div class="ms-field ms-inline">
     <input id="ex-2fa" class="ms-switch" type="checkbox">
@@ -191,7 +197,7 @@ label beside it, which suits dense settings screens.
   cannot do either.
 - Touch targets: a text control has a 2.25 rem minimum height, which clears the
   24 px floor; `ms-compact` scales the padding, not that minimum. A checkbox or
-  a radio keeps the browser's size: its `<label for>` is what makes the target
+  a radio is smaller, 1.25 em: its `<label for>` is what makes the target
   comfortable.
 
 ## Common errors

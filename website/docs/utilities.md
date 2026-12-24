@@ -28,13 +28,17 @@ elsewhere.
 
 Fourteen of the families below share one scale, `0` to `8`:
 
-| Step | Value | | Step | Value |
-| --- | --- | --- | --- | --- |
-| `0` | `0` | | `5` | `1.25rem` |
-| `1` | `0.25rem` | | `6` | `1.5rem` |
-| `2` | `0.5rem` | | `7` | `1.75rem` |
-| `3` | `0.75rem` | | `8` | `2rem` |
-| `4` | `1rem` | | | |
+| Step | Value |
+| --- | --- |
+| `0` | `0` |
+| `1` | `0.25rem` |
+| `2` | `0.5rem` |
+| `3` | `0.75rem` |
+| `4` | `1rem` |
+| `5` | `1.25rem` |
+| `6` | `1.5rem` |
+| `7` | `1.75rem` |
+| `8` | `2rem` |
 
 The index **is** the token number: `ms-p-4` sets `padding: var(--ms-space-4)`.
 Nothing to memorise, and nothing to convert.

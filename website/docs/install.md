@@ -10,7 +10,7 @@ keywords: [install, npm, CDN, npx, minstyle.io, CSS framework]
 
 Three paths to the same vocabulary. None of them adds a build step on your side.
 
-:::note Version 3 is in alpha
+:::note[Version 3 is in alpha]
 
 `minstyle.io@3` is not on the npm `latest` tag yet — `latest` still resolves to
 `2.0.2`. Until the alpha is published, install it explicitly by version, or read
