@@ -36,6 +36,17 @@
     "@types/react": "^19.0.0",
     "typescript": "~6.0.2"
   },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "parse5": "^8.1.1",
+    "qs": "^6.17.2",
+    "serialize-javascript": "^7.1.6",
+    "tinypool": "^2.1.2",
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.3"
+  },
   "browserslist": {
     "production": [
       "supports css-cascade-layers and supports css-lch-lab and not dead"
@@ -47,6 +58,6 @@
     ]
   },
   "engines": {
-    "node": ">=20.0"
+    "node": ">=20.19"
   }
 }

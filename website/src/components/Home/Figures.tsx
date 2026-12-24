@@ -6,7 +6,7 @@ export default function Figures(): ReactNode {
       <div className="figures">
         <div>
           <b>10 kB</b>
-          <span>Gzipped. 55 kB minified.</span>
+          <span>Gzipped. 57 kB minified.</span>
         </div>
         <div>
           <b>38</b>
