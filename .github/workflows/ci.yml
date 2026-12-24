@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [release/v3]
+  pull_request:
+
+# Read-only: this workflow only checks. It deploys and publishes nothing.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # The site's scripts call `../../minstyle.io`, so both repos are checked
+      # out side by side, under their exact names.
+      - uses: actions/checkout@v7
+        with:
+          path: minstyle.io-Website
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Airmime/minstyle.io
+          ref: release/v3
+          path: minstyle.io
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            minstyle.io/package-lock.json
+            minstyle.io-Website/website/package-lock.json
+      - run: npm ci
+        working-directory: minstyle.io
+      - run: npm run build
+        working-directory: minstyle.io
+      - run: npm run manifest
+        working-directory: minstyle.io
+      - run: npm ci
+        working-directory: minstyle.io-Website/website
+      - run: npm run typecheck
+        working-directory: minstyle.io-Website/website
+      # Fails on a broken link or anchor, a gap in the documentation coverage,
+      # or a class the framework's validator does not know.
+      - run: npm run check:all
+        working-directory: minstyle.io-Website/website
