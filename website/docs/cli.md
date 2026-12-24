@@ -27,9 +27,12 @@ npx minstyle check build                  # a built site
 npx minstyle check --manifest=path.json   # a manifest elsewhere
 ```
 
-The manifest defaults to `dist/minstyle.classes.json`. Point `--manifest` at
-another copy when you are validating a project that does not sit next to the
-framework — a static site's build directory, for instance.
+The manifest defaults to the one shipped in the installed package. Point
+`--manifest` at another copy to validate against a different version — the one a
+site vendors, for instance.
+
+Quote globs, so that your shell does not expand them first. `*`, `**`, `?` and
+`{a,b}` are supported, and a glob that matches nothing is a usage error.
 
 ### Exit codes
 
@@ -44,16 +47,18 @@ is invalid".
 
 ### What it reads
 
-`.html` `.htm` `.erb` `.twig` `.php` `.jsx` `.vue` `.astro`.
+`.html` `.htm` `.erb` `.twig` `.php` `.jsx` `.tsx` `.vue`
+`.svelte` `.astro`.
 
 Both `class` and `className` are read, quoted or not — a minified page, where
-single-class values lose their quotes, is validated like any other.
+single-class values lose their quotes, is validated like any other. A plain
+string between braces, `className={"ms-btn"}`, is read too.
 
 Three kinds of content are **blanked out** before analysis, because they are
-not rendered markup: HTML comments, `<script>` bodies and `<style>` bodies.
+not rendered markup: HTML and JSX comments, `<script>` bodies and `<style>` bodies.
 Line numbers stay accurate.
 
-A class value containing a template marker — `{`, `}`, `<%`, `%>`, `${` — is
+Any other class value containing a template marker — `{`, `}`, `<%`, `%>`, `${` — is
 **skipped**, not flagged. A name assembled at runtime cannot be checked, and
 guessing at it would produce false positives in every templating language at
 once.
