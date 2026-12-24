@@ -45,6 +45,31 @@ breaks that relationship, and the control loses its sizing.
 the control itself — the field styles it from the parent, which is what keeps
 `ms-field-input` out of the vocabulary.
 
+### Checkbox, radio, switch
+
+These keep their own size instead of filling the width. Add `ms-inline` to put
+the label beside the control, and write the control first.
+
+<Example html={`
+<form>
+  <div class="ms-field ms-inline">
+    <input id="ex-news" type="checkbox" checked>
+    <label for="ex-news">Send me the newsletter</label>
+  </div>
+  <div class="ms-field ms-inline">
+    <input id="ex-2fa" class="ms-switch" type="checkbox">
+    <label for="ex-2fa">Two-factor sign-in</label>
+  </div>
+</form>
+`} />
+
+### Several fields
+
+Fields that follow each other in a form are spaced by 1 rem. Directly inside
+`ms-grid`, `ms-d-flex` or `ms-d-grid`, the container's gap decides instead. In a
+flex or grid container of your own, add `ms-mt-0` to the fields after the first,
+or the margin pushes them down.
+
 ## Parts
 
 | Part | Required | Role |
@@ -164,8 +189,10 @@ label beside it, which suits dense settings screens.
 - Use `disabled` on the control, not `ms-disabled` on the field. The attribute
   removes the control from the tab order and from form submission; the class
   cannot do either.
-- Touch targets: the control has a 2.25 rem minimum height, which clears the
-  24 px floor. `ms-compact` scales the padding, not that minimum.
+- Touch targets: a text control has a 2.25 rem minimum height, which clears the
+  24 px floor; `ms-compact` scales the padding, not that minimum. A checkbox or
+  a radio keeps the browser's size: its `<label for>` is what makes the target
+  comfortable.
 
 ## Common errors
 
