@@ -13,7 +13,8 @@ from a frozen grammar rather than hand-written, and the framework now ships a
 validator.
 
 Nothing forces you to move: **V2 stays on the CDN**, and `npm install
-minstyle.io@2` keeps working.
+minstyle.io@2` keeps working. Its documentation is still here too: see the
+[V2 documentation](/docs/2.0.2/about).
 
 ## What changed, and why
 
@@ -94,9 +95,9 @@ finds it.
 
 ## Site URLs
 
-The V2 documentation is gone, and its addresses redirect here or to the closest
-V3 page. If you have a bookmark that lands somewhere unhelpful, the offline
-reference in the package covers the same ground:
+The V2 documentation moved to `/docs/2.0.2/`. Its former addresses without a
+version number redirect here or to the closest V3 page. For V3, the package
+also ships an offline reference:
 
 ```bash
 ls node_modules/minstyle.io/docs/
