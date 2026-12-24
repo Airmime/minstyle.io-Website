@@ -39,8 +39,10 @@
   --ifm-heading-font-family: var(--ms-font);
 
   /* The coral fails AA for small text on a light background: links take the
-     same hue lowered to L 0.53, like the eyebrows. */
+     same hue lowered to L 0.53, like the eyebrows. `--ms-link` is what ms.base
+     paints every link with, over Infima's own color. */
   --ifm-link-color: var(--pg-accent-text);
+  --ms-link: var(--ifm-link-color);
   --ifm-link-hover-color: var(--ms-primary);
 
   --ifm-toc-border-color: var(--pg-line);
