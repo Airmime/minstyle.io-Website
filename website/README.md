@@ -65,8 +65,10 @@ that loads `static/examples/<version>/minstyle.css`. In those pages, a fence mar
 ` ```html live ` is rendered above its code, and `hide-source` leaves the code
 out. `src/components/ArchivedExample.tsx` has the details.
 
-`check:classes` covers these pages too: old markup written outside a `live` fence
-fails it, as it would be styled by V3.
+`check:classes` does not validate these examples: they are written with the
+classes of their own version, and are not in the built HTML. Do not write old
+markup outside a `live` fence: V3 would style it, and the check only reports the
+class names V3 does not know.
 
 ## Structure
 

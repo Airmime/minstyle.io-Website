@@ -281,8 +281,8 @@ const config: Config = {
           {from: '/docs/versions/V0.0.X', to: '/docs/migration'},
           {from: '/docs/versions/V1.0.X', to: '/docs/migration'},
         ],
-        // V2 used to publish 2.0.0 and 2.0.1 as well. Their pages are the same
-        // as those of 2.0.2, the only V2 version kept.
+        // V2 used to publish 2.0.0 and 2.0.1 as well. 2.0.2 has the same pages,
+        // with a few additions: it is the only V2 version kept.
         createRedirects(existingPath: string) {
           const [, page] = existingPath.split('/docs/2.0.2/');
           if (!page) return undefined;

@@ -363,11 +363,15 @@ html[data-theme='dark'] { --prism-background-color: var(--ms-bg-subtle); }
   border-radius: 0 0 var(--ms-radius) var(--ms-radius);
 }
 
+/* The banner of the archived versions: its link in the text's color, as the brand
+   color is under 4.5:1 on that background. It stays underlined. */
+.theme-doc-version-banner a { color: inherit; }
+
 /* The archived versions' examples: same box, but the content is a frame. It is
-   laid out at its own width, then scaled down, hence the clipping. */
+   laid out at its own width, then scaled down; what is still too wide scrolls. */
 .doc-archived {
   box-sizing: content-box;
-  overflow: hidden;
+  overflow: auto hidden;
   border: 1px solid var(--pg-line);
   border-radius: var(--ms-radius) var(--ms-radius) 0 0;
 }
