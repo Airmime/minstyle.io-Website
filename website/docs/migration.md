@@ -61,6 +61,19 @@ npx minstyle check "src/**/*.html"
 | Font Awesome dependency | none — bring your own icons |
 | The colour generator | retheming is one property, `--ms-primary` |
 
+## What the check cannot see
+
+**Spacing changed scale.** V2 counted in rem, V3 counts in steps of 0.25 rem.
+`ms-m-1` to `ms-m-8` exist in both, so nothing is reported, but `ms-m-1` goes
+from 1 rem to 0.25 rem. The same applies to `ms-mt-*`, `ms-mb-*`, `ms-p-*`,
+`ms-pt-*` and `ms-pb-*`. For the same size, `ms-m-1` becomes `ms-m-4` and
+`ms-m-2` becomes `ms-m-8`; anything larger needs your own CSS.
+
+**The unprefixed grid is gone.** V2 included Bootstrap's `container`, `row`,
+`col-*` and utilities such as `d-flex`. V3 has `ms-container`, `ms-grid`,
+`ms-col-*` and `ms-d-*`. The check only reads `ms-` names, so search for the
+others yourself.
+
 ## A migration that is not a big bang
 
 The two majors do not share a prefix collision: every V3 name that differs from
@@ -69,8 +82,9 @@ its V2 counterpart differs by more than a modifier. In practice:
 1. Install V3 alongside nothing else — remove the V2 stylesheet in the same
    commit, since both define `ms-*`.
 2. Run `npx minstyle init` so your agent has the V3 vocabulary in context.
-3. Run `npx minstyle check` and work the list down. It is exhaustive: when it
-   exits 0, no invented or stale class remains.
+3. Run `npx minstyle check` and work the list down. When it exits 0, no
+   invented or stale `ms-` class remains. Then go through
+   [what it cannot see](#what-the-check-cannot-see).
 4. Set `--ms-primary` if you had a custom brand colour. That is the whole
    retheme.
 

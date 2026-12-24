@@ -47,8 +47,8 @@ bug nobody wants to write a script to fix.
 
 `popovertarget` on the toggle, the matching `id` on the menu, and `popover` on
 the menu. Miss any of the three and the menu stays in the flow, permanently
-open — which is exactly what a missing required part looks like, and what
-`npx minstyle check` reports.
+open. `npx minstyle check` reads class names, not these attributes, so it does
+not report it.
 
 The `id` must be unique on the page. Two dropdowns sharing one is the most
 common way to get a menu that opens under the wrong button.
