@@ -28,6 +28,31 @@ Family: **component** — `ms-menu-list` and `ms-menu-link` are both required.
 </nav>
 `} />
 
+## A dropdown in the bar
+
+Put an [`ms-dropdown`](./ms-dropdown.mdx) in the list item. Its toggle takes
+`ms-menu-link`, so it looks like the links beside it.
+
+<Example html={`
+<nav class="ms-menu" aria-label="With a dropdown">
+  <a class="ms-menu-brand" href="/">Acme</a>
+  <ul class="ms-menu-list">
+    <li><a class="ms-menu-link ms-active" href="/docs/intro" aria-current="page">Docs</a></li>
+    <li>
+      <div class="ms-dropdown">
+        <button class="ms-dropdown-toggle ms-menu-link" type="button" popovertarget="ex-menu-products">
+          Products<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+        </button>
+        <ul class="ms-dropdown-menu" popover id="ex-menu-products">
+          <li><a href="/docs/install">Analytics</a></li>
+          <li><a href="/docs/axes">Monitoring</a></li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</nav>
+`} />
+
 ## It collapses on its own width
 
 The bar is its **own container query context**. A menu placed in a narrow
