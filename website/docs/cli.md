@@ -117,7 +117,7 @@ Writes three files at the root of **your** project:
 
 | File | Contents |
 | --- | --- |
-| `AGENTS.md` | The full class list, with axes, conflicts and a canonical example |
+| `AGENTS.md` | The rules, the command to run, and where the full reference is |
 | `CLAUDE.md` | A single line, `@AGENTS.md` |
 | `.cursor/rules/minstyle.mdc` | The same rules, in Cursor's format |
 
