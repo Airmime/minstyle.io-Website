@@ -370,7 +370,8 @@ html[data-theme='dark'] { --prism-background-color: var(--ms-bg-subtle); }
   background: var(--ms-bg);
   padding: clamp(1.25rem, 3vw, 2rem);
 }
-.doc-demo > * + * { margin-block-start: 1rem; }
+/* Not a dialog: its margins are what centers it. */
+.doc-demo > * + *:not(dialog) { margin-block-start: 1rem; }
 .doc-example { margin-block-end: 1.5rem; }
 .doc-example > div[class*="codeBlockContainer"] {
   margin-block-start: -1px;
