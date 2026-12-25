@@ -1116,7 +1116,7 @@
     "kind": "block",
     "family": "component",
     "axis": null,
-    "description": "One form control with its label and hint. Validates via `:user-invalid`. Accepts intent, size, shape, density, orientation.",
+    "description": "One form control with its label and hint. Validates via `:user-invalid`, or `aria-invalid=\"true\"` on the control. Accepts intent, size, shape, density, orientation.",
     "parts": [
       "ms-field-group",
       "ms-field-hint"
