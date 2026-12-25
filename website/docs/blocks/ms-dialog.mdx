@@ -1,0 +1,158 @@
+---
+id: ms-dialog
+title: ms-dialog
+sidebar_label: ms-dialog
+description: A question or a form that holds the page until answered, on a native dialog element. Also the side panel. Accepts size, shape and density.
+keywords: [dialog, ms-dialog, modal, side panel, drawer, sheet, popup, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-dialog`
+
+A question or a form that holds the page until answered.
+
+Family: **component** — `ms-dialog-body` is required, on a `<dialog>`.
+
+<Example html={`
+<button class="ms-btn ms-outline" type="button" command="show-modal" commandfor="ex-confirm">Delete</button>
+<dialog class="ms-dialog" id="ex-confirm" aria-labelledby="ex-confirm-title">
+  <h2 class="ms-dialog-title" id="ex-confirm-title">Delete the project?</h2>
+  <div class="ms-dialog-body">
+    <p>Its pages go offline. This can't be undone.</p>
+  </div>
+  <form class="ms-dialog-actions" method="dialog">
+    <button class="ms-btn ms-outline" value="cancel">Cancel</button>
+    <button class="ms-btn ms-danger" value="delete">Delete</button>
+  </form>
+</dialog>
+`} />
+
+## The `<dialog>` element does the work
+
+Opened as a modal, a `<dialog>` keeps the focus inside, closes on Escape, makes
+the page behind it inert and shows above everything else. The class only draws
+it.
+
+### Opening it
+
+`command="show-modal"` and `commandfor` on a button open the dialog whose `id`
+they name, with no script. They are recent: every current browser has them, but
+older versions do not, and there the button does nothing. To support those, add
+one line of your own:
+
+```html
+<button type="button" onclick="document.getElementById('confirm').showModal()">Delete</button>
+```
+
+Use one or the other on a button, not both. Do not use the `open` attribute: it
+shows the dialog without making it modal, so the page behind stays active and
+Escape does nothing.
+
+### Closing it
+
+A `<form method="dialog">` closes the dialog on submit, in every browser. The
+`value` of the button that was pressed ends up in `dialog.returnValue`, which is
+how your code knows the answer.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-dialog-body` | **Yes** | The content. It scrolls when it is too long |
+| `ms-dialog-title` | No | The heading, above the body |
+| `ms-dialog-actions` | No | The row of buttons, below the body |
+
+The title and the actions stay in view while the body scrolls. A form with
+fields goes in the body; the buttons outside it can still submit it, with their
+`form` attribute.
+
+## Side panel
+
+There is no second block for a drawer. A `ms-pin-*`
+[utility](../utilities.md#pin) holds the dialog to an edge, and it takes the
+full height, or the full width at the bottom.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-2 ms-flex-wrap">
+  <button class="ms-btn ms-outline" type="button" command="show-modal" commandfor="ex-side">From the side</button>
+  <button class="ms-btn ms-outline" type="button" command="show-modal" commandfor="ex-bottom">From the bottom</button>
+</div>
+<dialog class="ms-dialog ms-pin-end ms-sm" id="ex-side" aria-labelledby="ex-side-title">
+  <h2 class="ms-dialog-title" id="ex-side-title">Edit profile</h2>
+  <div class="ms-dialog-body">
+    <p>Shown on your public page.</p>
+    <div class="ms-field">
+      <label for="ex-side-name">Name</label>
+      <input id="ex-side-name" type="text" value="Olivia Martin">
+    </div>
+  </div>
+  <form class="ms-dialog-actions" method="dialog">
+    <button class="ms-btn ms-outline" value="cancel">Cancel</button>
+    <button class="ms-btn" value="save">Save</button>
+  </form>
+</dialog>
+<dialog class="ms-dialog ms-pin-bottom" id="ex-bottom" aria-labelledby="ex-bottom-title">
+  <h2 class="ms-dialog-title" id="ex-bottom-title">Share</h2>
+  <div class="ms-dialog-body">
+    <p>Anyone with the link can read this page.</p>
+  </div>
+  <form class="ms-dialog-actions" method="dialog">
+    <button class="ms-btn" value="done">Done</button>
+  </form>
+</dialog>
+`} />
+
+A navigation that stays open beside the page is not a dialog: that is
+[`ms-shell`](./ms-shell.mdx) with a `ms-shell-side`.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+
+Size is a **width**, as on [`ms-container`](./ms-container.mdx): 20, 24, 28, 36
+and 48 rem. The text keeps its size.
+
+No Intent axis: the question is neutral, and the button that does the damage
+carries `ms-danger`.
+
+## Accessibility
+
+- Name the dialog: `aria-labelledby` pointing at the title's `id`, or
+  `aria-label` when there is no title.
+- The first control that can take the focus gets it on opening. In a
+  confirmation, write **Cancel** first, so a stray Enter destroys nothing.
+- On closing, the browser gives the focus back to the button that opened it. Do
+  not move it yourself.
+- Always leave a visible way out. Escape exists, but nothing on screen says so.
+- Do not open a dialog from a dialog. The second one is a sign that the first
+  should be a page.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `<div class="ms-dialog">` | No modal behaviour: no focus, no Escape | `<dialog class="ms-dialog">` |
+| `<dialog open>` | Shown, but not modal | `command="show-modal"` or `showModal()` |
+| `ms-modal` `ms-popup` | Not block names | `ms-dialog` |
+| `ms-drawer` `ms-sheet` `ms-offcanvas` | Not block names | `ms-dialog ms-pin-end` |
+| `ms-dialog-header` `ms-dialog-footer` | Not parts | `ms-dialog-title`, `ms-dialog-actions` |
+| `ms-dialog ms-danger` | No Intent axis on this block | `ms-danger` on the button |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-dialog",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-dialog-actions", "ms-dialog-body", "ms-dialog-title"],
+  "requires": [],
+  "conflicts": [],
+  "docUrl": "https://minstyle.io/docs/blocks/ms-dialog"
+}
+```

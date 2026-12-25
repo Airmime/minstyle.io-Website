@@ -75,7 +75,7 @@ once.
 | `MS005b` | `ms-disabled` on an element that has the native attribute | on a `<button>` |
 | `MS006` | *(warning)* A part whose block appears nowhere in the file | `ms-card-body` with no `ms-card` |
 | `MS007` | A reserved unprefixed class | `red` → `ms-dot-red` |
-| `MS008` | A tooltip with no accessible name | add `aria-label` |
+| `MS008` | A [tooltip](./base.md#tooltip) with no accessible name | add `aria-label` |
 
 `MS006` is a **warning**, not an error: a part and its block legitimately live
 in separate files in any component system, so the check is per file and cannot

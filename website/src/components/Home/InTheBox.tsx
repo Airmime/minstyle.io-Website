@@ -31,7 +31,8 @@ export default function InTheBox(): ReactNode {
           <h3>Platform behaviour</h3>
           <p>
             The dropdown is a <code>popover</code>, the accordion a group of{' '}
-            <code>&lt;details&gt;</code>, the switch a checkbox. Keyboard and
+            <code>&lt;details&gt;</code>, the modal a <code>&lt;dialog&gt;</code>, the
+            switch a checkbox. Keyboard and
             Escape come from the browser.
           </p>
         </div>

@@ -20,7 +20,7 @@ minstyle.io@2` keeps working. Its documentation is still here too: see the
 
 | | V2 | V3 |
 | --- | --- | --- |
-| Class space | open, grown by hand | finite — 336 names, enumerable |
+| Class space | open, grown by hand | finite — 344 names, enumerable |
 | Naming | composed, `ms-btn-primary` | block + orthogonal modifiers, `ms-btn ms-primary` |
 | `!important` | 1227 in the build | 0 — the framework lives in cascade layers |
 | Colours | hex, chosen | OKLCH, derived, with contrast measured in CI |

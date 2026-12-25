@@ -10,7 +10,7 @@ export default function ProductShot(): ReactNode {
     <div className="shell hero-shot rise d6">
       <div className="center" style={{marginBlockEnd: 'clamp(2rem, 4vw, 3rem)'}}>
         <h2 className="t-sec" style={{maxWidth: '24ch', marginInline: 'auto'}}>
-          Look what the 336 class names build
+          Look what the 344 class names build
         </h2>
         <p className="sub">
           An app, a pricing card, a chart, a form, an article, a testimonial. Six

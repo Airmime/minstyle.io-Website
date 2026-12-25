@@ -31,7 +31,8 @@ validation state all belong to one control each.
 
 The structure is positional: the label, the control and the hint are styled as
 **direct children** of `.ms-field`. Wrapping the input in an extra `<div>`
-breaks that relationship, and the control loses its sizing.
+breaks that relationship, and the control loses its sizing. The one wrapper that
+works is [`ms-field-group`](#icon-unit-or-button).
 
 ```html
 <!-- wrong: the input is no longer a direct child -->
@@ -69,6 +70,27 @@ intent.
 </form>
 `} />
 
+### Slider and file
+
+Both are the native `<input>`, drawn like the rest of the form. The slider's
+filled part follows the field's intent.
+
+<Example html={`
+<form>
+  <div class="ms-field">
+    <label for="ex-volume">Volume</label>
+    <input id="ex-volume" type="range" value="60">
+  </div>
+  <div class="ms-field">
+    <label for="ex-file">Attachment</label>
+    <input id="ex-file" type="file">
+  </div>
+</form>
+`} />
+
+A slider shows no number. When the value matters, print it next to the label in
+an `<output>`.
+
 ### Several fields
 
 Fields that follow each other in a form are spaced by 1 rem. Directly inside
@@ -81,10 +103,42 @@ or the margin pushes them down.
 | Part | Required | Role |
 | --- | --- | --- |
 | `ms-field-hint` | No | The help text under the control |
+| `ms-field-group` | No | The box a control shares with an icon, a unit or a button |
 
 The label has no part class: it is a `<label>`, and `<label for>` already
 names the control. Adding `ms-field-label` would be a second way to say what
 the tag says.
+
+## Icon, unit or button
+
+`ms-field-group` wraps the control and what goes with it. The group takes the
+border, the focus ring and the error state, and the control inside gives up its
+own: the reader sees one field.
+
+<Example html={`
+<form>
+  <div class="ms-field">
+    <label for="ex-search">Search</label>
+    <div class="ms-field-group">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="ex-search" type="search" placeholder="Invoice, client…">
+      <button class="ms-btn ms-soft ms-xs" type="button">Go</button>
+    </div>
+  </div>
+  <div class="ms-field">
+    <label for="ex-price">Price</label>
+    <div class="ms-field-group">
+      <span aria-hidden="true">€</span>
+      <input id="ex-price" type="text" inputmode="decimal" value="29.00" aria-describedby="ex-price-unit">
+      <span id="ex-price-unit">per month</span>
+    </div>
+  </div>
+</form>
+`} />
+
+- The `<label>` and the hint stay **outside** the group, in the field.
+- Order is the DOM's: before the control, it shows before it.
+- `ms-btn ms-xs` is the button that fits the default size.
 
 ## Wire the hint to the control
 
@@ -208,6 +262,8 @@ label beside it, which suits dense settings screens.
 | `ms-field-input` `ms-field-label` | Not parts — the control and the label are styled from the parent | Nothing to add |
 | `ms-field-error` | Not a part | `ms-danger` on the field, reason in `ms-field-hint` |
 | `ms-input` `ms-form-group` `ms-form-control` | Not block names | `ms-field` |
+| `ms-input-group` | Not a class | `ms-field-group`, inside a `ms-field` |
+| `ms-slider` `ms-range` | Not block names | `<input type="range">` in a `ms-field` |
 | `ms-field ms-outline` | No Variant axis on this block | Drop it |
 | Two inputs in one `ms-field` | One field wraps one control | Two fields in a flex row |
 
@@ -218,7 +274,7 @@ label beside it, which suits dense settings screens.
   "name": "ms-field",
   "kind": "block",
   "family": "component",
-  "parts": ["ms-field-hint"],
+  "parts": ["ms-field-group", "ms-field-hint"],
   "requires": [],
   "conflicts": [],
   "example": "<div class=\"ms-field\"><label for=\"ex-mail\">Email</label><input id=\"ex-mail\" type=\"email\" aria-describedby=\"ex-hint\"><p class=\"ms-field-hint\" id=\"ex-hint\">Expected format: name@domain.com</p></div>",

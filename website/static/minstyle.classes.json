@@ -29,13 +29,13 @@
   {
     "name": "ms-alert",
     "kind": "block",
-    "family": "element",
+    "family": "component",
     "axis": null,
     "description": "A short message about the state of the page, or about the last action. Accepts intent, size, variant, shape, density, orientation.",
     "parts": [],
     "requires": [],
     "conflicts": [],
-    "example": "<div class=\"ms-alert\" role=\"status\"><strong>Saved.</strong></div>",
+    "example": "<div class=\"ms-alert\" role=\"status\"><strong>Saved.</strong><p>Your changes are online.</p></div>",
     "docUrl": "https://minstyle.io/docs/blocks/ms-alert"
   },
   {
@@ -859,6 +859,67 @@
     "docUrl": "https://minstyle.io/docs/axes#intent"
   },
   {
+    "name": "ms-dialog",
+    "kind": "block",
+    "family": "component",
+    "axis": null,
+    "description": "A question or a form that holds the page until answered. Native `<dialog>`. Accepts size, shape, density.",
+    "parts": [
+      "ms-dialog-actions",
+      "ms-dialog-body",
+      "ms-dialog-title"
+    ],
+    "requires": [],
+    "conflicts": [],
+    "example": "<button class=\"ms-btn ms-outline\" type=\"button\" command=\"show-modal\" commandfor=\"confirm\">Delete</button><dialog class=\"ms-dialog\" id=\"confirm\" aria-labelledby=\"confirm-title\"><h2 class=\"ms-dialog-title\" id=\"confirm-title\">Delete the project?</h2><div class=\"ms-dialog-body\"><p>Its pages go offline. This can't be undone.</p></div><form class=\"ms-dialog-actions\" method=\"dialog\"><button class=\"ms-btn ms-outline\" value=\"cancel\">Cancel</button><button class=\"ms-btn ms-danger\" value=\"delete\">Delete</button></form></dialog>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-dialog"
+  },
+  {
+    "name": "ms-dialog-actions",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-dialog`.",
+    "parts": [],
+    "requires": [
+      "ms-dialog"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-dialog"
+  },
+  {
+    "name": "ms-dialog-body",
+    "kind": "part",
+    "family": null,
+    "required": true,
+    "axis": null,
+    "description": "Required part of `ms-dialog`.",
+    "parts": [],
+    "requires": [
+      "ms-dialog"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-dialog"
+  },
+  {
+    "name": "ms-dialog-title",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-dialog`.",
+    "parts": [],
+    "requires": [
+      "ms-dialog"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-dialog"
+  },
+  {
     "name": "ms-disabled",
     "kind": "modifier",
     "family": null,
@@ -1057,11 +1118,27 @@
     "axis": null,
     "description": "One form control with its label and hint. Validates via `:user-invalid`. Accepts intent, size, shape, density, orientation.",
     "parts": [
+      "ms-field-group",
       "ms-field-hint"
     ],
     "requires": [],
     "conflicts": [],
     "example": "<div class=\"ms-field\"><label for=\"ex-mail\">Email</label><input id=\"ex-mail\" type=\"email\" aria-describedby=\"ex-hint\"><p class=\"ms-field-hint\" id=\"ex-hint\">Expected format: name@domain.com</p></div>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-field"
+  },
+  {
+    "name": "ms-field-group",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-field`.",
+    "parts": [],
+    "requires": [
+      "ms-field"
+    ],
+    "conflicts": [],
+    "example": "",
     "docUrl": "https://minstyle.io/docs/blocks/ms-field"
   },
   {
@@ -1775,15 +1852,63 @@
     "axis": null,
     "description": "A vertical list of items, navigable when the items are links. Accepts size, variant, shape, density, orientation.",
     "parts": [
-      "ms-list-link"
+      "ms-list-actions",
+      "ms-list-link",
+      "ms-list-meta",
+      "ms-list-title"
     ],
     "requires": [],
     "conflicts": [],
-    "example": "<ul class=\"ms-list\"><li><a class=\"ms-list-link\" href=\"/settings/profile\">Profile</a></li><li><a class=\"ms-list-link\" href=\"/settings/billing\">Billing</a></li><li>Version 3.0.0</li></ul>",
+    "example": "<ul class=\"ms-list\"><li><a class=\"ms-list-link\" href=\"/settings/profile\">Profile</a></li><li><a class=\"ms-list-link\" href=\"/settings/billing\">Billing</a></li><li><p class=\"ms-list-title\">Notifications</p><p class=\"ms-list-meta\">By email, once a day.</p><div class=\"ms-list-actions\"><input class=\"ms-switch\" type=\"checkbox\" checked aria-label=\"Notifications\"></div></li></ul>",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-list"
+  },
+  {
+    "name": "ms-list-actions",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-list`.",
+    "parts": [],
+    "requires": [
+      "ms-list"
+    ],
+    "conflicts": [],
+    "example": "",
     "docUrl": "https://minstyle.io/docs/blocks/ms-list"
   },
   {
     "name": "ms-list-link",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-list`.",
+    "parts": [],
+    "requires": [
+      "ms-list"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-list"
+  },
+  {
+    "name": "ms-list-meta",
+    "kind": "part",
+    "family": null,
+    "required": false,
+    "axis": null,
+    "description": "Optional part of `ms-list`.",
+    "parts": [],
+    "requires": [
+      "ms-list"
+    ],
+    "conflicts": [],
+    "example": "",
+    "docUrl": "https://minstyle.io/docs/blocks/ms-list"
+  },
+  {
+    "name": "ms-list-title",
     "kind": "part",
     "family": null,
     "required": false,

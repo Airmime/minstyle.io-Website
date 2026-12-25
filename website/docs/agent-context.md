@@ -103,7 +103,7 @@ the first time a block is renamed, and nothing catches it: the agent keeps
 producing a name that no longer exists, and the failure stays silent. Here the
 reference cannot describe a class the stylesheet does not define.
 
-This site is held to the same rule. Its build fails if a single one of the 336
+This site is held to the same rule. Its build fails if a single one of the 344
 names is undocumented, if a `docUrl` points at an anchor that does not exist,
 or if a block's axis table disagrees with the framework's own matrix.
 

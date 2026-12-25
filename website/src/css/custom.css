@@ -358,7 +358,8 @@ html[data-theme='dark'] { --prism-background-color: var(--ms-bg-subtle); }
 .doc-demo {
   border: 1px solid var(--pg-line);
   border-radius: var(--ms-radius) var(--ms-radius) 0 0;
-  background: var(--ms-bg-subtle);
+  /* The page's background: on `--ms-bg-subtle`, `ms-soft` is invisible. */
+  background: var(--ms-bg);
   padding: clamp(1.25rem, 3vw, 2rem);
 }
 .doc-demo > * + * { margin-block-start: 1rem; }

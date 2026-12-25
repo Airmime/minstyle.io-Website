@@ -26,7 +26,7 @@ export default function Home(): ReactNode {
             '@type': 'SoftwareApplication',
             name: 'minstyle.io',
             description:
-              'An agent-native CSS framework: a finite class grammar of 336 names, a validator, and zero runtime JavaScript.',
+              'An agent-native CSS framework: a finite class grammar of 344 names, a validator, and zero runtime JavaScript.',
             url: 'https://minstyle.io',
             applicationCategory: 'DeveloperApplication',
             operatingSystem: 'Any',

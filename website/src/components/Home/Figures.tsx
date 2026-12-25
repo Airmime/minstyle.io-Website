@@ -5,11 +5,11 @@ export default function Figures(): ReactNode {
     <section className="sec shell">
       <div className="figures">
         <div>
-          <b>10 kB</b>
-          <span>Gzipped. 57 kB minified.</span>
+          <b>12 kB</b>
+          <span>Gzipped. 66 kB minified.</span>
         </div>
         <div>
-          <b>38</b>
+          <b>39</b>
           <span>Semantic blocks.</span>
         </div>
         <div>

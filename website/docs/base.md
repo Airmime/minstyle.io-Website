@@ -121,6 +121,37 @@ framework's own build.
 If you restyle focus, keep an outline. Everything else about a control can be
 rethemed safely; this cannot.
 
+## Tooltip
+
+The framework's only data attribute. A tooltip has a content, and a class
+cannot carry one:
+
+```html
+<button class="ms-btn ms-outline" type="button" data-ms-tooltip="Archive" aria-label="Archive">
+  <svg aria-hidden="true">…</svg>
+</button>
+```
+
+<div className="doc-demo">
+  <button className="ms-btn ms-outline" type="button" data-ms-tooltip="Archive">Hover me</button>
+</div>
+
+It shows on hover and on keyboard focus, above the control, or below when there
+is no room above. No script.
+
+- **It names nothing.** The bubble is a pseudo-element, which screen readers do
+  not announce reliably. A control with no visible label still needs its
+  `aria-label`; `npx minstyle check` reports `MS008` without it.
+- **Put it on something focusable.** On a `<span>`, keyboard users never see it.
+- **Never the only place for something.** A touch screen has no hover: what
+  someone needs in order to act belongs in the page.
+- `<input>`, `<img>` and other elements with no content have no pseudo-element.
+  Put the attribute on their wrapper.
+- Where CSS anchor positioning is unsupported, the bubble always opens above,
+  and a container that clips its overflow, a card for instance, cuts it.
+
+There is no `ms-tooltip` class.
+
 ## What is deliberately left alone
 
 - **`blockquote`.** No style without a class. It appears inside content the
@@ -129,7 +160,7 @@ rethemed safely; this cannot.
   quotation is [`ms-quote`](./blocks/ms-quote.mdx).
 - **`table`.** A bare table stays a bare table;
   [`ms-table`](./blocks/ms-table.mdx) is opt-in for the same reason.
-- **`button`, `input`, `select`.** They inherit the document font and nothing
+- **`button`, `input`, `select`.** Outside a block, they inherit the document font and nothing
   else. Controls are styled through [`ms-field`](./blocks/ms-field.mdx) and
   [`ms-btn`](./blocks/ms-btn.mdx).
 - **`iframe`.** Bounded and unbordered, and that is all.
