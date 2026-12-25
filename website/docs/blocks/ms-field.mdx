@@ -2,7 +2,7 @@
 id: ms-field
 title: ms-field
 sidebar_label: ms-field
-description: One form control with its label and hint. Validates through :user-invalid. Accepts intent, size, shape, density and orientation.
+description: One form control with its label and hint. Validates through :user-invalid or aria-invalid. Accepts intent, size, shape, density and orientation.
 keywords: [field, ms-field, form, input, label, validation, block, minstyle.io]
 ---
 
@@ -164,15 +164,16 @@ renders and trains people to ignore the colour.
 So the native attributes do the work: `required`, `type`, `pattern`, `min`,
 `maxlength`. No script, no state class to toggle.
 
-The Intent axis is the manual override, for a verdict the browser cannot
-reach on its own — a username the server says is taken, a coupon that
-applied:
+For a verdict the browser cannot reach on its own, such as a username the
+server says is taken, set `aria-invalid="true"` on the control: the field turns
+red, and a screen reader announces the error. The Intent axis covers the rest,
+such as a coupon that applied:
 
 <Example html={`
 <div class="ms-d-flex ms-flex-col ms-gap-4">
-  <div class="ms-field ms-danger">
+  <div class="ms-field">
     <label for="ex-user">Username</label>
-    <input id="ex-user" type="text" value="ines" aria-describedby="ex-user-hint">
+    <input id="ex-user" type="text" value="ines" aria-invalid="true" aria-describedby="ex-user-hint">
     <p class="ms-field-hint" id="ex-user-hint">Already taken.</p>
   </div>
   <div class="ms-field ms-success">
@@ -182,6 +183,10 @@ applied:
   </div>
 </div>
 `} />
+
+`aria-invalid="true"` wins over any intent on the field, and gives the same
+result as `ms-danger`. Remove it, or set it to `false`, once the value is
+accepted.
 
 The intent colours the border and the hint together. On this block the border
 is the only thing identifying an unlabelled control, so it is held to 3:1
@@ -243,8 +248,8 @@ label beside it, which suits dense settings screens.
   disappears as soon as the user types, and it is not reliably announced.
 - `aria-describedby` on the control, pointing at the hint's `id`. Without it
   the hint is decorative text nobody hears.
-- Let `:user-invalid` do the validation styling, and put the reason **in
-  words** in the hint. A red border alone says something is wrong but not
+- Let `:user-invalid` do the validation styling, or `aria-invalid="true"` when
+  the server decides, and put the reason **in words** in the hint. A red border alone says something is wrong but not
   what, and it says nothing at all to a screen reader.
 - Use `disabled` on the control, not `ms-disabled` on the field. The attribute
   removes the control from the tab order and from form submission; the class
@@ -260,7 +265,7 @@ label beside it, which suits dense settings screens.
 | --- | --- | --- |
 | `ms-field ms-disabled` | The native attribute is authoritative here | `disabled` on the control |
 | `ms-field-input` `ms-field-label` | Not parts — the control and the label are styled from the parent | Nothing to add |
-| `ms-field-error` | Not a part | `ms-danger` on the field, reason in `ms-field-hint` |
+| `ms-field-error` | Not a part | `aria-invalid="true"` on the control, reason in `ms-field-hint` |
 | `ms-input` `ms-form-group` `ms-form-control` | Not block names | `ms-field` |
 | `ms-input-group` | Not a class | `ms-field-group`, inside a `ms-field` |
 | `ms-slider` `ms-range` | Not block names | `<input type="range">` in a `ms-field` |
