@@ -15,8 +15,16 @@ A short message about the state of the page, or about the last action.
 Family: **element** — the node alone is a complete render, no part required.
 
 <Example html={`
-<div class="ms-alert" role="status"><strong>Saved.</strong></div>
+<div class="ms-alert" role="status">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+  <strong>Saved.</strong>
+  <p>Your changes are online.</p>
+</div>
 `} />
+
+By default an alert is a **panel**: a neutral surface, with the intent on the
+title and the icon. `ms-solid` paints the whole box instead, for the one message
+that must not be missed.
 
 ## Which role
 
@@ -43,22 +51,26 @@ dismiss button is an `ms-btn` — both already have a name and a behaviour, and
 wrapping them in `ms-alert-title` or `ms-alert-close` would only add a second
 way to say the same thing.
 
+An icon has no part either. An `<svg>` written **first** gets a column of its
+own, and the title and the text line up beside it.
+
 <Example html={`
 <div class="ms-alert ms-danger ms-inline" role="alert">
   <div class="ms-flex-grow-1">
     <strong>Payment declined.</strong>
-    <p>Your card was not charged. Try another payment method.</p>
+    <p class="ms-m-0">Your card was not charged. Try another payment method.</p>
   </div>
-  <button class="ms-btn ms-sm ms-danger" type="button" aria-label="Dismiss">
+  <button class="ms-btn ms-sm ms-ghost" type="button" aria-label="Dismiss">
     <span class="ms-icon-x" aria-hidden="true"></span>
   </button>
 </div>
 `} />
 
-`ms-flex-grow-1` on the text pushes the button to the end of the row. On a
-filled alert, give the button **the alert's own intent**: it blends into the
-fill and its icon takes the colour computed for it. `ms-ghost` would draw the
-icon in the brand colour, unreadable on the red.
+`ms-flex-grow-1` on the text pushes the button to the end of the row. On an
+`ms-solid` alert, give the button **the alert's own intent** instead of
+`ms-ghost`: it blends into the fill and its icon takes the colour computed for
+it. `ms-ghost` would draw the icon in the text colour of the page, unreadable on
+the red.
 
 ## Axes
 

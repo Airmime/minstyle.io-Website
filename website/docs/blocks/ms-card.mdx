@@ -45,7 +45,7 @@ the border. `npx minstyle check` does not report it: look at the page.
 | `ms-card-title` | No | The heading, inside the body |
 | `ms-card-image` | No | A full-bleed image, outside the body |
 | `ms-card-icon` | No | A framed square hosting an inline SVG |
-| `ms-card-actions` | No | The row of buttons at the end of the body |
+| `ms-card-actions` | No | The row of buttons: at the end of the body, or after it as a footer |
 | `ms-card-section` | No | A bordered region appended after the body |
 | `ms-card-section-item` | No | One row inside a section |
 
@@ -69,6 +69,27 @@ the border. `npx minstyle check` does not report it: look at the page.
 
 `ms-card-section-item` draws its own separator between siblings, so a list of
 metadata rows needs no extra markup.
+
+### The footer
+
+Placed **after** the body instead of inside it, `ms-card-actions` becomes the
+card's footer: a tinted band under a hairline. Same part, no extra name.
+
+<Example html={`
+<section class="ms-card" style="max-width: 22rem">
+  <div class="ms-card-body">
+    <h3 class="ms-card-title">Sign in</h3>
+    <p>Enter your email below to sign in.</p>
+    <div class="ms-field">
+      <label for="ex-signin">Email</label>
+      <input id="ex-signin" type="email" placeholder="name@domain.com">
+    </div>
+  </div>
+  <div class="ms-card-actions">
+    <button class="ms-btn ms-block" type="button">Sign in</button>
+  </div>
+</section>
+`} />
 
 ### The icon frame
 
@@ -170,7 +191,7 @@ the card from the page.
 | Written | Problem | Instead |
 | --- | --- | --- |
 | `ms-card` with no `ms-card-body` | The required part is missing; text touches the border | Wrap the content in `ms-card-body` |
-| `ms-card-header` `ms-card-footer` | Not parts | `ms-card-title` in the body, `ms-card-section` after it |
+| `ms-card-header` `ms-card-footer` | Not parts | `ms-card-title` in the body, `ms-card-actions` after it |
 | `ms-card-content` | Not a part | `ms-card-body` |
 | `ms-card ms-ghost` | The Variant axis here stops at `ms-soft` | `ms-soft`, or no variant |
 | `ms-card-primary` | Composed name — `primary` is an axis word | `ms-card ms-primary` |

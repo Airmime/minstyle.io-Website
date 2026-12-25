@@ -38,6 +38,7 @@ const sidebars: SidebarsConfig = {
         'blocks/ms-card',
         'blocks/ms-code',
         'blocks/ms-container',
+        'blocks/ms-dialog',
         'blocks/ms-divider',
         'blocks/ms-dropdown',
         'blocks/ms-empty',

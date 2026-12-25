@@ -21,7 +21,7 @@ export default function Features(): ReactNode {
               No compound names. <code>ms-btn-primary</code> does not exist, and
               never will.
             </li>
-            <li>Thirteen blocks were added in 3.0 without a single new modifier.</li>
+            <li>Fourteen blocks were added in 3.0 without a single new modifier.</li>
           </ul>
         </div>
 
@@ -118,7 +118,7 @@ export default function Features(): ReactNode {
 
         <div className="surface surface-pad">
           <div className="ms-code ms-sm">
-            <p className="ms-code-bar">minstyle.io/classes.json — 336 entries</p>
+            <p className="ms-code-bar">minstyle.io/classes.json — 344 entries</p>
             <pre className="ms-code-content">
               <code>
                 {'{\n' +
@@ -133,8 +133,8 @@ export default function Features(): ReactNode {
             </pre>
           </div>
           <div className="ms-d-flex ms-gap-3 ms-mt-4 ms-flex-wrap">
-            <span className="ms-badge ms-sm ms-soft">38 blocks</span>
-            <span className="ms-badge ms-sm ms-soft">58 parts</span>
+            <span className="ms-badge ms-sm ms-soft">39 blocks</span>
+            <span className="ms-badge ms-sm ms-soft">65 parts</span>
             <span className="ms-badge ms-sm ms-soft">26 modifiers</span>
             <span className="ms-badge ms-sm ms-soft">214 utilities</span>
           </div>
@@ -148,7 +148,7 @@ export default function Features(): ReactNode {
           <h3 className="t-feat">Contrast is derived, not chosen</h3>
           <p style={{color: 'var(--ms-text-muted)'}}>
             Colours are computed in OKLCH from a lightness range clamped per
-            mode, so a retheme cannot produce unreadable text. 134 ratios are
+            mode, so a retheme cannot produce unreadable text. 168 ratios are
             measured on real rendering in CI, and the build fails if one drops
             below AA.
           </p>

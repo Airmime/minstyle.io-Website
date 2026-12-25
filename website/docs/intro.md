@@ -8,7 +8,7 @@ keywords: [CSS framework, agent-native, coding agents, semantic classes, minstyl
 
 # minstyle.io
 
-A CSS framework with a **finite class vocabulary**: 336 names, all of them
+A CSS framework with a **finite class vocabulary**: 344 names, all of them
 documented, all of them checkable. One stylesheet, no JavaScript at load time,
 no build step on your side.
 
@@ -47,7 +47,7 @@ to run. It is one CSS file and a CLI.
 | Get it into a project | [Install](./install.md) |
 | Understand how the class names compose | [Grammar](./grammar.mdx) |
 | See the twenty-six modifiers | [Axes](./axes.mdx) |
-| Browse the thirty-eight blocks | [Blocks](./blocks/index.md) |
+| Browse the thirty-nine blocks | [Blocks](./blocks/index.md) |
 | Find a utility class | [Utilities](./utilities.md) |
 | Know what is styled without a class | [Without a class](./base.md) |
 | Change the brand colour or the dark mode | [Theming](./theming.md) |

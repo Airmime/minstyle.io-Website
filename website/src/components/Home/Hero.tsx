@@ -8,7 +8,7 @@ export default function Hero(): ReactNode {
       <Mark className="mark rise" />
 
       <p className="category rise d1" style={{marginBlockStart: '1.75rem'}}>
-        336 classes &middot; 10 kB
+        344 classes &middot; 12 kB
       </p>
 
       <h1 className="t-hero rise d2">The CSS framework built for coding agents</h1>

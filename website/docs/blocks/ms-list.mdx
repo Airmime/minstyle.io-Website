@@ -27,9 +27,9 @@ enough.
 
 Items are styled from the block: `ms-list > li` gets the padding and the
 separator. A class on the item would have to be repeated on every row, and
-the framework's rule is to name a node only when it is interactive.
+the framework's rule is to name a node only when the tag is not enough.
 
-`ms-list-link` is that exception — and it is a real one. When an item is a
+`ms-list-link` is one such node. When an item is a
 link, the padding moves **from the `<li>` onto the link itself**, so the whole
 row becomes the click target instead of just the words. Put the link inside
 the item without the class and you get a small target in a large row.
@@ -41,6 +41,35 @@ Mixed lists work: some items links, some plain text, in the same list.
 | Part | Required | Role |
 | --- | --- | --- |
 | `ms-list-link` | No | An item that navigates — takes the row's padding |
+| `ms-list-title` | No | The name of the row. Turns the row into columns |
+| `ms-list-meta` | No | A muted line under the title |
+| `ms-list-actions` | No | What the row offers: a button, a switch, a badge |
+
+### A row with an image and actions
+
+Write the parts **flat** in the `<li>`, in reading order: an image or an icon,
+the title, the line under it, the actions. Only the title is needed, and no
+wrapper is.
+
+<Example html={`
+<ul class="ms-list" style="max-width: 28rem">
+  <li>
+    <span class="ms-avatar" aria-hidden="true">OM</span>
+    <p class="ms-list-title">Olivia Martin</p>
+    <p class="ms-list-meta">olivia@example.com</p>
+    <div class="ms-list-actions"><button class="ms-btn ms-outline ms-sm" type="button">Invite</button></div>
+  </li>
+  <li>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>
+    <p class="ms-list-title" id="ex-notif">Notifications</p>
+    <p class="ms-list-meta">By email, once a day.</p>
+    <div class="ms-list-actions"><input class="ms-switch" type="checkbox" checked aria-labelledby="ex-notif"></div>
+  </li>
+</ul>
+`} />
+
+In a row that is a link, the same parts go inside `ms-list-link`. Leave the
+actions out: a control nested in a link is unreachable.
 
 ## Which list block
 
@@ -138,10 +167,10 @@ without the fill, `ms-ghost` drops both and leaves only the separators.
   "name": "ms-list",
   "kind": "block",
   "family": "component",
-  "parts": ["ms-list-link"],
+  "parts": ["ms-list-actions", "ms-list-link", "ms-list-meta", "ms-list-title"],
   "requires": [],
   "conflicts": [],
-  "example": "<ul class=\"ms-list\"><li><a class=\"ms-list-link\" href=\"/settings/profile\">Profile</a></li><li>Version 3.0.0</li></ul>",
+  "example": "<ul class=\"ms-list\"><li><a class=\"ms-list-link\" href=\"/settings/profile\">Profile</a></li><li><p class=\"ms-list-title\">Notifications</p><p class=\"ms-list-meta\">By email, once a day.</p></li></ul>",
   "docUrl": "https://minstyle.io/docs/blocks/ms-list"
 }
 ```

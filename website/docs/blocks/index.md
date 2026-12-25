@@ -2,13 +2,13 @@
 id: index
 title: Blocks
 sidebar_label: Overview
-description: The 38 blocks of minstyle.io, grouped by family — elements, components and layout.
+description: The 39 blocks of minstyle.io, grouped by family — elements, components and layout.
 keywords: [blocks, components, elements, layout, minstyle.io]
 ---
 
 # Blocks
 
-Thirty-eight blocks, in three families. The family tells you what a block needs
+Thirty-nine blocks, in three families. The family tells you what a block needs
 to render: an **element** is complete on its own, a **component** requires at
 least one part or an imposed tag structure, and a **layout** block only places
 things — it signals nothing, so it takes no intent and no variant.
@@ -48,7 +48,8 @@ At least one required part, or an imposed tag structure.
 | [`ms-browser`](./ms-browser.mdx) | Frames a screenshot in a browser window. Accepts size, shape. |
 | [`ms-card`](./ms-card.mdx) | A self-contained block of related content. Accepts intent, size, variant, shape, density, orientation. |
 | [`ms-code`](./ms-code.mdx) | A code sample, optionally titled by a bar. Accepts size, shape. |
-| [`ms-dropdown`](./ms-dropdown.mdx) | A menu revealed on demand. Built on `<details>`, no JavaScript. Accepts size, shape. |
+| [`ms-dialog`](./ms-dialog.mdx) | A question or a form that holds the page until answered. Native `<dialog>`. Accepts size, shape, density. |
+| [`ms-dropdown`](./ms-dropdown.mdx) | A menu revealed on demand. Built on the popover API, no JavaScript. Accepts size, shape. |
 | [`ms-empty`](./ms-empty.mdx) | A placeholder for a list, table or view with nothing in it yet. Accepts size, variant, shape, density. |
 | [`ms-field`](./ms-field.mdx) | One form control with its label and hint. Validates via `:user-invalid`. Accepts intent, size, shape, density, orientation. |
 | [`ms-hero`](./ms-hero.mdx) | The opening block of a page: headline, pitch, call to action. Accepts intent, size, variant, density. |
