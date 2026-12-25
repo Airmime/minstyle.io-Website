@@ -187,7 +187,8 @@ code:where(:not(.markdown *), .doc-demo *) { border: 0; }
 [class*="tocCollapsible_"] { margin-block: 1rem; }
 [class*="breadcrumbsContainer_"] { margin-block-end: .8rem; }
 
-.markdown li + li { margin-block-start: var(--ifm-list-item-margin); }
+/* Text only: in an example, the rows of an `ms-list` touch. */
+.markdown li + li:where(:not(.doc-demo *)) { margin-block-start: var(--ifm-list-item-margin); }
 .docusaurus-mt-lg { margin-block-start: 3rem; }
 .pagination-nav__sublabel { margin-block-end: .25rem; }
 [class*="lastUpdated_"] { margin-block-start: .2rem; }
@@ -201,7 +202,9 @@ code:where(:not(.markdown *), .doc-demo *) { border: 0; }
 .breadcrumbs { padding-inline-start: 0; margin-block: 0; }
 .pagination { padding-inline-start: 0; }
 .menu__list { padding-inline-start: 0; margin-block: 0; }
-.dropdown__menu { padding-inline-start: .5rem; }
+/* No margin: a gap under the toggle closes the menu before the pointer gets
+   to it. */
+.dropdown__menu { padding-inline-start: .5rem; margin-block: 0; }
 .menu__list .menu__list { padding-inline-start: var(--ifm-menu-link-padding-horizontal); }
 .table-of-contents,
 .table-of-contents ul { padding-inline-start: var(--ifm-toc-padding-horizontal); }
