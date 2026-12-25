@@ -8,8 +8,8 @@
    table of contents. See the note in docusaurus.config.ts for why this
    ranking cannot be refined.
 
-   This file is unlayered, so it wins over both sets. It does three things, in
-   this order:
+   This file is unlayered but for one block, so it wins over both sets. It does
+   three things, in this order:
      1. it gives the --ifm-* variables the values of the minstyle tokens, so
         the theme follows the identity and dark mode;
      2. it gives the theme back the chrome the framework's base styles take
@@ -132,22 +132,30 @@ html[data-theme="dark"] {
    The negation is now carried by the element itself, and `.doc-demo *` catches
    the second zone: framework blocks rendered in an example are indeed inside
    the markdown, and they are the ones the comment above describes. All of it
-   under `:where()`, to keep specificity at zero as before. */
-table:where(:not(.markdown *), .doc-demo *) {
-  display: table;
-  margin-block-end: 0;
+   under `:where()`, to keep specificity at zero as before.
+
+   And in a layer of its own, above Infima's and below the framework's: unlayered,
+   these resets also erased the lines of `ms-table` and the hover of its rows. */
+@layer docusaurus.site {
+  table:where(:not(.markdown *), .doc-demo *) {
+    display: table;
+    margin-block-end: 0;
+  }
+  table:where(:not(.markdown *), .doc-demo *) :is(thead, tr) {
+    background-color: transparent;
+    border: 0;
+  }
+  table:where(:not(.markdown *), .doc-demo *) :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  blockquote:where(:not(.markdown *), .doc-demo *) {
+    border-left: 0;
+    box-shadow: none;
+    color: inherit;
+  }
+  code:where(:not(.markdown *), .doc-demo *) { border: 0; }
 }
-table:where(:not(.markdown *), .doc-demo *) :is(tr, thead tr) {
-  background-color: transparent;
-  border: 0;
-}
-table:where(:not(.markdown *), .doc-demo *) :is(th, td) { border: 0; }
-blockquote:where(:not(.markdown *), .doc-demo *) {
-  border-left: 0;
-  box-shadow: none;
-  color: inherit;
-}
-code:where(:not(.markdown *), .doc-demo *) { border: 0; }
 
 /* The reset is minstyle's only destructive layer, and `* { margin: 0 }` does
    not tell an `ms-*` block from the theme's chrome. Any margin Docusaurus sets
