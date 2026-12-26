@@ -5,10 +5,8 @@ import {themes as prismThemes, type PrismTheme} from 'prism-react-renderer';
 import llmsPlugin from './scripts/llms-plugin.mjs';
 
 /**
- * TODO: minstyle.io 3 is not on npm yet.
- * Until then, `static/css/minstyle.min.css` is a versioned copy, refreshed by
- * `npm run sync:css`. On release day: serve the package's file, then delete
- * the copy and the script.
+ * `static/css/minstyle.min.css` is a versioned copy of the framework's build,
+ * refreshed by `npm run sync:css`. CI checks that the two are the same.
  *
  * It is declared in `stylesheets` and not in `theme.customCss`, so it is served
  * as is from static/ without going through the bundler. This matters:

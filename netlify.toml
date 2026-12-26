@@ -1,0 +1,9 @@
+# These values win over the ones of the Netlify interface.
+[build]
+  base = "website"
+  command = "npm run build"
+  # Relative to `base`.
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22"

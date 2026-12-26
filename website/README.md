@@ -13,15 +13,12 @@ npm run typecheck
 
 ## The framework's CSS
 
-`minstyle.io@3` is not published on npm yet (`latest` = `2.0.2`). Until then,
 `static/css/minstyle.min.css` is a versioned copy of the dist from the
-neighboring repository:
+neighboring repository, and CI checks that the two are the same:
 
 ```bash
 npm run sync:css     # copies the CSS and the manifest from ../../minstyle.io/dist
 ```
-
-On release: serve the package's file, then delete the copy and the script.
 
 ## Checking classes
 

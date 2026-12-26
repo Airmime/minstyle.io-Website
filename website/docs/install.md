@@ -10,11 +10,10 @@ keywords: [install, npm, CDN, npx, minstyle.io, CSS framework]
 
 Three paths to the same vocabulary. None of them adds a build step on your side.
 
-:::note[Version 3 is in alpha]
+:::note[Coming from version 2?]
 
-`minstyle.io@3` is not on the npm `latest` tag yet — `latest` still resolves to
-`2.0.2`, and no alpha has been published. The commands and links on this page
-will give you version 3 once it is.
+Version 3 renames classes. [Migrate](./migration.md), or pin `minstyle.io@2` to
+stay on it.
 
 :::
 
