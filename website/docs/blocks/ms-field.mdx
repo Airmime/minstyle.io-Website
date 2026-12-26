@@ -1,0 +1,288 @@
+---
+id: ms-field
+title: ms-field
+sidebar_label: ms-field
+description: One form control with its label and hint. Validates through :user-invalid or aria-invalid. Accepts intent, size, shape, density and orientation.
+keywords: [field, ms-field, form, input, label, validation, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-field`
+
+One form control with its label and hint.
+
+Family: **component** — it imposes a tag structure, so the class alone is not
+enough.
+
+<Example html={`
+<div class="ms-field">
+  <label for="ex-mail">Email</label>
+  <input id="ex-mail" type="email" aria-describedby="ex-hint">
+  <p class="ms-field-hint" id="ex-hint">Expected format: name@domain.com</p>
+</div>
+`} />
+
+## One field, one control
+
+The block wraps **a single** control. Two inputs side by side are two fields
+in a flex row, not one field with two children — the label, the hint and the
+validation state all belong to one control each.
+
+The structure is positional: the label, the control and the hint are styled as
+**direct children** of `.ms-field`. Wrapping the input in an extra `<div>`
+breaks that relationship, and the control loses its sizing. The one wrapper that
+works is [`ms-field-group`](#icon-unit-or-button).
+
+```html
+<!-- wrong: the input is no longer a direct child -->
+<div class="ms-field">
+  <label for="a">Name</label>
+  <div><input id="a"></div>
+</div>
+```
+
+`<input>`, `<select>` and `<textarea>` are all handled. There is no class on
+the control itself — the field styles it from the parent, which is what keeps
+`ms-field-input` out of the vocabulary.
+
+### Checkbox, radio, switch
+
+These keep their own size instead of filling the width. Add `ms-inline` to put
+the label beside the control, and write the control first. A checkbox and a radio
+are drawn by the framework: they follow the theme, the Size axis and the field's
+intent.
+
+<Example html={`
+<form>
+  <div class="ms-field ms-inline">
+    <input id="ex-news" type="checkbox" checked>
+    <label for="ex-news">Send me the newsletter</label>
+  </div>
+  <div class="ms-field ms-inline">
+    <input id="ex-plan" type="radio" name="ex-plan" checked>
+    <label for="ex-plan">Monthly plan</label>
+  </div>
+  <div class="ms-field ms-inline">
+    <input id="ex-2fa" class="ms-switch" type="checkbox">
+    <label for="ex-2fa">Two-factor sign-in</label>
+  </div>
+</form>
+`} />
+
+### Slider and file
+
+Both are the native `<input>`, drawn like the rest of the form. The slider's
+filled part follows the field's intent.
+
+<Example html={`
+<form>
+  <div class="ms-field">
+    <label for="ex-volume">Volume</label>
+    <input id="ex-volume" type="range" value="60">
+  </div>
+  <div class="ms-field">
+    <label for="ex-file">Attachment</label>
+    <input id="ex-file" type="file">
+  </div>
+</form>
+`} />
+
+A slider shows no number. When the value matters, print it next to the label in
+an `<output>`.
+
+### Several fields
+
+Fields that follow each other in a form are spaced by 1 rem. Directly inside
+`ms-grid`, `ms-d-flex` or `ms-d-grid`, the container's gap decides instead. In a
+flex or grid container of your own, add `ms-mt-0` to the fields after the first,
+or the margin pushes them down.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-field-hint` | No | The help text under the control |
+| `ms-field-group` | No | The box a control shares with an icon, a unit or a button |
+
+The label has no part class: it is a `<label>`, and `<label for>` already
+names the control. Adding `ms-field-label` would be a second way to say what
+the tag says.
+
+## Icon, unit or button
+
+`ms-field-group` wraps the control and what goes with it. The group takes the
+border, the focus ring and the error state, and the control inside gives up its
+own: the reader sees one field.
+
+<Example html={`
+<form>
+  <div class="ms-field">
+    <label for="ex-search">Search</label>
+    <div class="ms-field-group">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="ex-search" type="search" placeholder="Invoice, client…">
+      <button class="ms-btn ms-soft ms-xs" type="button">Go</button>
+    </div>
+  </div>
+  <div class="ms-field">
+    <label for="ex-price">Price</label>
+    <div class="ms-field-group">
+      <span aria-hidden="true">€</span>
+      <input id="ex-price" type="text" inputmode="decimal" value="29.00" aria-describedby="ex-price-unit">
+      <span id="ex-price-unit">per month</span>
+    </div>
+  </div>
+</form>
+`} />
+
+- The `<label>` and the hint stay **outside** the group, in the field.
+- Order is the DOM's: before the control, it shows before it.
+- `ms-btn ms-xs` is the button that fits the default size.
+
+## Wire the hint to the control
+
+A hint that is only next to the input is invisible to a screen reader. Point
+at it with `aria-describedby`, using the hint's `id` — that is the pair that
+makes it announced after the label.
+
+<Example html={`
+<div class="ms-field">
+  <label for="ex-slug">Project slug</label>
+  <input id="ex-slug" type="text" aria-describedby="ex-slug-hint" pattern="[a-z0-9-]+" required>
+  <p class="ms-field-hint" id="ex-slug-hint">Lowercase letters, digits and hyphens.</p>
+</div>
+`} />
+
+## Validation without JavaScript
+
+The border turns red on `:user-invalid` — **after** the user has interacted
+with the control, never on load. That is the whole difference from
+`:invalid`, which marks every empty required field the moment the page
+renders and trains people to ignore the colour.
+
+So the native attributes do the work: `required`, `type`, `pattern`, `min`,
+`maxlength`. No script, no state class to toggle.
+
+For a verdict the browser cannot reach on its own, such as a username the
+server says is taken, set `aria-invalid="true"` on the control: the field turns
+red, and a screen reader announces the error. The Intent axis covers the rest,
+such as a coupon that applied:
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-4">
+  <div class="ms-field">
+    <label for="ex-user">Username</label>
+    <input id="ex-user" type="text" value="ines" aria-invalid="true" aria-describedby="ex-user-hint">
+    <p class="ms-field-hint" id="ex-user-hint">Already taken.</p>
+  </div>
+  <div class="ms-field ms-success">
+    <label for="ex-code">Promo code</label>
+    <input id="ex-code" type="text" value="LAUNCH25" aria-describedby="ex-code-hint">
+    <p class="ms-field-hint" id="ex-code-hint">25% applied.</p>
+  </div>
+</div>
+`} />
+
+`aria-invalid="true"` wins over any intent on the field, and gives the same
+result as `ms-danger`. Remove it, or set it to `false`, once the value is
+accepted.
+
+The intent colours the border and the hint together. On this block the border
+is the only thing identifying an unlabelled control, so it is held to 3:1
+against its background rather than the usual text threshold.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+| Orientation | `ms-stacked` `ms-inline` |
+
+There is **no Variant axis** and **no State axis**. A field is not a surface
+to paint, and the `disabled` attribute is authoritative — see the errors table.
+
+### Orientation
+
+`ms-stacked` is the default: label above the control. `ms-inline` puts the
+label beside it, which suits dense settings screens.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <div class="ms-field ms-inline ms-compact">
+    <label for="ex-port">Port</label>
+    <input id="ex-port" type="number" value="5432">
+  </div>
+  <div class="ms-field ms-inline ms-compact">
+    <label for="ex-tls">TLS mode</label>
+    <select id="ex-tls">
+      <option>require</option>
+      <option>prefer</option>
+      <option>disable</option>
+    </select>
+  </div>
+</div>
+`} />
+
+### Size and shape
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <div class="ms-field ms-sm">
+    <label for="ex-sm">Small</label>
+    <input id="ex-sm" type="text">
+  </div>
+  <div class="ms-field ms-lg ms-pill">
+    <label for="ex-lg">Large, pill</label>
+    <input id="ex-lg" type="text">
+  </div>
+</div>
+`} />
+
+## Accessibility
+
+- **Every control needs a `<label for>`.** A placeholder is not a label: it
+  disappears as soon as the user types, and it is not reliably announced.
+- `aria-describedby` on the control, pointing at the hint's `id`. Without it
+  the hint is decorative text nobody hears.
+- Let `:user-invalid` do the validation styling, or `aria-invalid="true"` when
+  the server decides, and put the reason **in words** in the hint. A red border alone says something is wrong but not
+  what, and it says nothing at all to a screen reader.
+- Use `disabled` on the control, not `ms-disabled` on the field. The attribute
+  removes the control from the tab order and from form submission; the class
+  cannot do either.
+- Touch targets: a text control has a 2.25 rem minimum height, which clears the
+  24 px floor; `ms-compact` scales the padding, not that minimum. A checkbox or
+  a radio is smaller, 1.25 em: its `<label for>` is what makes the target
+  comfortable.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-field ms-disabled` | The native attribute is authoritative here | `disabled` on the control |
+| `ms-field-input` `ms-field-label` | Not parts — the control and the label are styled from the parent | Nothing to add |
+| `ms-field-error` | Not a part | `aria-invalid="true"` on the control, reason in `ms-field-hint` |
+| `ms-input` `ms-form-group` `ms-form-control` | Not block names | `ms-field` |
+| `ms-input-group` | Not a class | `ms-field-group`, inside a `ms-field` |
+| `ms-slider` `ms-range` | Not block names | `<input type="range">` in a `ms-field` |
+| `ms-field ms-outline` | No Variant axis on this block | Drop it |
+| Two inputs in one `ms-field` | One field wraps one control | Two fields in a flex row |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-field",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-field-group", "ms-field-hint"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-field\"><label for=\"ex-mail\">Email</label><input id=\"ex-mail\" type=\"email\" aria-describedby=\"ex-hint\"><p class=\"ms-field-hint\" id=\"ex-hint\">Expected format: name@domain.com</p></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-field"
+}
+```

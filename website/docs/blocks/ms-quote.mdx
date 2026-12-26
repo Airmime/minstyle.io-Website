@@ -1,0 +1,125 @@
+---
+id: ms-quote
+title: ms-quote
+sidebar_label: ms-quote
+description: A quotation set apart from the running text. Accepts intent, size, variant and shape.
+keywords: [quote, ms-quote, blockquote, testimonial, citation, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-quote`
+
+A quotation set apart from the running text.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<blockquote class="ms-quote">The best code is the code you don't write.</blockquote>
+`} />
+
+## Why the class is required
+
+`<blockquote>` is one of the few elements the framework leaves **untouched**
+without a class. That is a decision, not an oversight: a bare `<blockquote>`
+is a semantic container, and it appears inside content the framework does not
+own — a rendered Markdown file, a CMS field, an email body. Styling it there
+would repaint text nobody asked us to touch.
+
+So the semantics and the appearance are separate. `<blockquote>` says "this is
+quoted". `ms-quote` says "set it apart".
+
+The attribution goes **outside** the quotation, in a `<figure>` — the cited
+text and the name of who said it are not the same content, and a screen reader
+should not read the byline as part of the sentence:
+
+<Example html={`
+<figure>
+  <blockquote class="ms-quote ms-soft" cite="https://example.com/talk">
+    Any sufficiently complicated CSS framework contains an ad-hoc,
+    informally-specified implementation of half a design system.
+  </blockquote>
+  <figcaption>— Ines Lambert, <cite>Frontend at scale</cite></figcaption>
+</figure>
+`} />
+
+## The accent bar
+
+The bar on the leading edge is a pseudo-element, not a border — a border
+cannot end in a half-circle, and giving it a radius rounds a corner rather
+than a cap. It is drawn on the **inline start**, so it moves to the right-hand
+side in a right-to-left document with no second stylesheet.
+
+It carries the intent, and it survives every variant: `ms-ghost` removes the
+surface and keeps the bar, which is what makes a quote still legible as a
+quote when it has no background at all.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-outline` `ms-soft` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+
+There is no `ms-solid` here. A filled quotation reads as a callout, and the
+block that means "callout" is `ms-alert`.
+
+### Intent and variant
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <blockquote class="ms-quote ms-primary ms-soft">Soft, with the brand intent.</blockquote>
+  <blockquote class="ms-quote ms-info ms-outline">Outline, informational.</blockquote>
+  <blockquote class="ms-quote ms-success ms-ghost">Ghost — no surface, the bar remains.</blockquote>
+</div>
+`} />
+
+Note what the Shape axis does here: the radius applies to the **trailing**
+corners only. The leading edge stays square, because that is where the bar is.
+
+### Size
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <blockquote class="ms-quote ms-sm ms-soft">Small.</blockquote>
+  <blockquote class="ms-quote ms-lg ms-soft">Large — the padding scales with the text.</blockquote>
+</div>
+`} />
+
+## Accessibility
+
+- Use `cite` on the `<blockquote>` for the URL of the source, and `<cite>` in
+  the caption for its title. They are different things and both are read.
+- The accent bar is decorative: it is a pseudo-element with no text, so it is
+  never announced. Do not rely on its colour to distinguish two quotes.
+- Under `forced-colors`, the bar is repainted with a system colour so it does
+  not disappear — the same guard `ms-field` needs for its border.
+- Long quotations should stay quotations. If you find yourself putting
+  headings and lists inside one, it is a section of the page, not a quote.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-quote ms-solid` | The Variant axis on this block has no `ms-solid` | `ms-soft`, or `ms-alert` if you meant a callout |
+| `ms-blockquote` | Not a block name | `ms-quote` |
+| `ms-quote-author` | `ms-quote` has no parts | A `<figcaption>` outside the `<blockquote>` |
+| `ms-testimonial` | Not a block name | `ms-quote`, or `ms-card` with an `ms-user` |
+| `<div class="ms-quote">` | Loses the quotation semantics the class does not provide | `<blockquote class="ms-quote">` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-quote",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<blockquote class=\"ms-quote\">The best code is the code you don't write.</blockquote>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-quote"
+}
+```

@@ -1,0 +1,221 @@
+---
+id: ms-chat
+title: ms-chat
+sidebar_label: ms-chat
+description: A conversation with an assistant — the log, the questions, the answers, and the box to write in. Accepts intent, size, variant, shape and density.
+keywords: [chat, ms-chat, AI, assistant, conversation, message, bubble, prompt, streaming, LLM, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-chat`
+
+A conversation with an assistant: the log, the questions, the answers, and the
+box to write in.
+
+Family: **component** — it is built from its parts.
+
+<Example html={`
+<div class="ms-chat">
+  <div class="ms-chat-log" role="log" aria-label="Conversation" tabindex="0">
+    <div>
+      <article class="ms-chat-user" aria-label="You">
+        <p>Which plan has the audit log?</p>
+      </article>
+      <article class="ms-chat-reply" aria-label="Assistant">
+        <p>The <strong>Team</strong> plan. It keeps ninety days of events.</p>
+      </article>
+    </div>
+  </div>
+  <form class="ms-chat-form">
+    <textarea aria-label="Message" placeholder="Ask anything"></textarea>
+    <button class="ms-btn ms-ghost ms-sm" type="button">Attach</button>
+    <button class="ms-btn ms-sm" type="submit">Send</button>
+  </form>
+</div>
+`} />
+
+## Parts
+
+| Part | What it is |
+| --- | --- |
+| `ms-chat-log` | The scrolling area. It holds one `<div>`, which holds the messages |
+| `ms-chat-user` | A question, in a bubble at the end of the line |
+| `ms-chat-reply` | An answer: plain text over the full width, with room for code, lists and tables |
+| `ms-chat-form` | The box to write in: a `<textarea>`, then its buttons. The last one is pushed to the end |
+
+## A height, and the log scrolls
+
+Without a height, the block is as tall as the conversation. Give it one, and the
+box stays in view while the log scrolls.
+
+The log opens on the last message and follows the one being written, without a
+script. A reader who scrolls up is left where they are. That is what the inner
+`<div>` is for: keep it, and write the messages in order.
+
+<Example html={`
+<div class="ms-chat" style="block-size: 24rem">
+  <div class="ms-chat-log" role="log" aria-label="Conversation about exports" tabindex="0">
+    <div>
+      <article class="ms-chat-user" aria-label="You">
+        <p>How do I export last month's orders?</p>
+      </article>
+      <article class="ms-chat-reply" aria-label="Assistant">
+        <p>Call the export endpoint with a date range:</p>
+        <pre><code>curl "/api/orders?from=2026-11-01&format=csv"</code></pre>
+        <ul>
+          <li>Dates are inclusive.</li>
+          <li>Files over 10 MB are sent by email.</li>
+        </ul>
+      </article>
+      <article class="ms-chat-user" aria-label="You">
+        <p>And only the refunded ones?</p>
+      </article>
+      <article class="ms-chat-reply" aria-label="Assistant">
+        <p>Add <code>status=refunded</code> to the address.</p>
+      </article>
+    </div>
+  </div>
+  <form class="ms-chat-form">
+    <textarea aria-label="Message" placeholder="Ask anything"></textarea>
+    <button class="ms-btn ms-sm" type="submit">Send</button>
+  </form>
+</div>
+`} />
+
+## Reasoning and tools
+
+A `<details>` directly inside an answer shows what happened before it: the
+reasoning, a search, a tool that was called. While it runs, put an
+[`ms-spinner`](./ms-spinner.mdx) in its `<summary>`.
+
+<Example html={`
+<div class="ms-chat">
+  <div class="ms-chat-log" role="log" aria-label="Conversation about stock" tabindex="0">
+    <div>
+      <article class="ms-chat-reply" aria-label="Assistant">
+        <details open>
+          <summary>Thought for 4 seconds</summary>
+          <p>Stock is counted per warehouse, so I need both of them.</p>
+        </details>
+        <details>
+          <summary><span class="ms-spinner ms-xs" aria-hidden="true"></span> Reading the stock of Lyon…</summary>
+          <p>GET /api/stock?warehouse=lyon</p>
+        </details>
+      </article>
+    </div>
+  </div>
+</div>
+`} />
+
+## The rest is already there
+
+| To show | Use |
+| --- | --- |
+| Suggested questions | `ms-btn ms-outline ms-sm ms-pill` in a `ms-d-flex ms-flex-wrap ms-gap-2` |
+| Copy, retry | `ms-btn ms-ghost ms-sm` under the answer |
+| Sources | [`ms-badge`](./ms-badge.mdx) on a link |
+| A question before a risky action | [`ms-alert`](./ms-alert.mdx) with two buttons |
+| An answer on its way | [`ms-skeleton`](./ms-skeleton.mdx) or [`ms-spinner`](./ms-spinner.mdx) |
+| An error | `ms-alert ms-danger` |
+
+The [assistant page](../examples/assistant.mdx) puts most of them together, and
+the [analytics page](../examples/analytics.mdx) opens a conversation in a side
+panel.
+
+## What stays yours
+
+The block is CSS. Sending the message, adding the answer to the page as it
+arrives and copying it are your project's JavaScript. So is sending with Enter,
+which a `<textarea>` does not do:
+
+```js
+const form = document.querySelector('.ms-chat-form');
+
+form.querySelector('textarea').addEventListener('keydown', (event) => {
+  // Shift+Enter starts a new line. isComposing: Enter also picks a word in
+  // Japanese or Chinese input.
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
+});
+```
+
+An answer comes from a model: turn its Markdown into HTML with a library that
+sanitizes it, never by assigning the raw text to `innerHTML`.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-soft` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-compact` `ms-cozy` |
+
+Intent and variant paint the bubble of the questions, and nothing else. The
+default is `ms-soft`.
+
+<Example html={`
+<div class="ms-chat ms-solid ms-info ms-pill">
+  <div class="ms-chat-log" role="log" aria-label="Conversation about delivery" tabindex="0">
+    <div>
+      <article class="ms-chat-user" aria-label="You">
+        <p>Where is order 2291?</p>
+      </article>
+      <article class="ms-chat-reply" aria-label="Assistant">
+        <p>It left Lyon this morning and arrives tomorrow.</p>
+      </article>
+    </div>
+  </div>
+</div>
+`} />
+
+## Accessibility
+
+- **`role="log"` and a label** on the log: new messages are announced without
+  moving the focus. `tabindex="0"` lets the keyboard scroll it.
+- **Say who speaks.** The side and the color are not read out: give each
+  `<article>` an `aria-label`, as in the examples.
+- **An answer that arrives word by word** would be read out in pieces. Put
+  `aria-live="off"` on that `<article>` while it is written, and announce the
+  start and the end in a separate `role="status"`: "Writing…", "Answer ready".
+- Leave the focus in the `<textarea>` after sending.
+- Label the `<textarea>`: a placeholder is not a label.
+
+## Browser support
+
+The `<textarea>` grows with the text where the browser supports
+`field-sizing`. Elsewhere it keeps its height and scrolls.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-message` `ms-bubble` | Not class names | `ms-chat-user` or `ms-chat-reply` |
+| Messages directly in `ms-chat-log` | They appear in reverse order | Wrap them in one `<div>` |
+| `ms-chat ms-outline` | Not a variant of this block | `ms-soft` or `ms-solid` |
+| A script that scrolls to the bottom | The log already follows, and the script drags the reader down | Remove it |
+| `aria-live="assertive"` on the log | It cuts off what is being read | `role="log"` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-chat",
+  "kind": "block",
+  "family": "component",
+  "parts": [
+    "ms-chat-form",
+    "ms-chat-log",
+    "ms-chat-reply",
+    "ms-chat-user"
+  ],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-chat\"><div class=\"ms-chat-log\" role=\"log\" aria-label=\"Conversation\" tabindex=\"0\"><div><article class=\"ms-chat-user\" aria-label=\"You\"><p>Which plan has the audit log?</p></article><article class=\"ms-chat-reply\" aria-label=\"Assistant\"><details><summary>Thought for 4 seconds</summary><p>The question is about plans, so I looked at the pricing page.</p></details><p>The <strong>Team</strong> plan. It keeps ninety days of events.</p></article></div></div><form class=\"ms-chat-form\"><textarea aria-label=\"Message\" placeholder=\"Ask anything\"></textarea><button class=\"ms-btn ms-ghost ms-sm\" type=\"button\">Attach</button><button class=\"ms-btn ms-sm\" type=\"submit\">Send</button></form></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-chat"
+}
+```

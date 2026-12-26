@@ -1,0 +1,133 @@
+---
+id: ms-progress
+title: ms-progress
+sidebar_label: ms-progress
+description: How far a task of known length has got. Built on the native progress element. Accepts intent, size, variant and shape.
+keywords: [progress, ms-progress, progress bar, loading, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-progress`
+
+How far a task of known length has got.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<progress class="ms-progress" value="70" max="100" aria-label="Upload">70%</progress>
+`} />
+
+## The native element, not a stack of divs
+
+`ms-progress` styles `<progress>`. It is not a `<div>` with an inner bar, and
+that is worth insisting on: the native element is already announced as a
+progress bar, already exposes its value to assistive technology, and already
+updates that value when you change the attribute. A pair of nested divs needs
+`role="progressbar"`, `aria-valuenow`, `aria-valuemin` and `aria-valuemax`,
+kept in sync by hand, to arrive at the same place.
+
+The text inside the element is the fallback for browsers that cannot render
+it. Write the value there — it costs nothing and it is never shown otherwise.
+
+## Determinate and indeterminate
+
+The **absence** of a `value` attribute is the indeterminate state. There is no
+`ms-indeterminate` modifier and no State axis on this block: the attribute
+already says it, and a class that duplicated it could contradict it.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <progress class="ms-progress ms-primary" value="30" max="100" aria-label="Determinate">30%</progress>
+  <progress class="ms-progress ms-primary" aria-label="Indeterminate"></progress>
+</div>
+`} />
+
+Use `max` for whatever unit you actually have — bytes, files, steps. There is
+no need to convert to a percentage first.
+
+## Which block for which wait
+
+| The wait | Block |
+| --- | --- |
+| Known length, measurable progress | `ms-progress` |
+| Unknown duration, no measure | `ms-spinner` |
+| Content arriving, shape known | `ms-skeleton` |
+| A finished ratio, not a task | `ms-gauge` |
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-solid` `ms-soft` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+
+Size is the **thickness** of the bar. Width comes from the layout: the block
+fills its container, so put it in one the right size, or use `ms-w-full`.
+
+### Intent and size
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <progress class="ms-progress ms-success ms-xs" value="90" max="100" aria-label="Tests passing">90%</progress>
+  <progress class="ms-progress ms-warning ms-md" value="55" max="100" aria-label="Disk used">55%</progress>
+  <progress class="ms-progress ms-danger ms-lg" value="15" max="100" aria-label="Budget remaining">15%</progress>
+  <progress class="ms-progress ms-gradient ms-md" value="70" max="100" aria-label="Brand">70%</progress>
+</div>
+`} />
+
+### Variant and shape
+
+`ms-soft` lightens the filled portion; there is no outline or ghost here,
+since a progress bar with no fill has nothing left to show.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <progress class="ms-progress ms-info ms-solid" value="60" max="100" aria-label="Solid">60%</progress>
+  <progress class="ms-progress ms-info ms-soft" value="60" max="100" aria-label="Soft">60%</progress>
+  <progress class="ms-progress ms-info ms-sharp ms-lg" value="60" max="100" aria-label="Sharp">60%</progress>
+</div>
+`} />
+
+## Accessibility
+
+- The element needs an accessible name. `aria-label` is the short path; a
+  visible `<label>` associated by `for` is better when there is text next to
+  it anyway.
+- Announce the number in text as well when it matters. Screen readers do read
+  the value of a `<progress>`, but only on demand — a user who is waiting
+  wants to hear it change, and a live region beside the bar is what does that.
+- **Under `prefers-reduced-motion` the indeterminate sweep slows to five
+  seconds, it does not stop.** A frozen indeterminate bar reads as a crashed
+  one, and stopping it would say something false. This is the deliberate
+  difference from `ms-skeleton`, which does stop.
+- Do not use a progress bar for a value that is not progress. A ratio that is
+  simply true — 72% of quota used — is an `ms-gauge`, and a rating is
+  `ms-rating`.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-progressbar` `ms-progress-bar` | Not block names | `ms-progress` |
+| `ms-progress ms-outline` | The Variant axis here is `ms-solid` / `ms-soft` | Keep one of the two |
+| `ms-progress ms-loading` | No State axis — no `value` attribute is the indeterminate state | Drop the `value` |
+| `<div class="ms-progress">` | Loses the role, the value and the announcement | `<progress class="ms-progress">` |
+| `ms-progress-primary` | Composed name — `primary` is an axis word | `ms-progress ms-primary` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-progress",
+  "kind": "block",
+  "family": "element",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<progress class=\"ms-progress\" value=\"70\" max=\"100\" aria-label=\"Upload\">70%</progress>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-progress"
+}
+```

@@ -1,0 +1,149 @@
+---
+id: ms-donut
+title: ms-donut
+sidebar_label: ms-donut
+description: A donut chart drawn from a table. Each row carries --ms-value, its share of the whole. Accepts intent and size.
+keywords: [donut, ms-donut, pie, chart, donut chart, pie chart, share, data, table, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-donut`
+
+The two to six parts of a whole, drawn as a ring from a `<table>`.
+
+Family: **component** — the tag structure is the block: a `<table>` with a
+`<caption>`, a `<tbody>` with one row per share, and a `<tfoot>` for the
+total.
+
+<Example html={`
+<table class="ms-donut">
+  <caption>Traffic by source</caption>
+  <tbody>
+    <tr style="--ms-value: 0.46"><th scope="row">Search</th><td>46%</td></tr>
+    <tr style="--ms-value: 0.28"><th scope="row">Direct</th><td>28%</td></tr>
+    <tr style="--ms-value: 0.16"><th scope="row">Referral</th><td>16%</td></tr>
+    <tr style="--ms-value: 0.1"><th scope="row">Email</th><td>10%</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">Visits</th><td>12,480</td></tr>
+  </tfoot>
+</table>
+`} />
+
+## One number per row
+
+`--ms-value` goes on the `<tr>`, from 0 to 1: the share of the whole that row
+stands for.
+
+```
+--ms-value = value / total
+```
+
+You never write where an arc starts. The block works it out from the rows
+above, so a row can be added, removed or moved without touching the others.
+
+The figure in the cell is free text: a percentage, an amount, a count. It is
+what gets read; the arc is only its picture.
+
+Shares that add up to less than 1 are not stretched to fill the ring. What is
+missing stays pale, which is the right picture for storage used or a quota:
+
+<Example html={`
+<table class="ms-donut ms-info">
+  <caption>Storage</caption>
+  <tbody>
+    <tr style="--ms-value: 0.32"><th scope="row">Photos</th><td>64 GB</td></tr>
+    <tr style="--ms-value: 0.21"><th scope="row">Apps</th><td>42 GB</td></tr>
+    <tr style="--ms-value: 0.09"><th scope="row">Mail</th><td>18 GB</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">of 200 GB</th><td>124 GB</td></tr>
+  </tfoot>
+</table>
+`} />
+
+## Two to six shares
+
+Past six, nobody reads a ring. A seventh row and the ones after it are still
+listed, but not drawn. Group the small ones under "Other", or use
+[`ms-bar`](./ms-bar.mdx), which has no limit.
+
+For a single ratio, use [`ms-gauge`](./ms-gauge.mdx).
+
+Write the largest share first. The shades follow the order of the rows, from
+the one that stands out most to the faintest.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Intent | `ms-primary` `ms-success` `ms-warning` `ms-danger` `ms-info` `ms-gradient` |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+Intent picks the hue, and the shades are derived from it, your own
+`--ms-primary` included. Size scales the ring and the text together. No
+Variant, no Shape.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-4">
+  <table class="ms-donut ms-success ms-sm">
+    <caption>Test runs</caption>
+    <tbody>
+      <tr style="--ms-value: 0.91"><th scope="row">Passed</th><td>182</td></tr>
+      <tr style="--ms-value: 0.09"><th scope="row">Skipped</th><td>18</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Runs</th><td>200</td></tr></tfoot>
+  </table>
+  <table class="ms-donut ms-gradient ms-lg">
+    <caption>Visits by device</caption>
+    <tbody>
+      <tr style="--ms-value: 0.52"><th scope="row">Desktop</th><td>52%</td></tr>
+      <tr style="--ms-value: 0.39"><th scope="row">Mobile</th><td>39%</td></tr>
+      <tr style="--ms-value: 0.09"><th scope="row">Tablet</th><td>9%</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Visits</th><td>8,214</td></tr></tfoot>
+  </table>
+</div>
+`} />
+
+In a narrow container the legend moves under the ring. The block reads the
+width of its container, not the width of the screen.
+
+## Accessibility
+
+- **`<caption>` names the chart.** Without it the table is announced with no
+  subject.
+- `scope="row"` on every label, the total included.
+- **Color is never the only key.** Shares are in the order of the legend,
+  clockwise from the top, a gap separates them, and pointing at an arc
+  highlights its row. The shades keep a 3:1 contrast with the page.
+- The data is a table: with CSS off, or in a screen reader, it reads as one.
+- The highlight adds nothing that is not already printed, so there is nothing
+  to reach with the keyboard.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-pie` `ms-piechart` | Not block names | `ms-donut` |
+| `style="--ms-value: 46"` | The scale is 0 to 1, not 0 to 100 | `--ms-value: 0.46` |
+| `--ms-value` on the `<td>` | On this block the value belongs to the row | Put it on the `<tr>` |
+| The total as a last row of `<tbody>` | It is drawn as one more share | Put it in a `<tfoot>` |
+| More than six rows | The seventh is listed, not drawn | Group the small ones under "Other" |
+| `ms-donut` with no `<caption>` | Announced as an unnamed table | Add one |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-donut",
+  "kind": "block",
+  "family": "component",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<table class=\"ms-donut\"><caption>Traffic by source</caption><tbody><tr style=\"--ms-value: 0.46\"><th scope=\"row\">Search</th><td>46%</td></tr><tr style=\"--ms-value: 0.28\"><th scope=\"row\">Direct</th><td>28%</td></tr><tr style=\"--ms-value: 0.16\"><th scope=\"row\">Referral</th><td>16%</td></tr><tr style=\"--ms-value: 0.1\"><th scope=\"row\">Email</th><td>10%</td></tr></tbody><tfoot><tr><th scope=\"row\">Visits</th><td>12,480</td></tr></tfoot></table>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-donut"
+}
+```

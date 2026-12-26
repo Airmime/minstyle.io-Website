@@ -1,0 +1,138 @@
+---
+id: ms-avatar
+title: ms-avatar
+sidebar_label: ms-avatar
+description: A person, as initials or an image, with an optional status dot. Accepts size, variant and shape.
+keywords: [avatar, ms-avatar, profile picture, initials, presence, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-avatar`
+
+A person, as initials or an image, with an optional status dot.
+
+Family: **element** — the node alone is a complete render, no part required.
+
+<Example html={`
+<span class="ms-avatar" role="img" aria-label="Remi Marion">RM
+  <span class="ms-avatar-status ms-bg-success"></span>
+</span>
+`} />
+
+## Initials or an image
+
+Both work, and neither needs a class of its own: whatever you put inside is
+sized to fill the circle and clipped to it, **except** the status dot, which
+has its own geometry.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-items-center">
+  <span class="ms-avatar" role="img" aria-label="Ines Lambert">IL</span>
+  <span class="ms-avatar">
+    <img alt="Remi Marion" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23788ca0'/%3E%3C/svg%3E">
+  </span>
+</div>
+`} />
+
+Note the difference in labelling. With initials the `<span>` **is** the
+picture, so it takes `role="img"` and an `aria-label` with the full name —
+"RM" read aloud is two letters, not a person. With an `<img>` inside, the
+`alt` already does that job and the wrapper needs neither.
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-avatar-status` | No | The presence dot, in the corner |
+
+The dot has **no colour of its own**. Colour it with a `ms-bg-*` utility,
+which is what replaced V2's `ms-on`, `ms-out` and `ms-off`:
+
+| Presence | Class |
+| --- | --- |
+| Online | `ms-avatar-status ms-bg-success` |
+| Away | `ms-avatar-status ms-bg-warning` |
+| Offline | `ms-avatar-status ms-bg-muted` |
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-items-center">
+  <span class="ms-avatar" role="img" aria-label="Ines Lambert, online">IL
+    <span class="ms-avatar-status ms-bg-success"></span>
+  </span>
+  <span class="ms-avatar" role="img" aria-label="Marc Ollivier, away">MO
+    <span class="ms-avatar-status ms-bg-warning"></span>
+  </span>
+  <span class="ms-avatar" role="img" aria-label="Sacha Nguyen, offline">SN
+    <span class="ms-avatar-status ms-bg-muted"></span>
+  </span>
+</div>
+`} />
+
+That is why the block has **no Intent axis**: presence is not the person's
+status, it belongs to the dot, and the dot takes a utility.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-outline` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+
+`ms-pill` is the default — a circle. `ms-rounded` gives the squircle some
+products prefer for organisations rather than people, and `ms-sharp` a plain
+square.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-items-center">
+  <span class="ms-avatar ms-xs" role="img" aria-label="Extra small">XS</span>
+  <span class="ms-avatar ms-sm" role="img" aria-label="Small">SM</span>
+  <span class="ms-avatar ms-md" role="img" aria-label="Medium">MD</span>
+  <span class="ms-avatar ms-lg ms-rounded" role="img" aria-label="Large, rounded">LG</span>
+  <span class="ms-avatar ms-xl ms-sharp ms-outline" role="img" aria-label="Extra large, sharp, outlined">XL</span>
+</div>
+`} />
+
+`ms-outline` adds a ring — useful for a stack of overlapping avatars, where
+the ring separates one from the next.
+
+## Accessibility
+
+- Initials need a full name in `aria-label`, on a node marked `role="img"`.
+  Two letters read out are not an identification.
+- An `<img>` inside carries its own `alt`. Do not label both the image and the
+  wrapper — the name would be announced twice.
+- **The status dot is silent.** It is an empty span with a background colour:
+  no text, no role, nothing announced. Put the presence in the avatar's label,
+  as in the examples above, or in text beside it.
+- A decorative avatar next to a name that is already written takes
+  `aria-hidden="true"` — repeating the name twice in a row helps nobody.
+- Colour alone cannot carry presence. Green and orange dots are identical to
+  many readers.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-on` `ms-out` `ms-off` | V2 presence classes, removed | `ms-bg-success` / `ms-bg-warning` / `ms-bg-muted` on the dot |
+| `ms-avatar ms-success` | No Intent axis — presence belongs to the dot | `ms-avatar-status ms-bg-success` |
+| `ms-avatar-image` `ms-avatar-initials` | Not parts — content is styled from the block | Nothing to add |
+| `ms-avatar ms-soft` | The Variant axis here is `ms-outline` only | Drop it |
+| `ms-profile-picture` `ms-gravatar` | Not block names | `ms-avatar` |
+| An initials avatar with no label | Announced as two stray letters | `role="img"` and `aria-label` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-avatar",
+  "kind": "block",
+  "family": "element",
+  "parts": ["ms-avatar-status"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<span class=\"ms-avatar\" role=\"img\" aria-label=\"Remi Marion\">RM<span class=\"ms-avatar-status ms-bg-success\"></span></span>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-avatar"
+}
+```

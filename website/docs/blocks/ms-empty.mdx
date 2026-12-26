@@ -1,0 +1,136 @@
+---
+id: ms-empty
+title: ms-empty
+sidebar_label: ms-empty
+description: A placeholder for a list, table or view with nothing in it yet. Accepts size, variant, shape and density.
+keywords: [empty, ms-empty, empty state, placeholder, zero state, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-empty`
+
+A placeholder for a list, table or view with nothing in it yet.
+
+Family: **component** — it imposes a tag structure, so the class alone is not
+enough.
+
+<Example html={`
+<div class="ms-empty" role="status">
+  <h3>No projects</h3>
+  <p>Create your first project to get started.</p>
+  <button class="ms-btn ms-primary" type="button">New project</button>
+</div>
+`} />
+
+## Why it is a block at all
+
+A composition of `ms-card ms-ghost ms-text-center` gets close to the same
+rendering, and this block was initially argued against on exactly that
+ground. What the composition would not have given, and what justifies it
+after the fact, is the **dashed border**: it reads as "frame awaiting
+content" where a solid line reads as "panel". That is a convention everyone
+already knows, and it cannot be assembled from utilities.
+
+The heading, the paragraph and the button are styled positionally, as
+children — there are no parts to name.
+
+## Empty is not loading, and not an error
+
+Three different states, three different blocks:
+
+| The situation | Block |
+| --- | --- |
+| Nothing here yet, and that is normal | `ms-empty` |
+| Content is on its way | `ms-skeleton` |
+| The request failed | `ms-alert ms-danger` |
+
+An empty state that looks like an error teaches people that the product is
+broken on day one. Write it as an invitation, and give it the action that
+resolves it.
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+| Variant | `ms-outline` `ms-ghost` |
+| Shape | `ms-sharp` `ms-rounded` `ms-pill` |
+| Density | `ms-cozy` `ms-compact` |
+
+No Intent axis: an empty view reports no status.
+
+`ms-outline` turns the dashed border **solid** — for an empty state inside a
+panel that is already framed. `ms-ghost` removes the border entirely.
+
+<Example html={`
+<div class="ms-d-flex ms-flex-col ms-gap-3">
+  <div class="ms-empty ms-sm" role="status">
+    <h3>Dashed by default</h3>
+    <p>The frame says "awaiting content".</p>
+  </div>
+  <div class="ms-empty ms-outline ms-sm" role="status">
+    <h3>Outline</h3>
+    <p>Solid border, for a panel that already has a frame around it.</p>
+  </div>
+  <div class="ms-empty ms-ghost ms-sm" role="status">
+    <h3>Ghost</h3>
+    <p>No border at all.</p>
+  </div>
+</div>
+`} />
+
+### With an icon
+
+There is no icon part. Put an `ms-card-icon`-style frame in yourself, or an
+inline SVG marked decorative:
+
+<Example html={`
+<div class="ms-empty ms-compact" role="status">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>
+  </svg>
+  <h3>No invoices</h3>
+  <p>Invoices appear here once your first payment clears.</p>
+</div>
+`} />
+
+## Accessibility
+
+- `role="status"` when the view **becomes** empty as a result of something the
+  user did — clearing a filter, deleting the last item. It announces the
+  change politely.
+- Leave the role off when the view is empty on first load and nothing changed:
+  there is no event to announce, and the heading is read in document order
+  anyway.
+- Give it a real heading that fits the page outline. "No projects" as an
+  `<h3>` is navigable; the same text in a `<div>` is not.
+- The action should be the thing that fills the view. An empty state whose
+  only button is "Learn more" leaves the user where they started.
+- Do not put the empty state **inside** the `<tbody>` of a table it replaces.
+  Swap the table for it, or the row structure fights the layout.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-empty ms-primary` | No Intent axis — an empty view signals nothing | Drop it |
+| `ms-empty-title` `ms-empty-icon` | Not parts — children are styled positionally | A plain heading and an inline SVG |
+| `ms-blank` `ms-placeholder` `ms-no-data` | Not block names | `ms-empty` |
+| `ms-empty ms-solid` | The Variant axis here is `ms-outline` / `ms-ghost` | Keep one |
+| `ms-empty` for a failed request | An error is not an empty state | `ms-alert ms-danger` |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-empty",
+  "kind": "block",
+  "family": "component",
+  "parts": [],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-empty\" role=\"status\"><h3>No projects</h3><p>Create your first project to get started.</p><button class=\"ms-btn ms-primary\" type=\"button\">New project</button></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-empty"
+}
+```

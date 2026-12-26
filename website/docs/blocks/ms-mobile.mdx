@@ -1,0 +1,115 @@
+---
+id: ms-mobile
+title: ms-mobile
+sidebar_label: ms-mobile
+description: Frames a screenshot in a phone case. Accepts size.
+keywords: [mobile, ms-mobile, phone, device, screenshot, mockup, block, minstyle.io]
+---
+
+import Example from '@site/src/components/Example';
+
+# `ms-mobile`
+
+Frames a screenshot in a phone case.
+
+Family: **component** — `ms-mobile-content` is required.
+
+<Example html={`
+<div class="ms-mobile">
+  <div class="ms-mobile-content">
+    <p>A screenshot, on a phone.</p>
+  </div>
+</div>
+`} />
+
+## The case is drawn, the screen is yours
+
+The island at the top and the home bar at the bottom are pseudo-elements —
+there is nothing to write for them. `ms-mobile-content` is the screen, and it
+holds a fixed 9 / 19.5 aspect ratio so a screenshot keeps a phone's
+proportions whatever width you give the block.
+
+Put an image in it, or live markup:
+
+<Example html={`
+<div class="ms-d-flex ms-gap-4 ms-flex-wrap ms-items-start">
+  <div class="ms-mobile ms-sm">
+    <div class="ms-mobile-content">
+      <div class="ms-stat ms-p-3">
+        <p class="ms-stat-value">4,218</p>
+        <p class="ms-stat-label">Steps today</p>
+      </div>
+    </div>
+  </div>
+  <div class="ms-mobile ms-sm">
+    <div class="ms-mobile-content">
+      <img alt="" style="width: 100%; height: 100%; object-fit: cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 19'%3E%3Crect width='9' height='19' fill='%23b4b4b4'/%3E%3C/svg%3E">
+    </div>
+  </div>
+</div>
+`} />
+
+## Parts
+
+| Part | Required | Role |
+| --- | --- | --- |
+| `ms-mobile-content` | **Yes** | The screen |
+
+## Axes
+
+| Axis | Values |
+| --- | --- |
+| Size | `ms-xs` `ms-sm` `ms-md` `ms-lg` `ms-xl` |
+
+Size is the only axis. **No Shape**, and that one is a deliberate call: the
+case's corner radius quotes a real device, it does not dress the block. Making
+it configurable would let you draw a phone with square corners, which is not a
+phone.
+
+No Intent, no Variant — like the other two frames, it frames and signals
+nothing.
+
+<Example html={`
+<div class="ms-d-flex ms-gap-3 ms-items-end">
+  <div class="ms-mobile ms-xs"><div class="ms-mobile-content"><p class="ms-p-2">xs</p></div></div>
+  <div class="ms-mobile ms-sm"><div class="ms-mobile-content"><p class="ms-p-2">sm</p></div></div>
+  <div class="ms-mobile ms-md"><div class="ms-mobile-content"><p class="ms-p-2">md</p></div></div>
+</div>
+`} />
+
+## Accessibility
+
+- The case is decoration. A purely illustrative mock should carry
+  `aria-hidden="true"` on the whole block.
+- A screenshot that carries information needs a real `alt` describing what is
+  on the screen, not "phone".
+- Live markup inside the screen is real content: it is focusable, announced,
+  and in the tab order. On a marketing page that is fine; in a decorative mock
+  it means keyboard users tab through a picture. Choose one.
+- The screen does not scroll. Content taller than the aspect ratio is clipped,
+  so put a screenshot in, not a page.
+
+## Common errors
+
+| Written | Problem | Instead |
+| --- | --- | --- |
+| `ms-phone` `ms-iphone` `ms-device` | Not block names | `ms-mobile` with an `ms-mobile-content` |
+| `ms-mobile ms-rounded` | No Shape axis — the case's radius quotes the device | Drop it |
+| `ms-mobile ms-primary` | No Intent axis on a frame | Drop it |
+| `ms-mobile-screen` `ms-mobile-body` | Not parts | `ms-mobile-content` |
+| `ms-mobile` with no content part | The required part is missing | Add it |
+
+## Manifest entry
+
+```json
+{
+  "name": "ms-mobile",
+  "kind": "block",
+  "family": "component",
+  "parts": ["ms-mobile-content"],
+  "requires": [],
+  "conflicts": [],
+  "example": "<div class=\"ms-mobile\"><div class=\"ms-mobile-content\"><p>A screenshot, on a phone.</p></div></div>",
+  "docUrl": "https://minstyle.io/docs/blocks/ms-mobile"
+}
+```
