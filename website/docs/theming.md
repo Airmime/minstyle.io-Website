@@ -109,8 +109,9 @@ the framework, and the only ones **identical in light and dark**. They paint
 | `--ms-leading` `--ms-leading-tight` | Line height |
 | `--ms-tracking-tight` `--ms-tracking-wide` | Letter spacing |
 
-The font stack is a **system stack**. There is no `@import` from Google Fonts
-and no bundled webfont — adding Inter, or anything else, is one line:
+The font stack names **Geist** and **Geist Mono**, then falls back to the
+system's. Neither is loaded: there is no `@import` from Google Fonts and no
+bundled webfont. Load them yourself to get them, or name another face:
 
 ```css
 :root { --ms-font: "Your Face", ui-sans-serif, system-ui, sans-serif; }
