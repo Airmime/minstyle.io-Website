@@ -13,7 +13,7 @@ import llmsPlugin from './scripts/llms-plugin.mjs';
  * as is from static/ without going through the bundler. This matters:
  * Docusaurus's CSS minifier rewrites `oklch(from …)` into an invalid form, and
  * the framework relies on it to derive a label's color from its own fill. Once
- * bundled, every label on a flat fill lost its color — coral on coral. The file
+ * bundled, every label on a flat fill lost its color. The file
  * is already minified upstream: another pass through the pipeline gains
  * nothing.
  */

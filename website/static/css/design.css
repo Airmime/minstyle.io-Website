@@ -38,11 +38,10 @@
   --mk-5: #dc3860;  /* oklch(0.60 0.20 12) */
   --mk-6: #b52b55;  /* oklch(0.52 0.175 8) */
 
-  /* The V2 coral, identical in both modes. The framework derives the label on a
-     flat fill by itself — above a lightness of 0.65 it flips to black, which
-     gives 6.30:1. White on this coral would give 3.33:1 and fail AA. */
-  --ms-primary: oklch(0.668 0.208 18.8);
-  --ms-primary-hover: oklch(0.72 0.20 18.8);
+  /* The brand coral, identical in both modes. It belongs to the page: the mark,
+     the wash, the eyebrows. Never `--ms-primary`, or the examples would show a
+     color the framework doesn't ship with. */
+  --pg-brand: oklch(0.668 0.208 18.8);
 }
 
 /* ── LIGHT — the default set ───────────────────────────────────────────── */
@@ -55,6 +54,11 @@
   --ms-text-muted:    rgba(20,18,15,.60);
   --ms-border:        rgba(20,18,15,.10);
   --ms-border-strong: rgba(20,18,15,.20);
+
+  /* The framework's own defaults, repeated for the same reason as the rest: the
+     page can be light or dark before `data-ms-theme` is set. */
+  --ms-primary:       var(--ms-n-900);
+  --ms-primary-hover: var(--ms-n-800);
 
   --pg-panel:      linear-gradient(#fff, #fbfaf9);
   --pg-figure:     #fbfaf9;
@@ -100,6 +104,8 @@
     --ms-text-muted:    rgba(255,255,255,.58);
     --ms-border:        rgba(255,255,255,.10);
     --ms-border-strong: rgba(255,255,255,.18);
+    --ms-primary:       oklch(0.922 0 0);
+    --ms-primary-hover: oklch(0.87 0 0);
 
     --pg-panel:      linear-gradient(#0c0c0f, #08080a);
     --pg-figure:     #050506;
@@ -111,7 +117,7 @@
     --pg-quiet:      rgba(255,255,255,.08);
     --pg-quiet-h:    rgba(255,255,255,.14);
     --pg-stack:      rgba(255,255,255,.42);
-    --pg-accent-text: var(--ms-primary);
+    --pg-accent-text: var(--pg-brand);
 
     --w0: oklch(0.95 0.05 40 / .60);
     --w1: oklch(0.84 0.16 30 / .80);
@@ -137,6 +143,8 @@
   --ms-text-muted:    rgba(255,255,255,.58);
   --ms-border:        rgba(255,255,255,.10);
   --ms-border-strong: rgba(255,255,255,.18);
+  --ms-primary:       oklch(0.922 0 0);
+  --ms-primary-hover: oklch(0.87 0 0);
 
   --pg-panel:      linear-gradient(#0c0c0f, #08080a);
   --pg-figure:     #050506;
@@ -148,7 +156,7 @@
   --pg-quiet:      rgba(255,255,255,.08);
   --pg-quiet-h:    rgba(255,255,255,.14);
   --pg-stack:      rgba(255,255,255,.42);
-  --pg-accent-text: var(--ms-primary);
+  --pg-accent-text: var(--pg-brand);
 
   --w0: oklch(0.95 0.05 40 / .60);
   --w1: oklch(0.84 0.16 30 / .80);
@@ -222,7 +230,7 @@ body {
 }
 .category::before {
   content: ""; inline-size: .4rem; block-size: .4rem; flex: none;
-  border-radius: 999px; background: var(--ms-primary);
+  border-radius: 999px; background: var(--pg-brand);
 }
 
 /* ── The wash. An ambient light in the brand hue. The only decoration. ── */
@@ -271,10 +279,10 @@ body {
   display: inline-flex; align-items: center; gap: .5rem;
   padding: .8rem 1.5rem; border-radius: 999px;
   font-size: .9375rem; font-weight: 500; text-decoration: none;
-  background: var(--ms-primary); color: #000;
+  background: var(--ms-primary); color: var(--ms-bg);
   transition: transform .16s ease, background-color .16s ease;
 }
-.pill:hover { background: var(--ms-primary-hover); color: #000; text-decoration: none; transform: translateY(-1px); }
+.pill:hover { background: var(--ms-primary-hover); color: var(--ms-bg); text-decoration: none; transform: translateY(-1px); }
 .pill.quiet {
   background: var(--pg-quiet); color: var(--ms-text);
   box-shadow: inset 0 0 0 1px var(--pg-line);

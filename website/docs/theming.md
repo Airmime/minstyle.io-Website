@@ -7,18 +7,35 @@ keywords: [theming, tokens, custom properties, dark mode, OKLCH, colors, minstyl
 toc_max_heading_level: 2
 ---
 
+import Example from '@site/src/components/Example';
+
 # Theming
 
-Retheming this framework is **one declaration**:
+The default colour is **neutral**: black in light mode, white in dark mode.
+Making it yours is **one declaration**:
 
 ```css
 :root { --ms-primary: oklch(0.62 0.19 250); }
 ```
 
-Everything derived from the brand colour — the hover state, the focus ring,
-the label colour on a filled control, the gradient — follows. Nothing else has
-to be set, and nothing can end up unreadable, because the contrast is computed
-rather than chosen.
+Everything derived from it — the hover state, the links, the label colour on a
+filled control — follows, in both modes. The label is computed from the fill, so
+it stays readable whatever you choose. Links take the colour as it is: if yours
+is too pale for text, set `--ms-link` as well.
+
+The same markup, by default and with three other values:
+
+<Example html={`
+<div class="ms-d-flex ms-flex-wrap ms-gap-4 ms-items-center">
+  <button class="ms-btn" type="button">Default</button>
+  <button class="ms-btn" type="button" style="--ms-primary: oklch(0.55 0.19 265)">Blue</button>
+  <button class="ms-btn" type="button" style="--ms-primary: oklch(0.52 0.13 155)">Green</button>
+  <button class="ms-btn" type="button" style="--ms-primary: oklch(0.8 0.16 85)">Yellow</button>
+</div>
+`} />
+
+`style` is only there to show them side by side: in a project, the value goes on
+`:root`, once.
 
 The rest of this page is what else you can move, and what you should not.
 
@@ -52,7 +69,7 @@ which is how a label's colour is computed from the fill it sits on.
 | `--ms-border` | The ordinary hairline |
 | `--ms-border-strong` | A border that has to be seen |
 | `--ms-border-control` | The border of a form control — held to 3:1 |
-| `--ms-primary` | The brand colour |
+| `--ms-primary` | Your brand colour. Neutral until you set it |
 | `--ms-primary-hover` | Its hover state |
 | `--ms-primary-fg` | Text on a primary fill |
 | `--ms-ring` | The focus outline |
