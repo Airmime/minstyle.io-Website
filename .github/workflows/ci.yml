@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [release/v3]
+    branches: [master, release/v3]
   pull_request:
 
 # Read-only: this workflow only checks. It deploys and publishes nothing.
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: Airmime/minstyle.io
-          ref: release/v3
+          ref: master
           path: minstyle.io
           persist-credentials: false
       - uses: actions/setup-node@v7
