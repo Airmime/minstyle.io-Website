@@ -258,7 +258,6 @@ html[data-theme="dark"] {
 .navbar-sidebar--show { backdrop-filter: none; }
 .navbar-sidebar { background-color: var(--ms-bg); }
 
-.navbar__brand { font-family: var(--ms-font-display); }
 .navbar__title {
   font-weight: 600;
   font-size: 1.0625rem;
@@ -333,7 +332,7 @@ html[data-theme-choice="system"] .navbar [class*="systemToggleIcon"] { display: 
 .menu { font-size: .9375rem; }
 .menu__link--active:not(.menu__link--sublist) { font-weight: 600; }
 .table-of-contents { font-size: .8125rem; }
-.markdown h1 { font-family: var(--ms-font-display); letter-spacing: -.02em; }
+.markdown h1 { letter-spacing: -.02em; }
 .markdown h2 { letter-spacing: -.02em; border-block-start: 1px solid var(--pg-line); padding-block-start: 1.5rem; }
 /* Inline code only: a block already has its frame, and an example must render as
    it does for a user. */
