@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Pricing — Northwind</title>
+  <link rel="stylesheet" href="/css/minstyle.min.css">
+</head>
+<body>
+<header>
+  <nav class="ms-menu" aria-label="Main">
+    <a class="ms-menu-brand" href="landing.html">Northwind</a>
+    <button class="ms-menu-toggle ms-btn ms-ghost" type="button" aria-expanded="false" aria-label="Menu">
+      <span class="ms-icon-menu" aria-hidden="true"></span>
+    </button>
+    <ul class="ms-menu-list">
+      <li><a class="ms-menu-link" href="landing.html">Product</a></li>
+      <li><a class="ms-menu-link ms-active" href="pricing.html" aria-current="page">Pricing</a></li>
+      <li><a class="ms-menu-link" href="login.html">Sign in</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="ms-hero ms-sm">
+    <div class="ms-hero-body ms-text-center">
+      <h1 class="ms-hero-title">One price per team, not per seat</h1>
+      <p class="ms-hero-subtitle">Start for free. Change or cancel at any time.</p>
+    </div>
+  </section>
+
+  <div class="ms-container ms-lg ms-pt-8">
+    <div class="ms-grid">
+    <article class="ms-card ms-col-4">
+      <div class="ms-card-body">
+        <h2 class="ms-card-title">Starter</h2>
+        <p>To try it on a first project.</p>
+        <p class="ms-price">$0<small>/month</small></p>
+        <div class="ms-card-actions">
+          <a class="ms-btn ms-block ms-outline" href="#">Start for free</a>
+        </div>
+      </div>
+      <div class="ms-card-section">
+        <span class="ms-card-section-item">1 project</span>
+        <span class="ms-card-section-item">100 orders a month</span>
+        <span class="ms-card-section-item">Community support</span>
+      </div>
+    </article>
+    <article class="ms-card ms-primary ms-outline ms-col-4">
+      <div class="ms-card-body">
+        <h2 class="ms-card-title">Team <span class="ms-badge ms-xs">Most popular</span></h2>
+        <p>For a shop that sells every day.</p>
+        <p class="ms-price">$29<small>/month</small></p>
+        <div class="ms-card-actions">
+          <a class="ms-btn ms-block" href="#">Try it for 14 days</a>
+        </div>
+      </div>
+      <div class="ms-card-section">
+        <span class="ms-card-section-item">Unlimited projects</span>
+        <span class="ms-card-section-item">10,000 orders a month</span>
+        <span class="ms-card-section-item">Support within a day</span>
+        <span class="ms-card-section-item">Weekly digest</span>
+      </div>
+    </article>
+    <article class="ms-card ms-col-4">
+      <div class="ms-card-body">
+        <h2 class="ms-card-title">Business</h2>
+        <p>For several shops and their teams.</p>
+        <p class="ms-price">$99<small>/month</small></p>
+        <div class="ms-card-actions">
+          <a class="ms-btn ms-block ms-outline" href="#">Try it for 14 days</a>
+        </div>
+      </div>
+      <div class="ms-card-section">
+        <span class="ms-card-section-item">Everything in Team</span>
+        <span class="ms-card-section-item">Unlimited orders</span>
+        <span class="ms-card-section-item">Single sign-on</span>
+        <span class="ms-card-section-item">Support within an hour</span>
+      </div>
+    </article>
+    </div>
+  </div>
+
+  <section class="ms-container ms-sm ms-py-8" aria-labelledby="faq">
+    <h2 class="ms-text-center" id="faq">Questions</h2>
+    <div class="ms-accordion">
+      <details name="faq" open>
+        <summary>What happens at the end of the trial?</summary>
+        <p>You choose a plan, or you go back to Starter. Nothing is charged without your say.</p>
+      </details>
+      <details name="faq">
+        <summary>Can I change plans later?</summary>
+        <p>Yes, at any time. The difference is worked out to the day.</p>
+      </details>
+      <details name="faq">
+        <summary>Do you offer yearly billing?</summary>
+        <p>Yes, with two months free. Ask for it when you subscribe.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="ms-footer">
+  <div class="ms-container ms-lg">
+    <div class="ms-grid ms-gap-6">
+      <div class="ms-footer-brand ms-col-6">
+        <strong>Northwind</strong>
+        <p>Orders, customers and stock in one place.</p>
+      </div>
+      <nav class="ms-col-3" aria-label="Product">
+        <h2 class="ms-footer-title">Product</h2>
+        <ul class="ms-footer-list">
+          <li><a class="ms-footer-link" href="landing.html">Overview</a></li>
+          <li><a class="ms-footer-link" href="pricing.html">Pricing</a></li>
+        </ul>
+      </nav>
+      <nav class="ms-col-3" aria-label="Company">
+        <h2 class="ms-footer-title">Company</h2>
+        <ul class="ms-footer-list">
+          <li><a class="ms-footer-link" href="#">About</a></li>
+          <li><a class="ms-footer-link" href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="ms-footer-bottom">
+      <p>© 2026 Northwind</p>
+      <p><a class="ms-footer-link" href="#">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+  // The one script the framework asks for: the menu reads aria-expanded.
+  const toggle = document.querySelector('.ms-menu-toggle');
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+  });
+</script>
+</body>
+</html>

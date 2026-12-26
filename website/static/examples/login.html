@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="/css/minstyle.min.css">
+</head>
+<body>
+<main class="ms-container ms-xs ms-py-8">
+  <div class="ms-card ms-mt-8">
+    <div class="ms-card-body">
+      <h1 class="ms-card-title">Sign in to Northwind</h1>
+      <p>Welcome back. Enter your details to continue.</p>
+      <form class="ms-mt-4" action="#" method="post">
+        <div class="ms-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="ms-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="forgot" required>
+          <p class="ms-field-hint" id="forgot"><a href="#">Forgot your password?</a></p>
+        </div>
+        <div class="ms-field ms-inline">
+          <input id="remember" name="remember" type="checkbox">
+          <label for="remember">Keep me signed in</label>
+        </div>
+        <button class="ms-btn ms-block ms-mt-5" type="submit">Sign in</button>
+      </form>
+      <div class="ms-divider ms-my-5" role="separator">Or</div>
+      <button class="ms-btn ms-outline ms-block" type="button">Send me a sign-in link</button>
+    </div>
+    <div class="ms-card-actions ms-justify-center">
+      <p class="ms-m-0">No account yet? <a href="#">Create one</a></p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Analytics — Northwind</title>
+  <link rel="stylesheet" href="/css/minstyle.min.css">
+</head>
+<body>
+<div class="ms-shell ms-sm">
+  <aside class="ms-shell-side">
+    <nav class="ms-menu ms-stacked ms-ghost" aria-label="Main">
+      <a class="ms-menu-brand" href="#">Northwind</a>
+      <p class="ms-menu-title">Workspace</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link" href="dashboard.html">Overview</a></li>
+        <li><a class="ms-menu-link ms-active" href="analytics.html" aria-current="page">Analytics</a></li>
+        <li><a class="ms-menu-link" href="assistant.html">Assistant</a></li>
+        <li><a class="ms-menu-link" href="users.html">Members</a></li>
+        <li><a class="ms-menu-link" href="settings.html">Settings</a></li>
+      </ul>
+      <p class="ms-menu-title">Help</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link" href="#guides">Guides</a></li>
+        <li><a class="ms-menu-link" href="#support">Support</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <header class="ms-shell-top ms-bg-surface ms-d-flex ms-items-center ms-justify-between ms-px-6 ms-py-3">
+    <nav class="ms-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a class="ms-breadcrumb-link" href="#">Northwind</a></li>
+        <li><a class="ms-breadcrumb-link" href="#" aria-current="page">Analytics</a></li>
+      </ol>
+    </nav>
+    <div class="ms-dropdown">
+      <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="account">
+        Ines Lambert<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+      </button>
+      <ul class="ms-dropdown-menu" popover id="account">
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="ms-shell-main">
+    <div class="ms-d-flex ms-flex-wrap ms-items-center ms-justify-between ms-gap-3 ms-mb-6">
+      <div>
+        <h1 class="ms-m-0">Analytics</h1>
+        <p class="ms-text-muted ms-m-0">December so far, from November 30 to December 20</p>
+      </div>
+      <button class="ms-btn" type="button" command="show-modal" commandfor="ask">Ask about these figures</button>
+    </div>
+
+    <div class="ms-grid ms-mb-4">
+      <section class="ms-card ms-col-8">
+        <div class="ms-card-body">
+          <table class="ms-line ms-info ms-my-0">
+            <caption>Visits by week</caption>
+            <tbody>
+              <tr style="--ms-from: 0.52; --ms-to: 0.52"><th scope="row">Nov 9</th><td>2,080</td></tr>
+              <tr style="--ms-from: 0.52; --ms-to: 0.58"><th scope="row">Nov 16</th><td>2,320</td></tr>
+              <tr style="--ms-from: 0.58; --ms-to: 0.86"><th scope="row">Nov 23</th><td>3,440</td></tr>
+              <tr style="--ms-from: 0.86; --ms-to: 0.71"><th scope="row">Nov 30</th><td>2,840</td></tr>
+              <tr style="--ms-from: 0.71; --ms-to: 0.78"><th scope="row">Dec 7</th><td>3,120</td></tr>
+              <tr style="--ms-from: 0.78; --ms-to: 0.94"><th scope="row">Dec 14</th><td>3,760</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="ms-card ms-col-4">
+        <div class="ms-card-body">
+          <table class="ms-donut ms-info ms-my-0">
+            <caption>Traffic by source</caption>
+            <tbody>
+              <tr style="--ms-value: 0.46"><th scope="row">Search</th><td>46%</td></tr>
+              <tr style="--ms-value: 0.28"><th scope="row">Direct</th><td>28%</td></tr>
+              <tr style="--ms-value: 0.16"><th scope="row">Referral</th><td>16%</td></tr>
+              <tr style="--ms-value: 0.1"><th scope="row">Email</th><td>10%</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Visits</th><td>9,720</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="ms-grid">
+      <section class="ms-card ms-col-8">
+        <div class="ms-card-body">
+          <table class="ms-bar ms-info ms-my-0">
+            <caption>Most visited pages</caption>
+            <tbody>
+              <tr><th scope="row">Home</th><td style="--ms-value: 1">3,180</td></tr>
+              <tr><th scope="row">Lamps</th><td style="--ms-value: 0.67">2,140</td></tr>
+              <tr><th scope="row">Shelves</th><td style="--ms-value: 0.41">1,310</td></tr>
+              <tr><th scope="row">Delivery</th><td style="--ms-value: 0.23">720</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="ms-card ms-col-4" aria-labelledby="goal">
+        <div class="ms-card-body ms-text-center">
+          <h2 class="ms-card-title" id="goal">Monthly goal</h2>
+          <div class="ms-gauge ms-info ms-lg ms-mx-auto" style="--ms-value: 0.81" role="img" aria-label="81% of the goal">81%</div>
+          <p class="ms-text-muted ms-mb-0">9,720 of 12,000 visits</p>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="ms-dialog ms-pin-end" id="ask" aria-labelledby="ask-title">
+      <h2 class="ms-dialog-title" id="ask-title">Ask about these figures</h2>
+      <form class="ms-pos-absolute ms-pin-top ms-pin-end ms-p-4" method="dialog">
+        <button class="ms-btn ms-ghost ms-sm">Close</button>
+      </form>
+      <div class="ms-dialog-body">
+        <div class="ms-chat" style="block-size: 100%">
+          <div class="ms-chat-log" role="log" aria-label="Conversation" tabindex="0">
+            <div>
+              <article class="ms-chat-user" aria-label="You">
+                <p>Why the peak in the week of November 23?</p>
+              </article>
+              <article class="ms-chat-reply" aria-label="Assistant">
+                <details>
+                  <summary>Compared 6 weeks</summary>
+                  <p>Visits by source and by page, week by week.</p>
+                </details>
+                <p>It is the week of the <strong>Black Friday</strong> sale. Visits from email went from 180 to 960, and most of them landed on Lamps.</p>
+              </article>
+            </div>
+          </div>
+          <form class="ms-chat-form" action="#" method="post">
+            <textarea name="message" aria-label="Message" placeholder="Ask about your traffic"></textarea>
+            <button class="ms-btn ms-sm" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+  </main>
+</div>
+</body>
+</html>

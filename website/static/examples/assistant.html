@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Assistant</title>
+  <link rel="stylesheet" href="/css/minstyle.min.css">
+</head>
+<body class="ms-d-flex ms-flex-col" style="block-size: 100dvh">
+<header class="ms-d-flex ms-items-center ms-justify-between ms-gap-3 ms-px-4 ms-py-2">
+  <div class="ms-dropdown">
+    <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="history">
+      November refunds<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+    </button>
+    <ul class="ms-dropdown-menu" popover id="history">
+      <li><a href="#" aria-current="page">November refunds</a></li>
+      <li><a href="#">Late deliveries</a></li>
+      <li><a href="#">Price list for 2027</a></li>
+    </ul>
+  </div>
+  <a class="ms-btn ms-outline ms-sm" href="#">New chat</a>
+</header>
+
+<main class="ms-container ms-sm ms-flex-grow-1 ms-pb-4" style="min-block-size: 0">
+  <h1 class="ms-sr-only">Assistant</h1>
+  <div class="ms-chat" style="block-size: 100%">
+    <div class="ms-chat-log" role="log" aria-label="Conversation" tabindex="0">
+      <div>
+        <article class="ms-chat-user" aria-label="You">
+          <p>Why did refunds go up in November?</p>
+        </article>
+        <article class="ms-chat-reply" aria-label="Assistant">
+          <details>
+            <summary>Read 214 refunds in 6 seconds</summary>
+            <p>Grouped by product, then by the reason given by the customer.</p>
+          </details>
+          <p>One product explains most of it: the <strong>Alder desk lamp</strong>, sent back 61 times.</p>
+          <table class="ms-table ms-sm">
+            <caption class="ms-sr-only">Refunds by product, October and November</caption>
+            <thead>
+              <tr><th scope="col">Product</th><th scope="col" class="ms-text-end">October</th><th scope="col" class="ms-text-end">November</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Alder desk lamp</td><td class="ms-text-end">4</td><td class="ms-text-end">61</td></tr>
+              <tr><td>Birch shelf</td><td class="ms-text-end">12</td><td class="ms-text-end">14</td></tr>
+              <tr><td>Everything else</td><td class="ms-text-end">131</td><td class="ms-text-end">139</td></tr>
+            </tbody>
+          </table>
+          <p>In 48 cases the reason is the same: the plug does not fit. The batch received on November 3 has a British plug.</p>
+          <div class="ms-d-flex ms-flex-wrap ms-gap-2">
+            <a class="ms-badge ms-soft" href="#">Refunds, November</a>
+            <a class="ms-badge ms-soft" href="#">Batch 1103</a>
+          </div>
+          <div class="ms-d-flex ms-gap-1 ms-mt-3">
+            <button class="ms-btn ms-ghost ms-sm" type="button">Copy</button>
+            <button class="ms-btn ms-ghost ms-sm" type="button">Retry</button>
+          </div>
+        </article>
+        <article class="ms-chat-user" aria-label="You">
+          <p>Take the lamp off the shop until we have the right plug.</p>
+        </article>
+        <article class="ms-chat-reply" aria-label="Assistant">
+          <p>I can hide it now. The 7 orders already paid stay open.</p>
+          <div class="ms-alert ms-warning">
+            <p><strong>Hide the Alder desk lamp?</strong> Customers will no longer find it.</p>
+            <div class="ms-d-flex ms-gap-2 ms-mt-3">
+              <button class="ms-btn ms-sm" type="button">Hide it</button>
+              <button class="ms-btn ms-outline ms-sm" type="button">Cancel</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="ms-d-flex ms-flex-wrap ms-gap-2" role="group" aria-label="Suggestions">
+      <button class="ms-btn ms-outline ms-sm ms-pill" type="button">Write to the 7 customers</button>
+      <button class="ms-btn ms-outline ms-sm ms-pill" type="button">Contact the supplier</button>
+    </div>
+    <form class="ms-chat-form" action="#" method="post">
+      <textarea name="message" aria-label="Message" placeholder="Ask about your shop"></textarea>
+      <button class="ms-btn ms-ghost ms-sm" type="button">Attach</button>
+      <button class="ms-btn ms-sm" type="submit">Send</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

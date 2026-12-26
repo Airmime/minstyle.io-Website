@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="minstyle.io">
+  <title>minstyle.io</title>
+  <!-- Three plates on one ramp through the brand coral: apricot on top
+       (oklch .85 .12 45), the brand itself in the middle (#FA4D60 sits
+       between .72/.665), deep rose underneath. Lightness carries the depth,
+       hue barely moves, so the stack stays one colour seen in three lights.
+
+       Geometry: one plate, drawn three times 12.5 apart, each of the lower
+       two masked by the plate above dilated by the gap — a 14.6 stroke on an
+       8 shape leaves exactly 3.3 all round. The gap is therefore a constant
+       by construction, not a number that only holds on the straight edges:
+       translating a rounded shape downward preserves the distance along the
+       arms but opens it at the corners, which is the trap here. Every corner
+       is the same radius for the same reason — one stroke width throughout,
+       and a round join is an arc of radius stroke/2 about the vertex. -->
+  <defs>
+    <linearGradient id="mkTop" x1="9" y1="8.5" x2="55" y2="30.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb48b"/>
+      <stop offset="1" stop-color="#ff8475"/>
+    </linearGradient>
+    <linearGradient id="mkMid" x1="9" y1="32" x2="55" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6569"/>
+      <stop offset="1" stop-color="#f94a69"/>
+    </linearGradient>
+    <linearGradient id="mkBot" x1="9" y1="44.5" x2="55" y2="55.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dc3860"/>
+      <stop offset="1" stop-color="#b52b55"/>
+    </linearGradient>
+    <mask id="mkM2" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M32 8.5 55 19.5 32 30.5 9 19.5Z" fill="#000" stroke="#000" stroke-width="14.6" stroke-linejoin="round"/>
+    </mask>
+    <mask id="mkM3" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M32 21 55 32 32 43 9 32Z" fill="#000" stroke="#000" stroke-width="14.6" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path d="M32 33.5 55 44.5 32 55.5 9 44.5Z" mask="url(#mkM3)" fill="url(#mkBot)" stroke="url(#mkBot)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M32 21 55 32 32 43 9 32Z" mask="url(#mkM2)" fill="url(#mkMid)" stroke="url(#mkMid)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M32 8.5 55 19.5 32 30.5 9 19.5Z" fill="url(#mkTop)" stroke="url(#mkTop)" stroke-width="8" stroke-linejoin="round"/>
+</svg>
