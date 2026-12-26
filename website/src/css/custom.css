@@ -21,14 +21,13 @@
 /* ── 1. Tokens ─────────────────────────────────────────────────────────── */
 :root {
   --ifm-color-primary: var(--ms-primary);
-  /* Infima does not derive its variants: they are set here in OKLCH, with
-     lightness alone carrying the scale, hue and chroma nearly unchanged. */
-  --ifm-color-primary-light:   oklch(0.72 0.208 18.8);
-  --ifm-color-primary-lighter: oklch(0.75 0.200 18.8);
-  --ifm-color-primary-lightest:oklch(0.82 0.150 18.8);
-  --ifm-color-primary-dark:    oklch(0.61 0.208 18.8);
-  --ifm-color-primary-darker:  oklch(0.57 0.205 18.8);
-  --ifm-color-primary-darkest: oklch(0.50 0.190 18.8);
+  /* Infima does not derive its variants. */
+  --ifm-color-primary-light:    var(--ms-primary-hover);
+  --ifm-color-primary-lighter:  var(--ms-primary-hover);
+  --ifm-color-primary-lightest: var(--ms-primary-hover);
+  --ifm-color-primary-dark:     var(--ms-primary);
+  --ifm-color-primary-darker:   var(--ms-primary);
+  --ifm-color-primary-darkest:  var(--ms-primary);
 
   --ifm-background-color: var(--ms-bg);
   --ifm-background-surface-color: var(--ms-surface);
@@ -38,11 +37,8 @@
   --ifm-font-family-monospace: var(--ms-font-mono);
   --ifm-heading-font-family: var(--ms-font);
 
-  /* The coral fails AA for small text on a light background: links take the
-     same hue lowered to L 0.53, like the eyebrows. `--ms-link` is what ms.base
-     paints every link with, over Infima's own color. */
-  --ifm-link-color: var(--pg-accent-text);
-  --ms-link: var(--ifm-link-color);
+  /* Like the framework's: the primary color, told apart by the underline. */
+  --ifm-link-color: var(--ms-primary);
   --ifm-link-hover-color: var(--ms-primary);
 
   --ifm-toc-border-color: var(--pg-line);
@@ -68,12 +64,6 @@
   --ifm-menu-color-background-hover: var(--pg-quiet);
 
   --docusaurus-highlighted-code-line-bg: var(--pg-quiet-h);
-}
-
-/* In dark mode the coral passes AA as is: links go back to the full hue. */
-html[data-theme="dark"] {
-  --ifm-link-color: var(--ms-primary);
-  --ifm-link-hover-color: var(--ms-primary-hover);
 }
 
 /* ── 2. Give the theme its chrome back ─────────────────────────────────── */

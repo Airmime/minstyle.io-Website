@@ -100,7 +100,7 @@ attribute — and there, add `aria-disabled="true"` as well.
 - `ms-loading` shows a spinner but says nothing. Pair it with `aria-busy="true"`,
   and keep the label in place rather than swapping it out — a label that
   disappears mid-action loses the accessible name.
-- Focus is drawn by the framework from `--ms-primary` and is measured in CI
+- Focus is drawn by the framework from `--ms-ring` and is measured in CI
   against the button's own background, in both modes. Do not remove the outline.
 - Contrast on a filled button is **derived, not chosen**: the label colour is
   computed from the fill in OKLCH, so retheming cannot produce an unreadable

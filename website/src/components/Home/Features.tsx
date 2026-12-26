@@ -178,8 +178,9 @@ export default function Features(): ReactNode {
               fontSize: '.875rem',
               marginBlock: '1rem 0',
             }}>
-            The brand coral takes a black label at 6.30:1. White on it would be
-            3.33:1 — nobody had to notice that.
+            Primary is neutral until you set it. Give it the coral of our logo
+            and its label turns black, at 6.30:1. White would be 3.33:1 —
+            nobody had to notice that.
           </p>
           <div className="ms-code ms-sm ms-mt-4">
             <pre className="ms-code-content">
