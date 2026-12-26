@@ -353,6 +353,7 @@ const config: Config = {
         src: 'img/favicon.svg',
       },
       items: [
+        {type: 'search', position: 'right'},
         {
           type: 'docSidebar',
           sidebarId: 'docs',
