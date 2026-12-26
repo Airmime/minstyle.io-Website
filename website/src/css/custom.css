@@ -428,6 +428,16 @@ html[data-theme-choice="system"] .navbar [class*="systemToggleIcon"] { display: 
 .doc-archived:last-child { border-radius: var(--ms-radius); }
 .doc-archived iframe { display: block; max-inline-size: none; border: 0; transform-origin: 0 0; }
 
+/* The page examples: a whole screen, in a frame that scrolls. Its code runs to
+   two hundred lines, so it scrolls too. */
+.doc-page {
+  overflow: hidden;
+  border: 1px solid var(--pg-line);
+  border-radius: var(--ms-radius) var(--ms-radius) 0 0;
+}
+.doc-page iframe { display: block; max-inline-size: none; border: 0; transform-origin: 0 0; }
+.doc-page + div[class*="codeBlockContainer"] pre { max-block-size: 24rem; }
+
 /* A class name broken at the end of a line — "ms-⏎bg-warning" — reads as two
    names, and the docs line up dozens of them per family. They stay whole: they
    are identifiers, not prose. Wrapping is only forbidden for inline code, never

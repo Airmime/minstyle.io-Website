@@ -12,7 +12,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Getting started',
       collapsed: false,
-      items: ['intro', 'install'],
+      items: ['intro', 'install', 'examples'],
     },
     {
       type: 'category',

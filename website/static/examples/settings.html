@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Settings — Northwind</title>
+  <link rel="stylesheet" href="/css/minstyle.min.css">
+</head>
+<body>
+<div class="ms-shell ms-sm">
+  <aside class="ms-shell-side">
+    <nav class="ms-menu ms-stacked ms-ghost" aria-label="Main">
+      <a class="ms-menu-brand" href="#">Northwind</a>
+      <p class="ms-menu-title">Workspace</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link" href="dashboard.html">Overview</a></li>
+        <li><a class="ms-menu-link" href="users.html">Members</a></li>
+        <li><a class="ms-menu-link ms-active" href="settings.html" aria-current="page">Settings</a></li>
+      </ul>
+      <p class="ms-menu-title">Help</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link" href="#guides">Guides</a></li>
+        <li><a class="ms-menu-link" href="#support">Support</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <header class="ms-shell-top ms-bg-surface ms-d-flex ms-items-center ms-justify-between ms-px-6 ms-py-3">
+    <nav class="ms-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a class="ms-breadcrumb-link" href="#">Northwind</a></li>
+        <li><a class="ms-breadcrumb-link" href="#" aria-current="page">Settings</a></li>
+      </ol>
+    </nav>
+    <div class="ms-dropdown">
+      <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="account">
+        Ines Lambert<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+      </button>
+      <ul class="ms-dropdown-menu" popover id="account">
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="ms-shell-main">
+    <h1 class="ms-mt-0">Settings</h1>
+    <nav class="ms-tab ms-mb-6" aria-label="Settings">
+      <a class="ms-tab-link ms-active" href="#" aria-current="page">Profile</a>
+      <a class="ms-tab-link" href="#billing">Billing</a>
+      <a class="ms-tab-link" href="#security">Security</a>
+    </nav>
+
+    <form class="ms-card ms-mb-6">
+      <div class="ms-card-body">
+        <h2 class="ms-card-title">Profile</h2>
+        <p>What the other members of the workspace see.</p>
+        <div class="ms-grid ms-mt-4">
+          <div class="ms-field ms-col-6">
+            <label for="first">First name</label>
+            <input id="first" name="first" autocomplete="given-name" value="Ines">
+          </div>
+          <div class="ms-field ms-col-6">
+            <label for="last">Last name</label>
+            <input id="last" name="last" autocomplete="family-name" value="Lambert">
+          </div>
+        </div>
+        <div class="ms-field">
+          <label for="handle">Username</label>
+          <input id="handle" name="handle" value="ines lambert" aria-invalid="true" aria-describedby="handle-hint">
+          <p class="ms-field-hint" id="handle-hint">Spaces are not allowed. Try “ines-lambert”.</p>
+        </div>
+        <div class="ms-field">
+          <label for="bio">About you</label>
+          <textarea id="bio" name="bio" rows="3" aria-describedby="bio-hint">Staff engineer. Works on the validator.</textarea>
+          <p class="ms-field-hint" id="bio-hint">160 characters at most.</p>
+        </div>
+      </div>
+      <div class="ms-card-actions ms-justify-end">
+        <button class="ms-btn ms-outline" type="reset">Cancel</button>
+        <button class="ms-btn" type="submit">Save</button>
+      </div>
+    </form>
+
+    <section class="ms-mb-6" aria-labelledby="notifications">
+      <h2 id="notifications">Notifications</h2>
+      <ul class="ms-list">
+        <li>
+          <p class="ms-list-title" id="n-orders">Orders</p>
+          <p class="ms-list-meta">An email each time an order comes in.</p>
+          <div class="ms-list-actions"><input class="ms-switch" type="checkbox" checked aria-labelledby="n-orders"></div>
+        </li>
+        <li>
+          <p class="ms-list-title" id="n-digest">Weekly digest</p>
+          <p class="ms-list-meta">The figures of the week, on Monday morning.</p>
+          <div class="ms-list-actions"><input class="ms-switch" type="checkbox" checked aria-labelledby="n-digest"></div>
+        </li>
+        <li>
+          <p class="ms-list-title" id="n-news">Product news</p>
+          <p class="ms-list-meta">New features, once a month.</p>
+          <div class="ms-list-actions"><input class="ms-switch" type="checkbox" aria-labelledby="n-news"></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="ms-card" aria-labelledby="danger">
+      <div class="ms-card-body">
+        <h2 class="ms-card-title" id="danger">Delete the workspace</h2>
+        <p>Its orders, members and settings are erased. This can't be undone.</p>
+      </div>
+      <div class="ms-card-actions ms-justify-end">
+        <button class="ms-btn ms-danger" type="button" command="show-modal" commandfor="delete">Delete the workspace</button>
+      </div>
+    </section>
+
+    <dialog class="ms-dialog" id="delete" aria-labelledby="delete-title">
+      <h2 class="ms-dialog-title" id="delete-title">Delete Northwind?</h2>
+      <div class="ms-dialog-body">
+        <p>5 members lose their access right away.</p>
+      </div>
+      <form class="ms-dialog-actions" method="dialog">
+        <button class="ms-btn ms-outline" value="cancel">Cancel</button>
+        <button class="ms-btn ms-danger" value="delete">Delete</button>
+      </form>
+    </dialog>
+  </main>
+</div>
+</body>
+</html>

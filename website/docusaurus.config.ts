@@ -1,3 +1,4 @@
+import {join} from 'node:path';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {themes as prismThemes, type PrismTheme} from 'prism-react-renderer';
@@ -185,6 +186,25 @@ const config: Config = {
   plugins: [
     llmsPlugin,
 
+    // The Examples page shows the source of the files it previews: importing
+    // one of them gives its text.
+    function examplesAsText(context: {siteDir: string}) {
+      return {
+        name: 'minstyle-examples-as-text',
+        configureWebpack: () => ({
+          module: {
+            rules: [
+              {
+                test: /\.html$/,
+                include: join(context.siteDir, 'static', 'examples'),
+                type: 'asset/source',
+              },
+            ],
+          },
+        }),
+      };
+    },
+
     // Docusaurus runs CSS through postcss-preset-env, which "polyfills" modern
     // CSS for old browsers. Four of those transforms are harmful here, and the
     // first two are destructive:
@@ -360,6 +380,7 @@ const config: Config = {
           position: 'right',
           label: 'Doc',
         },
+        {to: '/docs/examples', label: 'Examples', position: 'right'},
         {
           href: 'https://github.com/Airmime/minstyle.io',
           label: 'GitHub',

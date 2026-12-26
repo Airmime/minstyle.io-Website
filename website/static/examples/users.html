@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Members — Northwind</title>
+  <link rel="stylesheet" href="/css/minstyle.min.css">
+</head>
+<body>
+<div class="ms-shell ms-sm">
+  <aside class="ms-shell-side">
+    <nav class="ms-menu ms-stacked ms-ghost" aria-label="Main">
+      <a class="ms-menu-brand" href="#">Northwind</a>
+      <p class="ms-menu-title">Workspace</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link" href="dashboard.html">Overview</a></li>
+        <li><a class="ms-menu-link ms-active" href="users.html" aria-current="page">Members</a></li>
+        <li><a class="ms-menu-link" href="settings.html">Settings</a></li>
+      </ul>
+      <p class="ms-menu-title">Help</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link" href="#guides">Guides</a></li>
+        <li><a class="ms-menu-link" href="#support">Support</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <header class="ms-shell-top ms-bg-surface ms-d-flex ms-items-center ms-justify-between ms-px-6 ms-py-3">
+    <nav class="ms-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a class="ms-breadcrumb-link" href="#">Northwind</a></li>
+        <li><a class="ms-breadcrumb-link" href="#" aria-current="page">Members</a></li>
+      </ol>
+    </nav>
+    <div class="ms-dropdown">
+      <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="account">
+        Ines Lambert<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+      </button>
+      <ul class="ms-dropdown-menu" popover id="account">
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="ms-shell-main">
+    <div class="ms-d-flex ms-flex-wrap ms-items-center ms-justify-between ms-gap-3 ms-mb-6">
+      <div>
+        <h1 class="ms-m-0">Members</h1>
+        <p class="ms-text-muted ms-m-0">5 people have access to this workspace.</p>
+      </div>
+      <button class="ms-btn" type="button" command="show-modal" commandfor="invite">Invite a member</button>
+    </div>
+
+    <form class="ms-grid ms-mb-4" role="search">
+      <div class="ms-field ms-col-8">
+        <label for="search">Search</label>
+        <div class="ms-field-group">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></svg>
+          <input id="search" name="q" type="search" placeholder="Name or email">
+        </div>
+      </div>
+      <div class="ms-field ms-col-4">
+        <label for="role">Role</label>
+        <select id="role" name="role">
+          <option>All roles</option>
+          <option>Owner</option>
+          <option>Admin</option>
+          <option>Editor</option>
+          <option>Viewer</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="ms-card">
+      <div class="ms-pos-relative" style="overflow-x: auto" tabindex="0" role="region" aria-label="Members">
+        <table class="ms-table ms-my-0">
+          <caption class="ms-sr-only">Members of the workspace</caption>
+          <thead>
+            <tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col"><span class="ms-sr-only">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="ms-d-flex ms-items-center ms-gap-3">
+                  <span class="ms-avatar ms-sm" aria-hidden="true">OM</span>
+                  <div>Olivia Martin<br><small class="ms-text-muted">olivia@example.com</small></div>
+                </div>
+              </td>
+              <td>Owner</td>
+              <td><span class="ms-badge ms-sm ms-soft ms-success">Active</span></td>
+              <td class="ms-text-end">
+                <div class="ms-dropdown">
+                  <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="olivia" aria-label="Actions for Olivia Martin">
+                    Actions<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+                  </button>
+                  <ul class="ms-dropdown-menu ms-text-start" popover id="olivia">
+                    <li><a href="#">Change role</a></li>
+                    <li><a href="#">Remove</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="ms-d-flex ms-items-center ms-gap-3">
+                  <span class="ms-avatar ms-sm" aria-hidden="true">MO</span>
+                  <div>Marc Ollivier<br><small class="ms-text-muted">marc@example.com</small></div>
+                </div>
+              </td>
+              <td>Admin</td>
+              <td><span class="ms-badge ms-sm ms-soft ms-success">Active</span></td>
+              <td class="ms-text-end">
+                <div class="ms-dropdown">
+                  <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="marc" aria-label="Actions for Marc Ollivier">
+                    Actions<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+                  </button>
+                  <ul class="ms-dropdown-menu ms-text-start" popover id="marc">
+                    <li><a href="#">Change role</a></li>
+                    <li><a href="#">Remove</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="ms-d-flex ms-items-center ms-gap-3">
+                  <span class="ms-avatar ms-sm" aria-hidden="true">SR</span>
+                  <div>Sofia Rossi<br><small class="ms-text-muted">sofia@example.com</small></div>
+                </div>
+              </td>
+              <td>Editor</td>
+              <td><span class="ms-badge ms-sm ms-soft ms-success">Active</span></td>
+              <td class="ms-text-end">
+                <div class="ms-dropdown">
+                  <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="sofia" aria-label="Actions for Sofia Rossi">
+                    Actions<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+                  </button>
+                  <ul class="ms-dropdown-menu ms-text-start" popover id="sofia">
+                    <li><a href="#">Change role</a></li>
+                    <li><a href="#">Remove</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="ms-d-flex ms-items-center ms-gap-3">
+                  <span class="ms-avatar ms-sm" aria-hidden="true">JW</span>
+                  <div>Jonas Weber<br><small class="ms-text-muted">jonas@example.com</small></div>
+                </div>
+              </td>
+              <td>Editor</td>
+              <td><span class="ms-badge ms-sm ms-soft ms-warning">Invited</span></td>
+              <td class="ms-text-end">
+                <div class="ms-dropdown">
+                  <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="jonas" aria-label="Actions for Jonas Weber">
+                    Actions<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+                  </button>
+                  <ul class="ms-dropdown-menu ms-text-start" popover id="jonas">
+                    <li><a href="#">Change role</a></li>
+                    <li><a href="#">Remove</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="ms-d-flex ms-items-center ms-gap-3">
+                  <span class="ms-avatar ms-sm" aria-hidden="true">AD</span>
+                  <div>Amara Diallo<br><small class="ms-text-muted">amara@example.com</small></div>
+                </div>
+              </td>
+              <td>Viewer</td>
+              <td><span class="ms-badge ms-sm ms-soft ms-danger">Suspended</span></td>
+              <td class="ms-text-end">
+                <div class="ms-dropdown">
+                  <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="amara" aria-label="Actions for Amara Diallo">
+                    Actions<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+                  </button>
+                  <ul class="ms-dropdown-menu ms-text-start" popover id="amara">
+                    <li><a href="#">Change role</a></li>
+                    <li><a href="#">Remove</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <nav class="ms-pagination ms-mt-4" aria-label="Pagination">
+      <ul>
+        <li><a class="ms-pagination-link ms-active" href="?p=1" aria-current="page">1</a></li>
+        <li><a class="ms-pagination-link" href="?p=2">2</a></li>
+        <li><a class="ms-pagination-link" href="?p=3">3</a></li>
+        <li><a class="ms-pagination-link" href="?p=2" rel="next">Next</a></li>
+      </ul>
+    </nav>
+
+    <dialog class="ms-dialog" id="invite" aria-labelledby="invite-title">
+      <h2 class="ms-dialog-title" id="invite-title">Invite a member</h2>
+      <div class="ms-dialog-body">
+        <p>They get an email with a link to join.</p>
+        <form id="invite-form" method="dialog">
+          <div class="ms-field">
+            <label for="invite-email">Email</label>
+            <input id="invite-email" type="email" placeholder="name@example.com" required>
+          </div>
+          <div class="ms-field">
+            <label for="invite-role">Role</label>
+            <select id="invite-role">
+              <option>Viewer</option>
+              <option>Editor</option>
+              <option>Admin</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="ms-dialog-actions">
+        <button class="ms-btn ms-outline" type="submit" form="invite-form" formnovalidate>Cancel</button>
+        <button class="ms-btn" type="submit" form="invite-form">Send the invitation</button>
+      </div>
+    </dialog>
+  </main>
+</div>
+</body>
+</html>

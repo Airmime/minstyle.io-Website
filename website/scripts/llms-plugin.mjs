@@ -20,7 +20,7 @@ import {join} from 'node:path';
  */
 
 const ORDER = [
-  'intro', 'install', 'grammar', 'axes',
+  'intro', 'install', 'examples', 'grammar', 'axes',
   'blocks/index', 'utilities', 'base', 'theming',
   'agent-context', 'cli', 'migration',
 ];
@@ -37,12 +37,15 @@ const frontMatter = (source) => {
 
 /* An `import` line and a `<Example html={`…`} />` block are build machinery,
    not content. The HTML inside the example is kept — it is the markup the
-   reader came for — and the wrapper around it goes. */
-const plain = (body) =>
+   reader came for — and the wrapper around it goes. A `<PageExample name="…" />`
+   gives way to the file it shows. */
+const plain = (body, examples) =>
   body
     .replace(/^import\s+.+\n/gm, '')
     .replace(/<Example\s+html=\{`([\s\S]*?)`\}\s*\/>/g, (_, html) =>
       `\`\`\`html\n${html.trim()}\n\`\`\``)
+    .replace(/<PageExample\s+name="([\w-]+)"\s*\/>/g, (_, name) =>
+      `\`\`\`html\n${readFileSync(join(examples, `${name}.html`), 'utf8').trim()}\n\`\`\``)
     .replace(/\\\{#([a-z0-9-]+)\}/g, '')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
@@ -84,14 +87,16 @@ export default function llmsPlugin(context) {
           url: `${siteConfig.url}/docs/${slug}`,
           title: meta.title ?? id,
           description: meta.description ?? '',
-          body: plain(body),
+          body: plain(body, join(siteDir, 'static', 'examples')),
         });
       }
 
+      const count = (kind) => manifest.filter((e) => e.kind === kind).length;
       const header =
         `# ${siteConfig.title}\n\n` +
-        `> ${siteConfig.tagline}. A finite class vocabulary of 336 names — ` +
-        `38 blocks, 58 parts, 26 modifiers, 214 utilities — with a validator ` +
+        `> ${siteConfig.tagline}. A finite class vocabulary of ${manifest.length} names — ` +
+        `${count('block')} blocks, ${count('part')} parts, ${count('modifier')} modifiers, ` +
+        `${count('utility')} utilities — with a validator ` +
         `(\`npx minstyle check\`) that exits non-zero on any name outside it. ` +
         `No runtime JavaScript, no build step.\n\n` +
         `Never invent a class name: \`ms-btn-primary\` does not exist, ` +

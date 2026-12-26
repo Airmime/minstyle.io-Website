@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Overview — Northwind</title>
+  <link rel="stylesheet" href="/css/minstyle.min.css">
+</head>
+<body>
+<div class="ms-shell ms-sm">
+  <aside class="ms-shell-side">
+    <nav class="ms-menu ms-stacked ms-ghost" aria-label="Main">
+      <a class="ms-menu-brand" href="#">Northwind</a>
+      <p class="ms-menu-title">Workspace</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link ms-active" href="dashboard.html" aria-current="page">Overview</a></li>
+        <li><a class="ms-menu-link" href="users.html">Members</a></li>
+        <li><a class="ms-menu-link" href="settings.html">Settings</a></li>
+      </ul>
+      <p class="ms-menu-title">Help</p>
+      <ul class="ms-menu-list">
+        <li><a class="ms-menu-link" href="#guides">Guides</a></li>
+        <li><a class="ms-menu-link" href="#support">Support</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <header class="ms-shell-top ms-bg-surface ms-d-flex ms-items-center ms-justify-between ms-px-6 ms-py-3">
+    <nav class="ms-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a class="ms-breadcrumb-link" href="#">Northwind</a></li>
+        <li><a class="ms-breadcrumb-link" href="#" aria-current="page">Overview</a></li>
+      </ol>
+    </nav>
+    <div class="ms-dropdown">
+      <button class="ms-dropdown-toggle ms-btn ms-ghost ms-sm" type="button" popovertarget="account">
+        Ines Lambert<span class="ms-icon-chevron-down" aria-hidden="true"></span>
+      </button>
+      <ul class="ms-dropdown-menu" popover id="account">
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="login.html">Sign out</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="ms-shell-main">
+    <div class="ms-d-flex ms-flex-wrap ms-items-center ms-justify-between ms-gap-3 ms-mb-6">
+      <h1 class="ms-m-0">Overview</h1>
+      <div class="ms-d-flex ms-gap-2">
+        <button class="ms-btn ms-outline" type="button">Export</button>
+        <button class="ms-btn" type="button">New order</button>
+      </div>
+    </div>
+
+    <section class="ms-grid ms-mb-4" aria-label="Key figures">
+      <div class="ms-stat ms-outline ms-col-3">
+        <p class="ms-stat-value">$16,240 <span class="ms-badge ms-sm ms-soft ms-success">+13%</span></p>
+        <p class="ms-stat-label">Revenue this month</p>
+      </div>
+      <div class="ms-stat ms-outline ms-col-3">
+        <p class="ms-stat-value">318 <span class="ms-badge ms-sm ms-soft ms-success">+24</span></p>
+        <p class="ms-stat-label">Active customers</p>
+      </div>
+      <div class="ms-stat ms-outline ms-col-3">
+        <p class="ms-stat-value">42 <span class="ms-badge ms-sm ms-soft ms-danger">−6%</span></p>
+        <p class="ms-stat-label">New orders</p>
+      </div>
+      <div class="ms-stat ms-outline ms-col-3">
+        <p class="ms-stat-value">2.1% <span class="ms-badge ms-sm ms-soft ms-success">−0.3</span></p>
+        <p class="ms-stat-label">Refund rate</p>
+      </div>
+    </section>
+
+    <div class="ms-grid ms-mb-4">
+      <section class="ms-card ms-col-8">
+        <div class="ms-card-body">
+          <table class="ms-line ms-my-0">
+            <caption>Revenue over six months</caption>
+            <tbody>
+              <tr style="--ms-from: 0.67; --ms-to: 0.67"><th scope="row">Jul</th><td>$12,100</td></tr>
+              <tr style="--ms-from: 0.67; --ms-to: 0.65"><th scope="row">Aug</th><td>$11,700</td></tr>
+              <tr style="--ms-from: 0.65; --ms-to: 0.74"><th scope="row">Sep</th><td>$13,400</td></tr>
+              <tr style="--ms-from: 0.74; --ms-to: 0.83"><th scope="row">Oct</th><td>$14,900</td></tr>
+              <tr style="--ms-from: 0.83; --ms-to: 0.79"><th scope="row">Nov</th><td>$14,300</td></tr>
+              <tr style="--ms-from: 0.79; --ms-to: 0.90"><th scope="row">Dec</th><td>$16,240</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="ms-card ms-col-4">
+        <div class="ms-card-body">
+          <table class="ms-bar ms-my-0">
+            <caption>Orders by channel</caption>
+            <tbody>
+              <tr><th scope="row">Web</th><td style="--ms-value: 1">214</td></tr>
+              <tr><th scope="row">App</th><td style="--ms-value: 0.62">132</td></tr>
+              <tr><th scope="row">Store</th><td style="--ms-value: 0.31">67</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="ms-card">
+      <div class="ms-card-body">
+        <div class="ms-pos-relative" style="overflow-x: auto" tabindex="0" role="region" aria-label="Latest orders">
+          <table class="ms-table ms-my-0">
+            <caption>Latest orders</caption>
+            <thead>
+              <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>#4021</td><td>Olivia Martin</td><td>Dec 24</td><td>$1,160</td><td><span class="ms-badge ms-sm ms-soft ms-success">Paid</span></td></tr>
+              <tr><td>#4020</td><td>Marc Ollivier</td><td>Dec 23</td><td>$240</td><td><span class="ms-badge ms-sm ms-soft ms-warning">Pending</span></td></tr>
+              <tr><td>#4019</td><td>Sofia Rossi</td><td>Dec 23</td><td>$1,040</td><td><span class="ms-badge ms-sm ms-soft ms-success">Paid</span></td></tr>
+              <tr><td>#4018</td><td>Jonas Weber</td><td>Dec 21</td><td>$480</td><td><span class="ms-badge ms-sm ms-soft ms-danger">Failed</span></td></tr>
+              <tr><td>#4017</td><td>Amara Diallo</td><td>Dec 20</td><td>$2,300</td><td><span class="ms-badge ms-sm ms-soft ms-success">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
