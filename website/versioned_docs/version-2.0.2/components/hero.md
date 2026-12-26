@@ -3,6 +3,7 @@ id: Hero
 Title: Hero
 description: A hero is a large HTML container composed of several elements, often displayed at the beginning of the page in order to attract the user's attention.
 keywords: [Hero, HTML, CSS, CSS Framework, minstyle.io]
+slug: /components/hero
 ---
 
 A hero is a large HTML container composed of several elements, often displayed at the beginning of the page in order to attract the user's attention.

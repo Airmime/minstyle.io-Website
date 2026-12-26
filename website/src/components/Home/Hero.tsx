@@ -11,11 +11,12 @@ export default function Hero(): ReactNode {
         350 classes &middot; 15 kB
       </p>
 
-      <h1 className="t-hero rise d2">The CSS framework built for coding agents</h1>
+      <h1 className="t-hero rise d2">The minimal CSS framework built for coding agents</h1>
 
       <p className="sub rise d3">
-        One stylesheet, one grammar, one linter. Drop it in and your agent has a
-        list it can&rsquo;t stray from. No JavaScript, no build step.
+        Simple, lightweight and open source: 41 components and dark mode in one
+        stylesheet, and a linter that catches the classes your agent invents. No
+        JavaScript, no build step.
       </p>
 
       <div className="cta-row rise d4">

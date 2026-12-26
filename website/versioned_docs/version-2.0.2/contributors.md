@@ -4,6 +4,7 @@ id: Contributors
 Title: Contributors
 description: Special thanks to project contributors
 keywords: [Contributors, HTML, CSS, CSS Framework, minstyle.io]
+slug: /contributors
 ---
 
 Special thanks to the project's contributors, who have enabled minstyle.io to grow and improve :) 

@@ -21,7 +21,7 @@ type Props = WrapperProps<typeof LayoutType>;
  * clientModule: structured markup added after hydration is seen by no one.
  */
 export default function LayoutWrapper(props: Props): ReactNode {
-  const {metadata, frontMatter} = useDoc();
+  const {metadata} = useDoc();
   const {siteConfig} = useDocusaurusContext();
   const url = `${siteConfig.url}${metadata.permalink}`;
 
@@ -33,11 +33,10 @@ export default function LayoutWrapper(props: Props): ReactNode {
     url,
     mainEntityOfPage: {'@type': 'WebPage', '@id': url},
     inLanguage: 'en',
-    keywords: (frontMatter.keywords as string[] | undefined)?.join(', '),
     isPartOf: {
-      '@type': 'TechArticle',
-      name: 'minstyle.io documentation',
-      url: `${siteConfig.url}/docs/intro`,
+      '@type': 'WebSite',
+      name: 'minstyle.io',
+      url: `${siteConfig.url}/`,
     },
     about: {
       '@type': 'SoftwareApplication',

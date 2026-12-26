@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import Link from '@docusaurus/Link';
 
 /**
  * Six screens assembled from the framework's vocabulary alone. No screenshots:
@@ -275,8 +276,8 @@ export default function ProductShot(): ReactNode {
           />
           <blockquote className="ms-quote ms-mt-3">
             <p>
-              The agent stopped inventing class names on the first day. Review
-              got boring, which is exactly what we were after.
+              We moved the whole team over in an afternoon. The new billing page
+              answers in one screen what used to take three.
             </p>
           </blockquote>
           <div className="ms-user ms-inline ms-mt-4">
@@ -299,6 +300,10 @@ export default function ProductShot(): ReactNode {
         The chart is a <code>&lt;table&gt;</code>, the browser frame is a block,
         the error state is one modifier. Switch the theme of this page and every
         one of them follows.
+      </p>
+      <p className="center" style={{fontSize: '.875rem', marginBlockStart: '.5rem'}}>
+        <Link to="/docs/blocks">Browse the 41 CSS components</Link> or{' '}
+        <Link to="/docs/examples">copy a complete page</Link>.
       </p>
     </div>
   );

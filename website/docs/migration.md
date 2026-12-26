@@ -1,8 +1,8 @@
 ---
 id: migration
-title: V2 → V3
+title: Migrate from V2 to V3
 sidebar_label: V2 → V3
-description: What changed between minstyle.io 2 and 3, what the old class names map to, and how to migrate without a big-bang rewrite.
+description: "What changed between minstyle.io 2 and 3: renamed and removed CSS classes, the new spacing scale, and how to migrate a site step by step with the CLI."
 keywords: [migration, upgrade, V2, V3, breaking changes, minstyle.io]
 ---
 

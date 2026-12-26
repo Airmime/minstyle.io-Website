@@ -1,8 +1,8 @@
 ---
 id: cli
-title: CLI
+title: CSS class checker and init commands
 sidebar_label: CLI
-description: The two commands of npx minstyle.io — check, which validates every ms-* class in your markup, and init, which writes your agent's context files.
+description: npx minstyle.io check reports the CSS classes that do not exist in your HTML, JSX, Vue or Twig. npx minstyle.io init sets up your coding agent.
 keywords: [CLI, minstyle check, minstyle init, validator, linter, MS001, minstyle.io]
 ---
 

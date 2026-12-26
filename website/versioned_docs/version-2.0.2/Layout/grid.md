@@ -3,6 +3,7 @@ id: grid
 title: Grid
 description: minstyle.io grid.
 keywords: [Grid, HTML, CSS, CSS Framework, minstyle.io]
+slug: /layout/grid
 ---
 
 Today, it is difficult to find a responsive grid as complete and efficient as the one proposed by [boostrap](https://getbootstrap.com). minstyle.io therefore integrates the bootstrap grid (V5). The complete documentation is [available here](https://getbootstrap.com/docs/5.1/layout/grid/).

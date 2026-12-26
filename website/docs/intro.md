@@ -1,16 +1,18 @@
 ---
 id: intro
-title: Introduction
+title: Introduction to a simple, lightweight CSS framework
 sidebar_label: Introduction
-description: minstyle.io is an agent-native CSS framework — a finite class grammar, a validator, and zero runtime JavaScript.
+description: "minstyle.io is a simple, lightweight and open source CSS framework: 41 semantic components, dark mode, no JavaScript, and a CLI that checks your classes."
 keywords: [CSS framework, agent-native, coding agents, semantic classes, minstyle.io]
 ---
 
 # minstyle.io
 
-A CSS framework with a **finite class vocabulary**: 350 names, all of them
-documented, all of them checkable. One stylesheet, no JavaScript at load time,
-no build step on your side.
+minstyle.io is a simple, lightweight and open source CSS framework: 41 semantic
+components and dark mode in one 15 kB stylesheet (gzipped).
+
+Its **class vocabulary is finite**: 350 names, all of them documented, all of
+them checkable. No JavaScript at load time, no build step on your side.
 
 ## The problem it solves
 
@@ -31,8 +33,8 @@ minstyle.io is built so that this failure can be caught:
 - because it is validated, the agent gets a **feedback loop** instead of a
   silent wrong render.
 
-A utility-first framework cannot ship that check: `p-[13px]` makes its class
-space infinite by design.
+The list ships with the framework, so the check needs no configuration, and it
+reads plain HTML as well as JSX, Vue or Twig.
 
 ## Set your agent up
 

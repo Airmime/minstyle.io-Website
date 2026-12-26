@@ -1,8 +1,8 @@
 ---
 id: base
-title: Without a class
+title: Styles for plain HTML elements
 sidebar_label: Without a class
-description: What minstyle.io styles on plain HTML elements — headings, links, code, focus — and what it deliberately leaves alone.
+description: "What minstyle.io styles without a class: headings, text, links, lists, code, focus and tooltips, and what it deliberately leaves alone."
 keywords: [base styles, reset, typography, defaults, classless, focus, minstyle.io]
 ---
 

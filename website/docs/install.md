@@ -1,8 +1,8 @@
 ---
 id: install
-title: Install
+title: Install the CSS framework with npm or a CDN
 sidebar_label: Install
-description: Install minstyle.io via npm or via CDN, and run its CLI with npx. No build step either way.
+description: "Add minstyle.io to a project with npm or one CDN link: a single 15 kB stylesheet (gzipped), no build step and no JavaScript. Supported browsers and CLI."
 keywords: [install, npm, CDN, npx, minstyle.io, CSS framework]
 ---
 

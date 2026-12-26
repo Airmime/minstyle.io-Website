@@ -3,6 +3,7 @@ id: dark
 title: Dark Mode
 description: minstyle.io integrates the management of the dark mode. Each HTML element is designed to be displayed in both light and dark mode.
 keywords: [Dark Mode, HTML, CSS, CSS Framework, minstyle.io]
+slug: /layout/dark
 ---
 
 minstyle.io integrates the management of the dark mode. **Each HTML element is designed to be displayed in both light and dark mode**.

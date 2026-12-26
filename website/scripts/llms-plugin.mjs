@@ -99,7 +99,8 @@ export default function llmsPlugin(context) {
       const count = (kind) => manifest.filter((e) => e.kind === kind).length;
       const header =
         `# ${siteConfig.title}\n\n` +
-        `> ${siteConfig.tagline}. A finite class vocabulary of ${manifest.length} names — ` +
+        `> A simple, lightweight and open source (MIT) CSS framework with dark mode. ` +
+        `A finite class vocabulary of ${manifest.length} names — ` +
         `${count('block')} blocks, ${count('part')} parts, ${count('modifier')} modifiers, ` +
         `${count('utility')} utilities — with a validator ` +
         `(\`npx minstyle.io check\`) that exits non-zero on any name outside it. ` +

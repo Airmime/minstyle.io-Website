@@ -14,8 +14,8 @@ import Close from '../components/Home/Close';
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="The CSS framework built for coding agents"
-      description="minstyle.io is an agent-native CSS framework: a finite class grammar, a validator, and zero runtime JavaScript.">
+      title="Simple, lightweight CSS framework for coding agents"
+      description="Simple, lightweight and open source CSS framework: 41 components, dark mode and no JavaScript in one 15 kB file, and a CLI that catches invented classes.">
       <Head>
         {/* What this site describes is software, and nothing in the HTML says
             so. `SoftwareApplication` carries the category, the license and the
@@ -26,17 +26,23 @@ export default function Home(): ReactNode {
             '@type': 'SoftwareApplication',
             name: 'minstyle.io',
             description:
-              'An agent-native CSS framework: a finite class grammar of 350 names, a validator, and zero runtime JavaScript.',
+              'A simple, lightweight and open source CSS framework: 41 components, dark mode, no JavaScript, and a CLI that checks every class.',
             url: 'https://minstyle.io',
             applicationCategory: 'DeveloperApplication',
             operatingSystem: 'Any',
-            softwareVersion: '3.0.0-alpha.0',
             license: 'https://opensource.org/licenses/MIT',
-            programmingLanguage: 'CSS',
             offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
             author: {'@type': 'Person', name: 'Remi Marion'},
-            codeRepository: 'https://github.com/Airmime/minstyle.io',
             downloadUrl: 'https://www.npmjs.com/package/minstyle.io',
+          })}
+        </script>
+        {/* The name search engines show above the address. */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'minstyle.io',
+            url: 'https://minstyle.io/',
           })}
         </script>
       </Head>

@@ -3,6 +3,7 @@ id: colors
 title: Colors
 description: The framework is based on the use of four colors. They are all customizable through the use of the generator, so that you can make the framework your own.
 keywords: [Colors, HTML, CSS, CSS Framework, minstyle.io]
+slug: /layout/colors
 ---
 
 The framework is based on the use of four colors. They are all customizable through the use of the [generator](generator.md), so that you can make the framework your own.

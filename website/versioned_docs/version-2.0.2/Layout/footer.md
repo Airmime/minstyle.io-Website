@@ -3,6 +3,7 @@ id: footer
 title: Footer
 description: The footer allows you to display information or links.
 keywords: [Footer, HTML, CSS, CSS Framework, minstyle.io]
+slug: /layout/footer
 ---
 
 The footer allows you to display information or links.

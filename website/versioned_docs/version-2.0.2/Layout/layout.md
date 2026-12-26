@@ -4,6 +4,7 @@ id: layout
 Title: Layout
 description: minstyle.io' layout.
 keywords: [Layout, HTML, CSS, CSS Framework, minstyle.io]
+slug: /layout
 ---
 
 # Layout

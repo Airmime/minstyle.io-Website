@@ -1,0 +1,4 @@
+# The pages the docs show in a frame: their source is on the docs page. Not a
+# <meta> in the file, which people copy.
+/examples/*
+  X-Robots-Tag: noindex

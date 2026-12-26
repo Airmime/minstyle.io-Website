@@ -1,8 +1,8 @@
 ---
 id: theming
-title: Theming
+title: CSS theming and dark mode
 sidebar_label: Theming
-description: The custom properties minstyle.io exposes — surface roles, intents, typography, spacing — and how retheming and dark mode work.
+description: Change the color, the font, the radius and the spacing of minstyle.io with CSS custom properties, and control dark mode. Every token, with its default.
 keywords: [theming, tokens, custom properties, dark mode, OKLCH, colors, minstyle.io]
 toc_max_heading_level: 2
 ---

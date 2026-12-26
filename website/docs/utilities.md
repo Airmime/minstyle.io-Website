@@ -1,8 +1,8 @@
 ---
 id: utilities
-title: Utilities
+title: "CSS utility classes: spacing, flexbox, position"
 sidebar_label: Utilities
-description: The 214 single-purpose classes of minstyle.io — one CSS property, one value — listed in full, family by family.
+description: "The 214 utility classes of minstyle.io, listed in full: margin and padding, flexbox, display, position, width, colors, shadows and text."
 keywords: [utilities, spacing, flexbox, display, helpers, minstyle.io]
 toc_max_heading_level: 2
 ---

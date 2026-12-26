@@ -3,6 +3,7 @@ id: generator
 title: Generator
 description: In order to adapt minstyle.io to your needs, we have developed a generator to download a customized version of the framework.
 keywords: [Generator, HTML, CSS, CSS Framework, minstyle.io]
+slug: /layout/generator
 ---
 
 In order to **adapt minstyle.io to your needs**, we have developed a generator to download a customized version of the framework.

@@ -1,8 +1,8 @@
 ---
 id: agent-context
-title: Agent context
+title: CSS rules for Claude Code, Codex, Copilot and Cursor
 sidebar_label: Agent context
-description: Set up Claude Code, Codex, GitHub Copilot, Cursor or any coding agent with minstyle.io — AGENTS.md, CLAUDE.md, Cursor rules, SKILL.md, llms.txt — and the check that catches invented classes.
+description: "Set up a coding agent to write valid CSS classes: npx minstyle.io init installs the rules and the skill, and check reports the classes it invents."
 keywords: [agents, AGENTS.md, CLAUDE.md, SKILL.md, llms.txt, skill, Claude Code, Codex, GitHub Copilot, Cursor rules, manifest, LLM, minstyle.io]
 ---
 

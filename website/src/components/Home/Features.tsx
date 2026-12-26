@@ -59,8 +59,8 @@ export default function Features(): ReactNode {
           </h3>
           <p style={{color: 'var(--ms-text-muted)'}}>
             <code>npx minstyle.io check</code> exits non-zero on any class that does
-            not exist. Utility-first frameworks cannot ship this:{' '}
-            <code>p-[13px]</code> makes their space infinite.
+            not exist. The list is closed and ships with the framework, so there is
+            nothing to configure.
           </p>
           <ul className="ticks">
             <li>

@@ -40,7 +40,7 @@ const codeTheme = (
 
 const config: Config = {
   title: 'minstyle.io',
-  tagline: 'The CSS framework built for coding agents',
+  tagline: 'The minimal CSS framework built for coding agents',
   favicon: 'img/favicon.svg',
 
   url: 'https://minstyle.io',
@@ -144,39 +144,16 @@ const config: Config = {
           versions: {
             current: {label: '3.x', badge: false},
             '2.0.2': {banner: 'unmaintained', badge: false},
-            '1.1.0': {banner: 'unmaintained', badge: false},
+            // Out of search engines: V2 and V3 answer the same questions.
+            '1.1.0': {banner: 'unmaintained', badge: false, noIndex: true},
           },
         },
         blog: false,
         theme: {
           customCss: ['./src/css/fonts.css', './src/css/custom.css'],
         },
-        sitemap: {
-          changefreq: 'weekly',
-          priority: 0.5,
-          filename: 'sitemap.xml',
-          // A uniform priority says nothing. This one follows the site's real
-          // hierarchy: the showcase, then the docs' entry points, then the
-          // block-by-block reference — large, and consulted one page at a time
-          // rather than read end to end.
-          createSitemapItems: async ({defaultCreateSitemapItems, ...rest}) => {
-            const items = await defaultCreateSitemapItems(rest);
-            return items.map((item) => {
-              const path = new URL(item.url).pathname;
-              if (path === '/') return {...item, priority: 1.0, changefreq: 'weekly'};
-              if (['/docs/intro', '/docs/install'].includes(path)) {
-                return {...item, priority: 0.9, changefreq: 'weekly'};
-              }
-              if (/^\/docs\/\d/.test(path)) {
-                return {...item, priority: 0.3, changefreq: 'yearly'};
-              }
-              if (path.startsWith('/docs/blocks/') && path !== '/docs/blocks') {
-                return {...item, priority: 0.6, changefreq: 'monthly'};
-              }
-              return {...item, priority: 0.7, changefreq: 'monthly'};
-            });
-          },
-        },
+        // Search engines ignore both.
+        sitemap: {changefreq: null, priority: null},
       } satisfies Preset.Options,
     ],
   ],
@@ -245,91 +222,6 @@ const config: Config = {
         },
       };
     },
-    [
-      '@docusaurus/plugin-client-redirects',
-      {
-        // The site's V2 URLs, from when V2 was the current version. Indexed
-        // addresses must land on their V3 equivalent; V2 itself is served under
-        // /docs/2.0.2. The case is the one V2 published, `Contributors` and
-        // `Hero` included.
-        redirects: [
-          {from: '/docs/1.1.0', to: '/docs/1.1.0/installation'},
-          {from: '/docs/about', to: '/docs/intro'},
-          {from: '/docs/Contributors', to: '/docs/intro'},
-          {from: '/docs/get-started/installation', to: '/docs/install'},
-
-          // Layout
-          {from: '/docs/Layout', to: '/docs/blocks'},
-          {from: '/docs/Layout/layout', to: '/docs/blocks'},
-          {from: '/docs/Layout/grid', to: '/docs/blocks/ms-grid'},
-          {from: '/docs/Layout/footer', to: '/docs/blocks/ms-footer'},
-          {from: '/docs/Layout/colors', to: '/docs/axes'},
-          {from: '/docs/Layout/dark', to: '/docs/axes'},
-          {from: '/docs/Layout/generator', to: '/docs/intro'},
-
-          // Contents
-          {from: '/docs/contents', to: '/docs/grammar'},
-          {from: '/docs/contents/contents', to: '/docs/grammar'},
-          {from: '/docs/contents/typography', to: '/docs/grammar'},
-          {from: '/docs/contents/titles', to: '/docs/grammar'},
-          {from: '/docs/contents/icons', to: '/docs/grammar'},
-          {from: '/docs/contents/table', to: '/docs/blocks/ms-table'},
-          {from: '/docs/contents/forms', to: '/docs/blocks/ms-field'},
-          {from: '/docs/contents/blockquote', to: '/docs/blocks/ms-quote'},
-
-          // Elements
-          {from: '/docs/elements', to: '/docs/blocks'},
-          {from: '/docs/elements/elements', to: '/docs/blocks'},
-          {from: '/docs/elements/button', to: '/docs/blocks/ms-btn'},
-          {from: '/docs/elements/button-group', to: '/docs/blocks/ms-btn'},
-          {from: '/docs/elements/alert', to: '/docs/blocks/ms-alert'},
-          {from: '/docs/elements/breadcrumb', to: '/docs/blocks/ms-breadcrumb'},
-          {from: '/docs/elements/dropdown', to: '/docs/blocks/ms-dropdown'},
-          {from: '/docs/elements/label', to: '/docs/blocks/ms-badge'},
-          {from: '/docs/elements/loading', to: '/docs/blocks/ms-spinner'},
-          {from: '/docs/elements/pagination', to: '/docs/blocks/ms-pagination'},
-          {from: '/docs/elements/progress-bar', to: '/docs/blocks/ms-progress'},
-
-          // Components
-          {from: '/docs/components', to: '/docs/blocks'},
-          {from: '/docs/components/components', to: '/docs/blocks'},
-          {from: '/docs/components/article', to: '/docs/blocks/ms-article'},
-          {from: '/docs/components/avatar', to: '/docs/blocks/ms-avatar'},
-          {from: '/docs/components/browser', to: '/docs/blocks/ms-browser'},
-          {from: '/docs/components/card', to: '/docs/blocks/ms-card'},
-          {from: '/docs/components/Hero', to: '/docs/blocks/ms-hero'},
-          {from: '/docs/components/menu', to: '/docs/blocks/ms-menu'},
-          {from: '/docs/components/tab', to: '/docs/blocks/ms-tab'},
-          {from: '/docs/components/user', to: '/docs/blocks/ms-user'},
-
-          // Helpers
-          {from: '/docs/helpers', to: '/docs/utilities'},
-          {from: '/docs/helpers/helpers', to: '/docs/utilities'},
-          {from: '/docs/helpers/colors', to: '/docs/utilities'},
-          {from: '/docs/helpers/display', to: '/docs/utilities'},
-          {from: '/docs/helpers/flexbox', to: '/docs/utilities'},
-          {from: '/docs/helpers/margin-padding', to: '/docs/utilities'},
-          {from: '/docs/helpers/position', to: '/docs/utilities'},
-          {from: '/docs/helpers/shadow', to: '/docs/utilities'},
-          {from: '/docs/helpers/shape', to: '/docs/utilities'},
-
-          // Versions
-          {from: '/docs/versions/changelog', to: '/docs/migration'},
-          {from: '/docs/versions/V0.0.X', to: '/docs/migration'},
-          {from: '/docs/versions/V1.0.X', to: '/docs/migration'},
-        ],
-        // V2 used to publish 2.0.0 and 2.0.1 as well. 2.0.2 has the same pages,
-        // with a few additions: it is the only V2 version kept.
-        createRedirects(existingPath: string) {
-          const [, page] = existingPath.split('/docs/2.0.2/');
-          if (!page) return undefined;
-          const old = [`/docs/2.0.0/${page}`, `/docs/2.0.1/${page}`];
-          return page === 'about'
-            ? [...old, '/docs/2.0.0', '/docs/2.0.1', '/docs/2.0.2']
-            : old;
-        },
-      },
-    ],
   ],
 
   themeConfig: {
@@ -342,18 +234,18 @@ const config: Config = {
       {property: 'og:image:height', content: '630'},
       {
         property: 'og:image:alt',
-        content: 'minstyle.io — the CSS framework built for coding agents',
+        content: 'minstyle.io — the minimal CSS framework built for coding agents',
       },
       {name: 'twitter:card', content: 'summary_large_image'},
       {
         name: 'description',
         content:
-          'minstyle.io is an agent-native CSS framework: a finite class grammar, a validator, and zero runtime JavaScript.',
+          'Simple, lightweight and open source CSS framework: 41 components, dark mode and no JavaScript in one 15 kB file, and a CLI that catches invented classes.',
       },
       {
         name: 'keywords',
         content:
-          'CSS framework, agent-native, coding agents, semantic classes, OKLCH, dark mode, accessibility, zero JavaScript',
+          'minimal CSS framework, simple CSS framework, lightweight CSS framework, coding agents, semantic classes, dark mode, zero JavaScript',
       },
     ],
     colorMode: {

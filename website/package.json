@@ -16,12 +16,11 @@
     "sync:css": "cp ../../minstyle.io/dist/minstyle.min.css static/css/minstyle.min.css && cp ../../minstyle.io/dist/minstyle.classes.json static/minstyle.classes.json",
     "check:coverage": "node scripts/coverage.mjs",
     "check:classes": "npm run build && node ../../minstyle.io/bin/minstyle.mjs check build --manifest=static/minstyle.classes.json",
-    "check:all": "npm run build && npm run check:coverage && node ../../minstyle.io/bin/minstyle.mjs check build --manifest=static/minstyle.classes.json"
+    "check:all": "npm run build && npm run check:coverage && node scripts/redirects.mjs && node ../../minstyle.io/bin/minstyle.mjs check build --manifest=static/minstyle.classes.json"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
     "@docusaurus/faster": "3.10.2",
-    "@docusaurus/plugin-client-redirects": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@mdx-js/react": "^3.0.0",
     "prism-react-renderer": "^2.3.0",
