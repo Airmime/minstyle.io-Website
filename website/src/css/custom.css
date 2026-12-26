@@ -328,12 +328,9 @@ html[data-theme-choice="system"] .navbar [class*="systemToggleIcon"] { display: 
    it does for a user. */
 .theme-doc-markdown :not(pre) > code:not(.doc-demo *) { border: 1px solid var(--pg-line); }
 
-/* Code blocks take the Prism theme's background, which has its own idea of
-   color — a blue-violet for Dracula. Its syntax highlighting is kept, but the
-   background and frame go back to the site's tokens, so the block sits on the
-   page like the other surfaces. */
-:root { --prism-background-color: var(--ms-bg-subtle); }
-html[data-theme='dark'] { --prism-background-color: var(--ms-bg-subtle); }
+/* The frame comes from the site's tokens, like the background set with the Prism
+   themes in docusaurus.config.ts, so the block sits on the page like the other
+   surfaces. */
 .theme-code-block {
   border: 1px solid var(--pg-line);
   border-radius: var(--ms-radius);
