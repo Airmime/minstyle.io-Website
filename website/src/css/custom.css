@@ -278,6 +278,55 @@
 }
 .navbar__items--right .navbar-cta .pill { padding: .55rem 1.1rem; font-size: .875rem; }
 
+/* The search: a button drawn as a field, and the dialog it opens. */
+.search-open {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  block-size: 2.25rem;
+  padding-inline: .75rem .5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pg-quiet);
+  color: var(--ms-text-muted);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.search-open:hover { background: var(--pg-quiet-h); color: var(--ms-text); }
+.search-open svg { inline-size: 1rem; block-size: 1rem; }
+.search-open kbd {
+  margin-inline-start: 1.5rem;
+  padding: .1rem .4rem;
+  border: 1px solid var(--pg-line);
+  border-radius: 999px;
+  background: var(--ms-bg);
+  box-shadow: none;
+  color: inherit;
+  font-size: .75rem;
+}
+@media (max-width: 996px) {
+  .search-open { inline-size: 2.25rem; padding: 0; justify-content: center; }
+  .search-open :is(span, kbd) { display: none; }
+}
+/* On small screens the theme lays the search over the items on its left. */
+.navbar [class*="navbarSearchContainer"] { position: static; }
+
+/* Held near the top: centered, it would jump as the results come in. */
+.search { margin-block-start: 12dvh; max-block-size: 76dvh; }
+.search-field { flex: none; padding: 1rem; }
+.search .ms-dialog-body { padding: 0; border-block-start: 1px solid var(--pg-line); }
+.search .ms-dialog-body:has(.search-status:empty) { display: none; }
+.search-status { padding: 1rem; color: var(--ms-text-muted); font-size: .875rem; }
+.search .ms-list { margin: 0; }
+.search .ms-list-meta {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.search mark { padding: 0; background: none; color: var(--ms-text); font-weight: 500; }
+
 /* The theme toggle renders all three icons — light, dark, system — and relies
    on `display:none` to show only one. minstyle's reset `svg { display:block }`
    ranks above it and unmasked all three. The rule is restated here on the state
