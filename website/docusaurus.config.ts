@@ -1,6 +1,6 @@
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import {themes as prismThemes} from 'prism-react-renderer';
+import {themes as prismThemes, type PrismTheme} from 'prism-react-renderer';
 import llmsPlugin from './scripts/llms-plugin.mjs';
 
 /**
@@ -17,6 +17,25 @@ import llmsPlugin from './scripts/llms-plugin.mjs';
  * is already minified upstream: another pass through the pipeline gains
  * nothing.
  */
+
+/**
+ * A Prism theme with some of its colors replaced, on the site's own background.
+ * The background has to be set here: Docusaurus writes it inline on each block,
+ * where a stylesheet can't reach it. It is the value of `--ms-bg-subtle` and not
+ * the variable: the built HTML always carries the light theme, and until the
+ * scripts run a dark background would make its text unreadable.
+ */
+const codeTheme = (
+  theme: PrismTheme,
+  backgroundColor: string,
+  colors: Record<string, string>,
+): PrismTheme => ({
+  plain: {...theme.plain, backgroundColor},
+  styles: theme.styles.map((entry) => ({
+    ...entry,
+    style: {...entry.style, color: colors[entry.style.color ?? ''] ?? entry.style.color},
+  })),
+});
 
 const config: Config = {
   title: 'minstyle.io',
@@ -387,8 +406,18 @@ const config: Config = {
       copyright: `© ${new Date().getFullYear()} minstyle.io — MIT License`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      // The replaced colors were under 4.5:1. Same hues, moved until they pass,
+      // on a highlighted line too.
+      theme: codeTheme(prismThemes.github, '#faf9f8', {
+        '#999988': '#6b6b5e',
+        '#e3116c': '#c50e5e',
+        '#36acaa': '#1b7472',
+        '#00a4db': '#00729a',
+        '#d73a49': '#c42f3e',
+      }),
+      darkTheme: codeTheme(prismThemes.dracula, '#08080a', {
+        'rgb(98, 114, 164)': '#9aa5cc',
+      }),
       additionalLanguages: ['bash', 'json', 'diff'],
     },
   } satisfies Preset.ThemeConfig,
