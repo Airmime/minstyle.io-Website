@@ -293,6 +293,9 @@ narrow: an icon enters the core only when a block cannot render without it.
   [`ms-dropdown`](./blocks/ms-dropdown.mdx)
 - `ms-icon-x` — the dismiss affordance
 
+They are `data:` images: with a Content Security Policy, allow them
+([how](./install.md#csp)).
+
 A catalogue of a thousand icon names would be the largest hallucination
 surface in the project: every one of them looks exactly like a name this
 framework would use. Bring your own icon set, inline the SVG, and put it in an

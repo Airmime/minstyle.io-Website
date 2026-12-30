@@ -62,6 +62,10 @@ what makes it usable in a sidebar, inside a card, or in a preview pane.
 The threshold is the same number the grid uses. One value across the whole
 framework.
 
+One exception: in an `ms-shell-side`, which is narrow on every screen. There the
+menu folds with the [shell](./ms-shell.mdx), under 48 rem of window. On a wider
+one the toggle is not shown, and the links always are.
+
 Below it, the toggle appears and the list folds into a column. The mechanism
 is CSS only, driven by the toggle's `aria-expanded`:
 

@@ -23,7 +23,7 @@ none of it has a name. Hence this page.
 
 ## The reset
 
-Seven rules, and no more:
+Eight rules, and no more:
 
 - `box-sizing: border-box` on everything, pseudo-elements included;
 - every margin set to zero — the base layer then puts back the ones that
@@ -35,7 +35,13 @@ Seven rules, and no more:
 - form controls inherit the document's `font` and `color`, which they
   otherwise refuse to do;
 - `textarea` resizes vertically only, so dragging it cannot break the layout;
+- `fieldset` and `legend` lose the browser's border and padding;
 - long words in paragraphs and headings wrap instead of overflowing.
+
+The `hidden` attribute hides any block, even one that sets its own `display`:
+`<p class="ms-alert" hidden>` is gone until you remove the attribute.
+`hidden="until-found"` is left to the browser. A `display` in your own CSS,
+outside a layer, still wins over it.
 
 ## Text
 

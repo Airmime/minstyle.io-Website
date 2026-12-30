@@ -84,6 +84,22 @@ flow, above the content. This is the **one place in the framework that uses a
 media query** rather than a container query, and the reason is mechanical: a
 grid cannot query its own width to change its own tracks.
 
+To fold the links as well, put an `ms-menu-toggle` in the sidebar's
+[`ms-menu`](./ms-menu.mdx): it shows only once the shell is folded, and its
+`aria-expanded` opens and closes the list.
+
+## A page as tall as the window
+
+The shell is at least as tall as the window, and grows with its content. For a
+chat, whose box must stay in view, stop it there and let the log scroll. With a
+class of your own on the `ms-shell`:
+
+```css
+.chat-page { block-size: 100dvh; }
+.chat-page > .ms-shell-main { min-block-size: 0; }
+.chat-page > .ms-shell-main > .ms-chat { block-size: 100%; }
+```
+
 ## Axes
 
 | Axis | Values |

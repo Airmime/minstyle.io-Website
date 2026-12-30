@@ -54,6 +54,19 @@ is invalid".
 `.html` `.htm` `.erb` `.twig` `.php` `.jsx` `.tsx` `.vue`
 `.svelte` `.astro` `.njk` `.liquid` `.hbs` `.ejs`.
 
+`.js` `.mjs` `.cjs` `.ts` `.mts` `.cts` are read too, but only when you name
+them, in full or with a glob. In a script, the names are taken from the strings,
+`el.className = "ms-btn-primary"` or `querySelector(".ms-gird")`, and checked for
+their existence only. The scan of a folder skips scripts, because their strings
+also hold ids, addresses and messages:
+
+```bash
+npx minstyle.io check . "src/**/*.{js,ts}"   # the markup, and the scripts of src
+```
+
+Any other file you name is read as HTML. If no class is found in it, a warning
+says so: `nothing read in app.css`.
+
 A folder holding none of these is a usage error, and the last lines say how much
 was read:
 
