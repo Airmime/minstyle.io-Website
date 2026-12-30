@@ -140,6 +140,19 @@ own: the reader sees one field.
 - Order is the DOM's: before the control, it shows before it.
 - `ms-btn ms-xs` is the button that fits the default size.
 
+## A group of choices
+
+A `<fieldset>` and its `<legend>` name the group. The legend looks like the label
+of any other field.
+
+<Example html={`
+<fieldset class="ms-field">
+  <legend>Notify me</legend>
+  <label><input type="checkbox" checked> By email</label>
+  <label><input type="checkbox"> By text message</label>
+</fieldset>
+`} />
+
 ## Wire the hint to the control
 
 A hint that is only next to the input is invisible to a screen reader. Point
@@ -241,6 +254,9 @@ label beside it, which suits dense settings screens.
   </div>
 </div>
 `} />
+
+On a touch screen, the text of a field is never under 16 px, whatever its size:
+below that, Safari on iOS zooms the page when the field takes the focus.
 
 ## Accessibility
 

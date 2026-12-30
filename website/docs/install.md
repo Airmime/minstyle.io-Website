@@ -52,6 +52,23 @@ Pin the version in production, so a release cannot change your rendering:
 <link rel="stylesheet" href="https://unpkg.com/minstyle.io@3/dist/minstyle.min.css">
 ```
 
+## Content Security Policy \{#csp}
+
+The icons, the chevrons and the rating stars are `data:` images inside the
+stylesheet. If your site sends a `Content-Security-Policy`, allow them:
+
+```
+img-src 'self' data:
+```
+
+Without `data:`, they disappear and the only sign is a message in the browser's
+console: a button that holds nothing but `ms-icon-x` is blank.
+
+`ms-gauge`, `ms-rating`, `ms-bar`, `ms-donut` and `ms-line` read their values
+from a `style` attribute, which `style-src 'self'` blocks. Set them from a
+script instead, `element.style.setProperty('--ms-value', '0.7')`, or allow
+`style-src-attr 'unsafe-inline'`.
+
 ## CLI
 
 The validator and the agent files. They come with the package, so install it
